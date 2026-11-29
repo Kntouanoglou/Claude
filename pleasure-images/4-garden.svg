@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#cfe0dc"/><stop offset=".55" stop-color="#f3e6cf"/><stop offset="1" stop-color="#e9d6b4"/>
+ </linearGradient>
+ <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#9fae84"/><stop offset="1" stop-color="#6b7a58"/>
+ </linearGradient>
+</defs>
+<rect width="1000" height="1250" fill="url(#sky)"/>
+<circle cx="760" cy="300" r="70" fill="#fbf3e0" opacity=".9"/>
+<!-- distant hills -->
+<path d="M0 760 C180 690 330 720 480 700 C640 680 800 720 1000 690 L1000 1250 L0 1250Z" fill="#b8c3a5" opacity=".7"/>
+<path d="M0 820 C200 790 400 810 600 790 C780 775 900 800 1000 790 L1000 1250 L0 1250Z" fill="url(#ground)"/>
+<!-- cypress trees -->
+<g fill="#4c5a3e">
+ <path d="M150 820 C120 700 135 560 160 470 C185 560 200 700 170 820Z"/>
+ <path d="M220 815 C200 720 210 610 228 540 C246 610 256 720 236 815Z"/>
+ <path d="M860 810 C835 710 845 590 868 510 C890 590 900 710 878 810Z"/>
+</g>
+<!-- simple columns / portico remnant -->
+<g fill="#efe6d4" stroke="#8d8370" stroke-width="2">
+ <rect x="640" y="600" width="230" height="22"/>
+ <rect x="655" y="622" width="22" height="190"/><rect x="745" y="622" width="22" height="190"/><rect x="835" y="622" width="22" height="190"/>
+</g>
+<!-- olive tree giving shade -->
+<path d="M430 830 C440 760 425 700 445 640 M445 690 C480 660 500 640 530 630" stroke="#4a3d2c" stroke-width="14" fill="none" stroke-linecap="round"/>
+<g fill="#7f8d64" opacity=".95">
+ <ellipse cx="420" cy="600" rx="110" ry="60"/><ellipse cx="520" cy="590" rx="100" ry="55"/>
+ <ellipse cx="470" cy="545" rx="110" ry="55"/><ellipse cx="560" cy="625" rx="70" ry="35"/>
+</g>
+<ellipse cx="470" cy="860" rx="190" ry="26" fill="#55623f" opacity=".5"/>
+<!-- seated figure, at rest, beside bread and water -->
+<g fill="#3a3226">
+ <circle cx="455" cy="760" r="17"/>
+ <path d="M440 776 Q455 770 470 776 L478 835 L432 835Z"/>
+ <path d="M432 832 L520 836 L522 848 L430 846Z"/>
+</g>
+<!-- bread & cup -->
+<ellipse cx="560" cy="848" rx="22" ry="10" fill="#c79a5c"/>
+<path d="M595 830 L615 830 L612 852 L598 852Z" fill="#8d8370"/>
+<!-- friend -->
+<g fill="#3a3226">
+ <circle cx="355" cy="765" r="16"/>
+ <path d="M341 780 Q355 774 369 780 L375 835 L335 835Z"/>
+ <path d="M335 832 L290 840 L292 850 L337 846Z"/>
+</g>
+<text x="500" y="1040" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#3a3226" letter-spacing="10">ATARAXIA</text>
+<text x="500" y="1100" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="28" fill="#4c4232">Bread, water, a friend, and nothing to fear.</text>
+<text x="500" y="1150" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#6b604c" letter-spacing="4">THE GARDEN OF EPICURUS</text>
+</svg>
