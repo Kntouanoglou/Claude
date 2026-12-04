@@ -2,439 +2,429 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CS340 Course Essence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>CS340 Course Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee8; --text:#1d1d1b; --muted:#5d5b55;
-  --border:#dedbd2; --accent:#2f5d8a; --accent-soft:#e3ecf5; --good:#2e7d4f; --good-soft:#e2f1e8;
-  --warn:#9a5b12; --warn-soft:#f8ecd9; --code:#f2f0ea;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#151614; --surface:#1e1f1c; --surface-2:#262724; --text:#ecebe6; --muted:#a6a49c;
-    --border:#34352f; --accent:#8ab6e0; --accent-soft:#1f2c3a; --good:#7cc79a; --good-soft:#1d2b22;
-    --warn:#e0ad6a; --warn-soft:#2e2517; --code:#232421;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#151614; --surface:#1e1f1c; --surface-2:#262724; --text:#ecebe6; --muted:#a6a49c;
-  --border:#34352f; --accent:#8ab6e0; --accent-soft:#1f2c3a; --good:#7cc79a; --good-soft:#1d2b22;
-  --warn:#e0ad6a; --warn-soft:#2e2517; --code:#232421;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);
-  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:32px 16px 80px}
-header.top{margin-bottom:28px}
-.kicker{color:var(--muted);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
-h1{font-size:2rem;line-height:1.2;margin:.3em 0 .4em}
-h2{font-size:1.35rem;margin:2.4em 0 .6em;padding-top:.6em;border-top:1px solid var(--border)}
-h3{font-size:1.05rem;margin:1.6em 0 .4em}
-p{margin:.5em 0}
-a{color:var(--accent)}
-.lead{font-size:1.08rem;color:var(--muted)}
-nav.toc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:20px 0}
-nav.toc ol{margin:.3em 0;padding-left:1.3em;columns:2;column-gap:28px}
-nav.toc li{margin:.15em 0;break-inside:avoid}
-@media (max-width:620px){nav.toc ol{columns:1}}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
-.essence{background:var(--accent-soft);border-color:transparent}
-.essence ol{margin:.4em 0;padding-left:1.3em}
-.essence li{margin:.45em 0}
-.takeaway{border-left:4px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
-.takeaway b:first-child{color:var(--good)}
-.trap{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
-.trap b:first-child{color:var(--warn)}
-.tablewrap{overflow-x:auto;margin:12px 0}
-table{border-collapse:collapse;width:100%;font-size:.94rem;background:var(--surface)}
-th,td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top}
-th{background:var(--surface-2);font-weight:600}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.86rem;line-height:1.5}
-pre code{background:none;padding:0}
-.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface-2);padding:8px 12px;border-radius:8px;display:inline-block;margin:4px 0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:620px){.grid2{grid-template-columns:1fr}}
-.grid2 .card{margin:0}
-svg{max-width:100%;height:auto;display:block;margin:8px auto}
-.svg-line{stroke:var(--text)}
-.svg-acc{stroke:var(--accent);fill:var(--accent)}
-.svg-text{fill:var(--muted);font-size:12px;font-family:inherit}
-footer{margin-top:48px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--border);padding-top:14px}
-.themebtn{float:right;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+/* VOICE everyday: a study keepsake, calm but confident
+   IDEA a metro map of the course: lines are families of AI, stations are the ideas
+   PICTURE the full course drawn as a metro map under the title; every section after it is one diagram
+   COLOUR white / near-black, metro red (rule-based), blue (learning), green (regression), amber (warnings, forged)
+   TYPE Figtree 800 display + Figtree text
+   LAYOUT title across the top, map full width beneath; then bands, each = a statement heading + one figure */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0b0b10,#eceef2);--muted:light-dark(#5a5f6b,#9aa1ad);
+  --rule:light-dark(#e4e6ea,#262b33);--panel:light-dark(#f3f5f8,#161a21);
+  --red:light-dark(#e6261f,#ff5a4f);--blue:light-dark(#0a5cff,#5b8dff);--green:light-dark(#00a05a,#2fc27f);--amber:#ffb400;}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band.alt{background:var(--panel)}
+.in{max-width:1180px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 6px}
+p{margin:0 0 6px;max-width:68ch}
+.sub{color:var(--muted);font-size:17px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+svg{display:block}
+svg text{font-family:inherit;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.alt svg text{stroke:var(--panel)}
+.map{min-width:720px;width:100%;height:auto;margin-top:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:center}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.three{gap:8px}.mini{padding:8px}.mini span{font-size:13px}}
+.hint{display:none;font-size:13px;color:var(--muted);margin-top:4px}
+@media(max-width:760px){.hint{display:block}}
+.mini{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:12px}
+.mini b{display:block}
+.mini span{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:2px solid var(--blue);border-radius:999px;padding:6px 14px;font-weight:600;white-space:nowrap}
+.chip i{font-style:normal;color:var(--blue);margin-right:6px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px;margin-top:16px}
+.fig-n{font-weight:800;font-size:clamp(36px,5vw,48px);line-height:1;color:var(--blue)}
+.fig-n.warn{color:var(--amber)}
+.tile{border-top:4px solid var(--ink);padding-top:10px}
+.tile p{font-size:15px}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.d{width:16px;height:16px;border-radius:50%;background:var(--blue)}
+.d.f{background:var(--amber)}
+.d.cut{width:3px;border-radius:0;background:var(--ink);margin:0 4px;height:22px;margin-top:-3px}
+.lbl{font-size:14px;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:15px;margin-top:10px}
+.cm div{padding:10px;border-radius:8px;text-align:center}
+.cm .h{color:var(--muted);font-size:13px;padding:6px}
+.cm .ok{background:color-mix(in srgb,var(--green) 18%,transparent)}
+.cm .bad{background:color-mix(in srgb,var(--amber) 25%,transparent)}
+.cm b{font-size:22px;display:block}
+.meter{margin-top:10px}
+.meter .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.meter .track{height:12px;background:var(--rule);border-radius:6px;overflow:hidden}
+.meter .fill{height:100%;background:var(--blue);border-radius:6px;transition:width .2s}
+.meter .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:6px;margin-top:14px}
+.steps div{background:var(--blue);color:#fff;border-radius:6px 6px 0 0;padding:8px;font-size:14px;font-weight:600}
+.steps div span{display:block;font-weight:400;font-size:13px;opacity:.9}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.steps div{height:auto!important;border-radius:6px}}
+.bars .r{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.bars .b{height:14px;border-radius:3px;background:var(--red)}
+pre{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;overflow-x:auto;margin:10px 0 0}
+.alt pre{background:var(--bg)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.toggle{background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+footer{color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-<header class="top">
-  <button class="themebtn" id="themebtn" type="button">Light / dark</button>
-  <div class="kicker">CS340 · Introduction to AI &amp; Machine Learning · Fall 2026</div>
-  <h1>CS340: the essence of the course</h1>
-  <p class="lead">What to keep after the course is over: the big ideas first, then the details that make them make sense.</p>
-</header>
-
-<div class="card essence">
-  <h3 style="margin-top:0">If you remember only this</h3>
-  <ol>
-    <li><b>AI either follows rules a human wrote, or learns the rules from data.</b> Expert systems and FSMs follow rules; machine learning learns them. Everything else in the course hangs off this split.</li>
-    <li><b>Every learning method runs the same loop:</b> guess, measure the error (the loss), adjust the numbers to reduce it, repeat. Linear regression, neural networks and today's LLMs all do this.</li>
-    <li><b>Gradient descent is how weights are learned:</b> find the slope of the loss, step downhill, repeat. The learning rate is the step size: too big overshoots, too small crawls.</li>
-    <li><b>Know what kind of answer you want.</b> A number means regression, a category means classification. Both are supervised: they need correct answers to learn from.</li>
-    <li><b>Judge a model only on data it has never seen.</b> Train/test split, fit the scaler on training data only, and watch for overfitting. A model that memorises is useless.</li>
-    <li><b>Accuracy alone can lie.</b> Look at what kind of mistakes it makes (false positives vs false negatives), and whether the test itself was fair (shuffled? both classes present?).</li>
-    <li><b>An agent is the body; the AI is the brain.</b> Agents sense, think and act in a loop. The brain can be an FSM, a rulebook or a learned model.</li>
-    <li><b>The best choice is usually a balance,</b> not the top score on one number: accuracy, learning speed, size and time together.</li>
-  </ol>
-</div>
-
-<nav class="toc" aria-label="Contents">
-  <b>Contents</b>
-  <ol>
-    <li><a href="#map">The map of AI</a></li>
-    <li><a href="#rules">Rule-based AI</a></li>
-    <li><a href="#agents">Agents</a></li>
-    <li><a href="#learning">How machines learn</a></li>
-    <li><a href="#regression">Regression &amp; gradient descent</a></li>
-    <li><a href="#data">Data: preparing &amp; splitting</a></li>
-    <li><a href="#classification">Classification &amp; its metrics</a></li>
-    <li><a href="#trees">Decision trees &amp; forests</a></li>
-    <li><a href="#nn">Neural networks (the MLP)</a></li>
-    <li><a href="#project">Lessons from the project</a></li>
-    <li><a href="#code">The code pattern</a></li>
-    <li><a href="#today">How this connects to today's AI</a></li>
-    <li><a href="#glossary">Glossary</a></li>
-  </ol>
-</nav>
-
-<!-- 1 -->
-<h2 id="map">1. The map of AI</h2>
-<p>The whole course fits in one tree. The key question at the top: <b>who makes the rules?</b></p>
-<pre><code>AI
-├── Rule-based (a human writes the rules)
-│   ├── Expert systems   IF–THEN rules + inference engine
-│   └── FSMs             states + transitions
-└── Machine learning (the machine learns the rules from data)
-    ├── Supervised        examples WITH correct answers
-    │   ├── Regression        → a number     (linear regression, tree, NN)
-    │   └── Classification    → a category   (tree, random forest, perceptron, NN)
-    ├── Unsupervised      no answers: find groups (clustering)
-    └── Reinforcement     trial and error with rewards</code></pre>
-
-<h3>Four levels, from "why" to "how"</h3>
-<div class="tablewrap"><table>
-<tr><th>Level</th><th>Question it answers</th><th>House-price example</th></tr>
-<tr><td><b>Type of learning</b></td><td>What data do I have?</td><td>Supervised (we have past prices)</td></tr>
-<tr><td><b>Task</b></td><td>What kind of answer do I want?</td><td>Regression (a number)</td></tr>
-<tr><td><b>Method</b></td><td>Which technique does the task?</td><td>Linear regression (w·x + b)</td></tr>
-<tr><td><b>Training algorithm</b></td><td>How does it find its numbers?</td><td>Gradient descent finds w and b</td></tr>
-</table></div>
-<div class="takeaway"><b>Takeaway:</b> start from the answer you want (the task). The task decides the type of learning; then pick a method that fits the task. Gradient descent sits below the method: it's how weight-based methods learn.</div>
-
-<div class="tablewrap"><table>
-<tr><th></th><th>Supervised</th><th>Unsupervised</th><th>Reinforcement</th></tr>
-<tr><td>Data</td><td>Features + correct target</td><td>Features only</td><td>No dataset: it acts and gets rewards</td></tr>
-<tr><td>Goal</td><td>Predict the target for new cases</td><td>Find hidden groups/structure</td><td>Learn the best actions (a policy)</td></tr>
-<tr><td>Example</td><td>Spam filter, house prices, banknotes</td><td>Customer segments</td><td>AlphaGo, robot walking</td></tr>
-</table></div>
-
-<!-- 2 -->
-<h2 id="rules">2. Rule-based AI: intelligence without learning</h2>
-<div class="grid2">
-  <div class="card">
-    <h3 style="margin-top:0">Expert systems</h3>
-    <p>A human expert's knowledge written as <b>IF … THEN</b> rules. An <b>inference engine</b> matches rules to facts and chains conclusions (e.g. MYCIN, 1972).</p>
-    <p><b>Parts:</b> knowledge base (rules), working memory (this case's facts), inference engine, user interface, explanation facility.</p>
-    <p><b>Forward chaining</b> = "what can I conclude?" (data-driven). <b>Backward chaining</b> = "can I prove this?" (goal-driven; MYCIN).</p>
-    <p><b>Strength:</b> explainable, no data needed. <b>Weakness:</b> rules are slow to write, fragile and never improve.</p>
+<!-- HERO -->
+<section class="band">
+ <div class="in">
+  <div class="top">
+   <div>
+    <h1>CS340, on one map</h1>
+    <p class="sub">AI either follows rules a person wrote, or learns them from data. Every idea in the course sits on one of these two lines.</p>
+   </div>
+   <button class="toggle" id="themebtn" type="button">Light / dark</button>
   </div>
-  <div class="card">
-    <h3 style="margin-top:0">Finite state machines</h3>
-    <p>The agent is always in <b>one state</b> and switches on events (Wander → sees enemy → Attack).</p>
-    <p><b>Strength:</b> very fast (one lookup), simple, predictable. Standard in game AI.</p>
-    <p><b>Weakness:</b> it <b>explodes</b>. States grow as 2<sup>conditions</sup>, arrows as states². Only yes/no facts, and counting is awkward.</p>
+  <div class="scroll">
+  <svg class="map" viewBox="0 0 1000 400" role="img" aria-label="Metro map: from AI, a red rule-based line runs through expert systems, FSMs and hand-built trees; a blue learning line runs through machine learning, supervised, classification, decision trees and neural networks; a green branch runs to regression and linear regression; a grey stub leads to unsupervised and reinforcement learning. Decision trees are the interchange of both lines.">
+   <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 230 L160 130 L640 130 L740 230" stroke="var(--red)"/>
+    <path d="M60 230 L900 230" stroke="var(--blue)"/>
+    <path d="M380 230 L460 310 L680 310" stroke="var(--green)"/>
+    <path d="M220 230 L220 370" stroke="var(--muted)"/>
+   </g>
+   <path d="M680 310 C780 310 860 300 900 245" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="6 6"/>
+   <text x="790" y="330" font-size="13" fill="var(--muted)">same engine: gradient descent</text>
+   <g stroke="var(--ink)" stroke-width="4" fill="var(--bg)">
+    <circle cx="60" cy="230" r="16"/>
+    <circle cx="300" cy="130" r="9"/><circle cx="450" cy="130" r="9"/><circle cx="600" cy="130" r="9"/>
+    <circle cx="220" cy="230" r="9"/><circle cx="380" cy="230" r="9"/><circle cx="560" cy="230" r="9"/>
+    <circle cx="900" cy="230" r="14"/>
+    <circle cx="520" cy="310" r="9"/><circle cx="680" cy="310" r="9"/>
+    <circle cx="220" cy="310" r="9"/><circle cx="220" cy="370" r="9"/>
+    <rect x="726" y="212" width="28" height="36" rx="14"/>
+   </g>
+   <text x="60" y="270" font-size="18" font-weight="800" text-anchor="middle">AI</text>
+   <text x="148" y="122" font-size="15" font-weight="800" fill="var(--red)" text-anchor="end">Rule-based</text>
+   <text x="300" y="112" font-size="14" text-anchor="middle">Expert systems</text>
+   <text x="450" y="112" font-size="14" text-anchor="middle">FSMs</text>
+   <text x="600" y="112" font-size="14" text-anchor="middle">Hand-built trees</text>
+   <text x="220" y="210" font-size="14" text-anchor="end" dx="-8">Machine learning</text>
+   <text x="380" y="212" font-size="14" text-anchor="middle">Supervised</text>
+   <text x="560" y="262" font-size="14" text-anchor="middle">Classification</text>
+   <text x="740" y="275" font-size="14" font-weight="800" text-anchor="middle">Decision trees</text>
+   <text x="740" y="293" font-size="12" text-anchor="middle" fill="var(--muted)">built by hand or learned</text>
+   <text x="900" y="270" font-size="14" font-weight="800" text-anchor="middle">Neural nets</text>
+   <text x="900" y="288" font-size="12" text-anchor="middle" fill="var(--muted)">the MLP</text>
+   <text x="520" y="342" font-size="14" text-anchor="middle" fill="var(--green)" font-weight="800">Regression</text>
+   <text x="680" y="342" font-size="14" text-anchor="middle">Linear regression</text>
+   <text x="236" y="315" font-size="14">Unsupervised · clusters</text>
+   <text x="236" y="375" font-size="14">Reinforcement · rewards</text>
+  </svg>
   </div>
-</div>
-<div class="takeaway"><b>Takeaway:</b> hand-written rules work for small, well-understood problems and can explain themselves, but they don't scale and can't learn. That limitation is the reason machine learning exists.</div>
+  <p class="hint">Swipe the map sideways to see all of it →</p>
+  <div class="legend">
+   <span style="--c:var(--red)">follows rules a person wrote</span>
+   <span style="--c:var(--blue)">learns from examples with answers</span>
+   <span style="--c:var(--green)">predicts a number</span>
+  </div>
+ </div>
+</section>
 
-<h3>Three ways of reasoning</h3>
-<div class="tablewrap"><table>
-<tr><th>Logic</th><th>Direction</th><th>Certainty</th><th>Used by</th></tr>
-<tr><td><b>Deductive</b></td><td>General rule → specific case</td><td>Guaranteed (if the rules are true)</td><td>Expert systems</td></tr>
-<tr><td><b>Inductive</b></td><td>Many examples → general rule</td><td>Probably true</td><td><b>Machine learning</b></td></tr>
-<tr><td><b>Abductive</b></td><td>One effect → most likely cause</td><td>Best guess</td><td>Diagnosis</td></tr>
-</table></div>
-<div class="trap"><b>Key insight:</b> machine learning <i>is</i> inductive reasoning. That's why it needs many examples, can be fooled by coincidences, and must be tested on unseen data.</div>
+<!-- CORE LOOP -->
+<section class="band alt">
+ <div class="in two">
+  <div>
+   <h2>Every learning method runs the same loop</h2>
+   <p>Linear regression, the MLP and today's chatbots all learn this way. Only the model's shape changes.</p>
+   <p class="lbl">"Learns on its own" = nobody writes the knowledge. Humans still pick the model, data, loss and settings.</p>
+  </div>
+  <svg viewBox="0 0 480 310" role="img" aria-label="A loop of four steps: guess, measure the loss, adjust the weights, repeat.">
+   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker></defs>
+   <g fill="none" stroke="var(--blue)" stroke-width="4" marker-end="url(#ah)">
+    <path d="M277.5 72.7 A95 95 0 0 1 319.3 122.5"/>
+    <path d="M319.3 187.5 A95 95 0 0 1 277.5 237.3"/>
+    <path d="M182.5 237.3 A95 95 0 0 1 140.7 187.5"/>
+    <path d="M140.7 122.5 A95 95 0 0 1 182.5 72.7"/>
+   </g>
+   <g font-weight="800" font-size="16" text-anchor="middle">
+    <text x="240" y="38">1 · Guess</text><text x="240" y="57" font-weight="400" font-size="13" fill="var(--muted)">ŷ = w·x + b</text>
+    <text x="400" y="150">2 · Measure loss</text><text x="400" y="168" font-weight="400" font-size="13" fill="var(--muted)">how wrong? (MSE)</text>
+    <text x="230" y="275">3 · Adjust weights</text><text x="230" y="293" font-weight="400" font-size="13" fill="var(--muted)">gradient descent</text>
+    <text x="64" y="150">4 · Repeat</text><text x="64" y="168" font-weight="400" font-size="13" fill="var(--muted)">until loss stops</text>
+   </g>
+   <text x="230" y="162" font-size="22" font-weight="800" text-anchor="middle" fill="var(--blue)">learn</text>
+  </svg>
+ </div>
+</section>
 
-<!-- 3 -->
-<h2 id="agents">3. Agents: putting a brain to work</h2>
-<p>An <b>agent</b> perceives its environment through <b>sensors</b> and acts on it through <b>actuators</b>, in a continuous <b>Sense → Think → Act</b> loop. Unlike a regular algorithm, it is <b>autonomous</b>, <b>persists</b> over time and <b>keeps state</b> (memory).</p>
-<p class="formula">agent = architecture (body: sensors, actuators) + program (brain: FSM, rules, tree, ML model)</p>
+<!-- GRADIENT DESCENT -->
+<section class="band">
+ <div class="in">
+  <h2>Gradient descent: feel the slope, step downhill</h2>
+  <p>Try every weight and plot the loss: a bowl. Take steps against the slope until the bottom. <b style="white-space:nowrap">w ← w − α × slope</b>, for every weight.</p>
+  <div class="three">
+   <div class="mini"><svg viewBox="0 0 220 130" aria-label="Too small learning rate: many tiny steps, still far from the bottom" role="img"><path d="M15 15 Q110 215 205 15" fill="none" stroke="var(--ink)" stroke-width="2"/><g fill="var(--blue)"><circle cx="30" cy="38" r="4"/><circle cx="36" cy="47" r="4"/><circle cx="42" cy="55" r="4"/><circle cx="48" cy="63" r="4"/><circle cx="54" cy="70" r="4"/></g></svg><b>α too small</b><span>tiny steps, slow, may not finish</span></div>
+   <div class="mini"><svg viewBox="0 0 220 130" aria-label="Good learning rate: steps reach the bottom" role="img"><path d="M15 15 Q110 215 205 15" fill="none" stroke="var(--ink)" stroke-width="2"/><g fill="var(--green)"><circle cx="30" cy="38" r="4"/><circle cx="62" cy="80" r="4"/><circle cx="88" cy="105" r="4"/><circle cx="104" cy="113" r="5"/></g></svg><b>α just right</b><span>steep drop, then flat: converged</span></div>
+   <div class="mini"><svg viewBox="0 0 220 130" aria-label="Too large learning rate: jumps across the bowl and climbs" role="img"><path d="M15 15 Q110 215 205 15" fill="none" stroke="var(--ink)" stroke-width="2"/><polyline points="40,51 178,51 30,38 196,30" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 3"/><g fill="var(--amber)"><circle cx="40" cy="51" r="4"/><circle cx="178" cy="51" r="4"/><circle cx="30" cy="38" r="4"/><circle cx="196" cy="30" r="4"/></g></svg><b>α too big</b><span>overshoots, zigzags, can diverge</span></div>
+  </div>
+ </div>
+</section>
 
-<h3>Describe any agent with PEAS</h3>
-<div class="tablewrap"><table>
-<tr><th></th><th>Means</th><th>Self-driving taxi</th></tr>
-<tr><td><b>P</b></td><td>Performance measure: what counts as success</td><td>Safe, fast, comfortable, profitable</td></tr>
-<tr><td><b>E</b></td><td>Environment</td><td>Roads, traffic, pedestrians</td></tr>
-<tr><td><b>A</b></td><td>Actuators (output: <i>do</i>)</td><td>Steering, brake, accelerator</td></tr>
-<tr><td><b>S</b></td><td>Sensors (input: <i>measure</i>)</td><td>Cameras, GPS, speedometer</td></tr>
-</table></div>
+<!-- SCALING -->
+<section class="band alt">
+ <div class="in two">
+  <div>
+   <h2>Scale the features first</h2>
+   <p>One α for every weight. If salary is 50,000 and age is 40, the loss is a long narrow valley and descent zigzags. Scaled, it is a round bowl.</p>
+   <p class="lbl">Fit the scaler on training data only. Trees don't need it.</p>
+  </div>
+  <svg viewBox="0 0 520 220" role="img" aria-label="Unscaled: narrow elliptical valley with a zigzag path. Scaled: round contours with a straight path to the centre.">
+   <g fill="none" stroke="var(--muted)" stroke-width="1.5">
+    <ellipse cx="130" cy="105" rx="115" ry="22"/><ellipse cx="130" cy="105" rx="80" ry="14"/><ellipse cx="130" cy="105" rx="40" ry="7"/>
+    <circle cx="390" cy="105" r="80"/><circle cx="390" cy="105" r="52"/><circle cx="390" cy="105" r="24"/>
+   </g>
+   <polyline points="30,90 55,122 80,90 105,120 125,95 130,105" fill="none" stroke="var(--amber)" stroke-width="3"/>
+   <line x1="335" y1="48" x2="386" y2="101" stroke="var(--green)" stroke-width="3"/>
+   <circle cx="130" cy="105" r="4" fill="var(--ink)"/><circle cx="390" cy="105" r="4" fill="var(--ink)"/>
+   <text x="130" y="170" font-size="15" font-weight="800" text-anchor="middle">Unscaled</text>
+   <text x="130" y="190" font-size="13" text-anchor="middle" fill="var(--muted)">zigzags slowly</text>
+   <text x="390" y="207" font-size="15" font-weight="800" text-anchor="middle">Scaled</text>
+  </svg>
+ </div>
+</section>
 
-<h3>Environment properties (the right side is harder)</h3>
-<p>Fully ↔ <b>partially observable</b> · deterministic ↔ <b>stochastic</b> · episodic ↔ <b>sequential</b> · static ↔ <b>dynamic</b> · discrete ↔ <b>continuous</b> · single ↔ <b>multi-agent</b>. Taxi driving is the hardest on every one.</p>
+<!-- SPLIT -->
+<section class="band">
+ <div class="in">
+  <h2>Judge a model only on data it has never seen</h2>
+  <p>And check what the test set contains. The banknote file was sorted by class, so cutting it without shuffling gave an unfair test.</p>
+  <div class="two" style="align-items:start;margin-top:12px">
+   <div>
+    <b>Not shuffled, 60/40</b>
+    <div class="dots" id="dotsA"></div>
+    <p class="lbl">Training is almost all genuine. Testing is only forged, so specificity can't even be measured.</p>
+   </div>
+   <div>
+    <b>Shuffled, 90/10</b>
+    <div class="dots" id="dotsB"></div>
+    <p class="lbl">Both sets get a fair mix. This is the test to trust.</p>
+   </div>
+  </div>
+  <div class="legend"><span style="--c:var(--blue)">genuine</span><span style="--c:var(--amber)">forged</span><span style="--c:var(--ink)">train | test cut</span></div>
+ </div>
+</section>
 
-<h3>Five agent types, each adding one thing</h3>
-<div class="tablewrap"><table>
-<tr><th>Type</th><th>Adds</th><th>Example</th></tr>
-<tr><td>Simple reflex</td><td>If–then on the current percept only</td><td>Thermostat</td></tr>
-<tr><td>Model-based</td><td><b>Memory</b> of what it can't see now</td><td>Bot remembering "enemy recently seen"</td></tr>
-<tr><td>Goal-based</td><td>A <b>goal</b>, planning ahead</td><td>GPS finding a route</td></tr>
-<tr><td>Utility-based</td><td>Picks the <b>best</b> way (a score)</td><td>GPS picking the fastest route</td></tr>
-<tr><td>Learning</td><td><b>Improves</b> from experience (performance element, critic, learning element, problem generator)</td><td>ML agent trained on player data</td></tr>
-</table></div>
-<div class="takeaway"><b>Takeaway:</b> <b>rational ≠ perfect</b>. A rational agent picks the action with the best <i>expected</i> result given what it has sensed so far. And autonomy ≠ intelligence: a thermostat is autonomous but barely intelligent.</div>
+<!-- THRESHOLD -->
+<section class="band alt">
+ <div class="in two" style="align-items:start">
+  <div>
+   <h2>Accuracy can lie: look at which mistakes</h2>
+   <p>The model outputs a probability; the threshold turns it into a class. Move it and watch the trade-off.</p>
+   <label for="th" class="lbl">Threshold: <b id="thv">0.50</b></label>
+   <input type="range" id="th" min="0.05" max="0.95" step="0.05" value="0.5">
+   <div class="meter">
+    <div class="row"><span>Sensitivity</span><div class="track"><div class="fill" id="sensB"></div></div><span class="v" id="sensV"></span></div>
+    <div class="row"><span>Specificity</span><div class="track"><div class="fill" id="specB" style="background:var(--green)"></div></div><span class="v" id="specV"></span></div>
+   </div>
+   <p class="lbl">Sensitivity = TP/(TP+FN): fakes caught. Specificity = TN/(TN+FP): real notes cleared.</p>
+  </div>
+  <div>
+   <svg id="thfig" viewBox="0 0 520 150" role="img" aria-label="Genuine and forged notes placed by predicted probability of being forged, with a movable threshold line."></svg>
+   <div class="cm">
+    <div class="h"></div><div class="h">Says forged</div><div class="h">Says genuine</div>
+    <div class="h">Forged</div><div class="ok"><b id="tp"></b>TP caught</div><div class="bad"><b id="fn"></b>FN missed</div>
+    <div class="h">Genuine</div><div class="bad"><b id="fp"></b>FP false alarm</div><div class="ok"><b id="tn"></b>TN cleared</div>
+   </div>
+  </div>
+ </div>
+</section>
 
-<!-- 4 -->
-<h2 id="learning">4. How machines learn: the core loop</h2>
-<p>Every learning method in the course follows the same five steps. Only the model's shape and the way it adjusts change.</p>
-<div class="tablewrap"><table>
-<tr><th>Step</th><th>What it means</th><th>Taxi fare example</th></tr>
-<tr><td>1. Create a model</td><td>Choose the shape of the answer</td><td>fare = w × km + b</td></tr>
-<tr><td>2. Parameterise</td><td>Give it adjustable numbers</td><td>start w = 0, b = 0</td></tr>
-<tr><td>3. Measure the error</td><td>Compare predictions with real answers (the loss)</td><td>MSE is huge</td></tr>
-<tr><td>4. Adjust</td><td>Change the numbers to reduce the error</td><td>gradient descent nudges w, b</td></tr>
-<tr><td>5. Repeat</td><td>Until the error stops shrinking</td><td>ends at w = 2, b = 3</td></tr>
-</table></div>
-<div class="takeaway"><b>"How can an agent learn?"</b> Through machine learning: a learning agent's <b>critic</b> gives feedback and its <b>learning element</b> improves the behaviour, using this loop. The simplest example is linear regression, where gradient descent adjusts w and b to minimise the MSE.</div>
-<p><b>"Learns on its own"</b> means nobody writes the knowledge by hand. Humans still choose the model, the data, the loss and the settings; the machine finds the numbers. Most models also stop learning after training: their weights are frozen.</p>
+<!-- AGENTS -->
+<section class="band">
+ <div class="in">
+  <h2>An agent is the body, the AI is the brain</h2>
+  <p>It senses, thinks and acts in a loop that never ends. The brain can be an FSM, a rulebook or a learned model.</p>
+  <div class="two" style="margin-top:12px">
+   <svg viewBox="0 0 520 200" role="img" aria-label="The environment sends percepts to the agent's sensors; the brain decides; actuators act back on the environment.">
+    <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+    <rect x="10" y="40" width="150" height="120" rx="14" fill="var(--panel)" stroke="var(--rule)"/>
+    <text x="85" y="105" font-size="16" font-weight="800" text-anchor="middle">Environment</text>
+    <rect x="300" y="30" width="210" height="140" rx="14" fill="none" stroke="var(--ink)" stroke-width="2"/>
+    <text x="405" y="62" font-size="14" text-anchor="middle">Sensors</text>
+    <rect x="345" y="78" width="120" height="40" rx="20" fill="var(--blue)"/>
+    <text x="405" y="104" font-size="15" font-weight="800" text-anchor="middle" fill="#fff" style="stroke:none">Brain</text>
+    <text x="405" y="150" font-size="14" text-anchor="middle">Actuators</text>
+    <path d="M160 70 L300 60" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah2)"/>
+    <path d="M300 145 L160 135" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah2)"/>
+    <text x="230" y="52" font-size="13" text-anchor="middle" fill="var(--muted)">percepts</text>
+    <text x="230" y="160" font-size="13" text-anchor="middle" fill="var(--muted)">actions</text>
+   </svg>
+   <div>
+    <b>Describe any agent with PEAS</b>
+    <p class="lbl">Performance measure · Environment · Actuators (do) · Sensors (measure)</p>
+    <b style="display:block;margin-top:10px">Five agent types, each adds one thing</b>
+    <div class="steps">
+     <div style="height:56px">Reflex<span>rules on now</span></div>
+     <div style="height:76px">Model-based<span>+ memory</span></div>
+     <div style="height:96px">Goal-based<span>+ a goal</span></div>
+     <div style="height:116px">Utility<span>+ the best way</span></div>
+     <div style="height:136px">Learning<span>+ improves</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
 
-<!-- 5 -->
-<h2 id="regression">5. Regression and gradient descent</h2>
-<p><b>Regression</b> predicts a <b>number</b> (price, temperature, disease progression). Being close counts as partly right.</p>
-<p class="formula">ŷ = w·x + b &nbsp;&nbsp; (w = weight/slope, b = bias/intercept)</p>
-<p>With many features: ŷ = w₁x₁ + w₂x₂ + … + b. One neuron of a neural network does exactly this calculation.</p>
+<!-- RULES -->
+<section class="band alt">
+ <div class="in two">
+  <div>
+   <h2>Hand-written rules don't scale</h2>
+   <p>Expert systems explain themselves and need no data, but rules are slow to write and never improve. FSMs explode: every yes/no condition doubles the states.</p>
+   <p class="lbl">Machine learning is induction: many examples → a general rule. Probably true, so it must be tested.</p>
+  </div>
+  <div class="bars" aria-label="FSM states grow as 2 to the power of the number of conditions">
+   <b>FSM states = 2<sup>conditions</sup></b>
+   <div id="fsm"></div>
+  </div>
+ </div>
+</section>
 
-<h3>The loss: how wrong is the model?</h3>
-<p class="formula">MSE = (1/n) · Σ (yᵢ − ŷᵢ)²</p>
-<p>Error for each example → square it → average. Squaring makes every error positive and punishes big errors much more. RMSE = √MSE brings it back to the original units. <b>R²</b> (0–1) says how much of the target's variation the model explains.</p>
-<div class="tablewrap"><table>
-<tr><th>Real</th><th>Predicted</th><th>Error</th><th>Squared</th></tr>
-<tr><td>10</td><td>8</td><td>2</td><td>4</td></tr>
-<tr><td>5</td><td>6</td><td>−1</td><td>1</td></tr>
-<tr><td>7</td><td>7</td><td>0</td><td>0</td></tr>
-<tr><td colspan="3"><b>MSE</b> = (4 + 1 + 0) / 3</td><td><b>1.67</b></td></tr>
-</table></div>
+<!-- MLP -->
+<section class="band">
+ <div class="in two">
+  <div>
+   <h2>A neural network is many small regressions</h2>
+   <p>Each neuron: weighted sum + bias, then a bend (ReLU, or logistic for a probability). Weights sit on the connections and belong to the receiving neuron.</p>
+   <p class="lbl">Backpropagation finds every slope; gradient descent takes the step. The project's 4–10–5–1 network has 95 weights.</p>
+  </div>
+  <svg id="nn" viewBox="0 0 520 240" role="img" aria-label="An MLP: 4 inputs, hidden layers of 6 and 5 neurons, 1 output giving the probability of forged, fully connected."></svg>
+ </div>
+</section>
 
-<h3>Gradient descent: walking downhill in fog</h3>
-<svg viewBox="0 0 420 190" role="img" aria-label="U-shaped loss curve with steps walking down to the minimum">
-  <path d="M40 30 Q210 330 380 30" fill="none" class="svg-line" stroke-width="2"/>
-  <circle cx="70" cy="68" r="5" class="svg-acc"/>
-  <circle cx="120" cy="116" r="5" class="svg-acc"/>
-  <circle cx="160" cy="141" r="5" class="svg-acc"/>
-  <circle cx="190" cy="152" r="5" class="svg-acc"/>
-  <circle cx="210" cy="155" r="6" class="svg-acc"/>
-  <text x="40" y="20" class="svg-text">loss</text>
-  <text x="360" y="180" class="svg-text">w</text>
-  <text x="225" y="172" class="svg-text">minimum = best w</text>
-  <text x="78" y="62" class="svg-text">start</text>
-</svg>
-<p>Try every w and plot the loss: you get a <b>U shape</b> (a bowl, with w and b). The bottom is the best w. We can't see the whole curve, only the <b>slope (gradient)</b> where we stand. It points uphill, so step the other way:</p>
-<p class="formula">w ← w − α × slope &nbsp;&nbsp; (and the same for b, with its own slope)</p>
-<p>Each step lowers the loss. Near the bottom the slope shrinks, so the steps shrink. Stop when the loss stops improving: <b>convergence</b>. Linear regression is <b>convex</b> (one bottom), so gradient descent always finds the best line.</p>
+<!-- PROJECT -->
+<section class="band alt">
+ <div class="in">
+  <h2>What the banknote project taught</h2>
+  <div class="big">
+   <div class="tile"><div class="fig-n">10×</div><p>lower loss with learning rate 0.1 than 0.01, in every case. Step size decides how far training gets.</p></div>
+   <div class="tile"><div class="fig-n warn">0.909</div><p>accuracy on the unshuffled split looked fine, but it only tested forged notes. Check the test.</p></div>
+   <div class="tile"><div class="fig-n">~10</div><p>epochs for (10, 5) to settle, while (5,) was still learning at 200. Read the graphs, not just the score.</p></div>
+   <div class="tile"><div class="fig-n">8 runs</div><p>scored 1.0 on everything. When scores tie, choose the balance: convergence, loss, size, time.</p></div>
+  </div>
+ </div>
+</section>
 
-<h3>The learning rate α (the step size)</h3>
-<div class="tablewrap"><table>
-<tr><th>α</th><th>What happens</th><th>Loss curve</th></tr>
-<tr><td>Too large</td><td>Overshoots the bottom, zigzags, may diverge</td><td>Jumpy or rising</td></tr>
-<tr><td>Too small</td><td>Very slow; may not finish in time</td><td>Slowly sloping</td></tr>
-<tr><td>Just right</td><td>Clean convergence</td><td>Steep drop, then flat</td></tr>
-</table></div>
-<p>α is a <b>hyperparameter</b>: you set it before training. An <b>epoch</b> is one full pass through the training data. <b>Adaptive</b> learning rates shrink the step when the loss stops improving.</p>
-<div class="takeaway"><b>Takeaway:</b> measure how wrong you are (loss), feel which way is downhill (gradient), take a small step (α), repeat. This one idea trains almost every modern model.</div>
-<p><b>In scikit-learn:</b> <code>LinearRegression</code> solves the best line directly with a formula (Normal Equation, no steps); <code>SGDRegressor</code> uses gradient descent. They give almost the same result.</p>
+<!-- CODE -->
+<section class="band">
+ <div class="in">
+  <h2>Every scikit-learn model, six steps</h2>
+  <div class="chips">
+   <span class="chip"><i>1</i>Load</span><span class="chip"><i>2</i>Split</span><span class="chip"><i>3</i>Scale</span><span class="chip"><i>4</i>Fit</span><span class="chip"><i>5</i>Predict</span><span class="chip"><i>6</i>Score</span>
+  </div>
+<pre><code>X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+scaler = StandardScaler(); X_train = scaler.fit_transform(X_train); X_test = scaler.transform(X_test)
+model = LinearRegression()        # or SGDRegressor(), MLPClassifier(hidden_layer_sizes=(10, 5))
+model.fit(X_train, y_train)       # learn
+y_pred = model.predict(X_test)    # apply to unseen data
+mean_squared_error(y_test, y_pred)   # or accuracy_score / confusion_matrix</code></pre>
+ </div>
+</section>
 
-<!-- 6 -->
-<h2 id="data">6. Data: preparing and splitting</h2>
-<h3>Preprocess before training</h3>
-<p>Fix missing values, encode categories as numbers, handle outliers, and <b>scale</b> features to a common range.</p>
-<div class="tablewrap"><table>
-<tr><th></th><th>Min-max (<code>MinMaxScaler</code>)</th><th>Z-score (<code>StandardScaler</code>)</th></tr>
-<tr><td>Formula</td><td>(x − min) / (max − min)</td><td>(x − mean) / std</td></tr>
-<tr><td>Result</td><td>0 to 1</td><td>mean 0, std 1</td></tr>
-<tr><td>Outliers</td><td>Sensitive</td><td>More robust (usual choice)</td></tr>
-</table></div>
-<p><b>Why scaling matters:</b> gradient descent uses one α for every weight, but each weight's slope grows with its feature's size. Salary (50,000) would take giant steps while age (40) barely moves. Scaled features turn the long narrow valley into a round bowl, so training goes straight to the bottom. Trees don't need scaling.</p>
+<!-- TODAY -->
+<section class="band alt">
+ <div class="in">
+  <h2>Today's chatbots are this course at enormous scale</h2>
+  <p>A giant neural network, trained with gradient descent to classify the next word, then shaped by supervised examples and reinforcement learning.</p>
+  <div class="chips">
+   <span class="chip"><i>→</i>text becomes tokens</span><span class="chip"><i>→</i>billions of weights</span><span class="chip"><i>→</i>predict the next token</span><span class="chip"><i>→</i>fine-tune on examples</span><span class="chip"><i>→</i>RL from human feedback</span>
+  </div>
+  <footer>CS340 Introduction to AI &amp; Machine Learning · Fall 2026 · Ntouanoglou Konstantinos · from my study guide and course project</footer>
+ </div>
+</section>
 
-<h3>Train/test split</h3>
-<p>Train on one part (typically 70–90%), evaluate on the rest (the data the model has <b>never seen</b>). The test set simulates the real world.</p>
-<div class="trap"><b>Two classic mistakes:</b> (1) fitting the scaler on all the data, which <b>leaks</b> test information and gives a too-good score. Fit on training data only, then transform both. (2) Splitting <b>sorted</b> data without shuffling: in the project, the banknote file was sorted by class, so the unshuffled 60/40 split trained on almost only genuine notes and tested on only forged ones.</div>
-<p><b>Overfitting</b> = memorising the training data (including its noise) instead of the pattern: great on training data, poor on new data. Spot it as a gap between training and test results. Fight it with a test set, cross-validation, early stopping, regularisation, smaller models and more data.</p>
-<p><b>No Free Lunch:</b> no algorithm is best for every problem, so try several and compare them on a held-out test set.</p>
-
-<!-- 7 -->
-<h2 id="classification">7. Classification and its metrics</h2>
-<p><b>Classification</b> predicts a <b>category</b> from a fixed list (spam/not spam, genuine/forged, digit 0–9). There's no "close": it's right or wrong.</p>
-<div class="trap"><b>Trap:</b> digits 0–9 look like numbers but are category names, so predicting them is classification.</div>
-
-<h3>The confusion matrix ("positive" = the thing you're looking for)</h3>
-<div class="tablewrap"><table>
-<tr><th></th><th>Predicted positive</th><th>Predicted negative</th></tr>
-<tr><th>Actually positive</th><td><b>TP</b>: correctly caught</td><td><b>FN</b>: missed</td></tr>
-<tr><th>Actually negative</th><td><b>FP</b>: false alarm</td><td><b>TN</b>: correctly cleared</td></tr>
-</table></div>
-
-<div class="tablewrap"><table>
-<tr><th>Metric</th><th>Formula</th><th>Question it answers</th><th>Lowered by</th></tr>
-<tr><td><b>Accuracy</b></td><td>(TP + TN) / all</td><td>How many were right overall?</td><td>Any mistake</td></tr>
-<tr><td><b>Sensitivity</b></td><td>TP / (TP + FN)</td><td>Of the real positives, how many did it <b>catch</b>?</td><td>False negatives</td></tr>
-<tr><td><b>Specificity</b></td><td>TN / (TN + FP)</td><td>Of the real negatives, how many did it <b>clear</b>?</td><td>False positives</td></tr>
-<tr><td><b>Precision</b></td><td>TP / (TP + FP)</td><td>Of its positive calls, how many were right?</td><td>False positives</td></tr>
-</table></div>
-
-<h3>The threshold: trading one mistake for another</h3>
-<p>Most classifiers output a probability; the <b>threshold</b> (default 0.5) turns it into a class. <b>Lower</b> it and you catch more positives (sensitivity ↑) but raise more false alarms (specificity ↓). <b>Raise</b> it for the opposite. The threshold is a human choice, based on which mistake costs more.</p>
-<div class="takeaway"><b>Takeaway:</b> choose metrics by the cost of each mistake. For banknotes or diseases, missing a positive is worse, so sensitivity matters most. And when a condition is rare, even a "90% accurate" test produces many false alarms.</div>
-
-<!-- 8 -->
-<h2 id="trees">8. Decision trees and random forests</h2>
-<p>A <b>decision tree</b> is a flowchart of questions ending in a class. Each root-to-leaf path is one IF–THEN rule (an OR of ANDs). It's the bridge from rules to learning: the same tree can be <b>written by hand</b> (rule-based) or <b>learned from examples</b> (machine learning).</p>
-<ul>
-  <li><b>Question order matters:</b> learning a tree mostly means picking the most useful question first.</li>
-  <li><b>vs FSM:</b> compact and readable instead of exploding; memory of the past is added with "internal sensors" (e.g. enemy-recently-seen).</li>
-  <li><b>No scaling needed</b>, handles numbers and categories, easy to explain.</li>
-  <li><b>Weakness:</b> a single tree overfits easily.</li>
-</ul>
-<p><b>Random forest</b> = many trees, each trained on a random sample with random features, then a majority vote. Their errors partly cancel out ("ask 100 people"), so it's more reliable than one tree, and often the first thing to try on table data.</p>
-
-<!-- 9 -->
-<h2 id="nn">9. Neural networks: the MLP</h2>
-<p>A neural network is a much more powerful linear regression. Each <b>neuron</b> computes a weighted sum plus a bias, then "bends" it with an <b>activation function</b>:</p>
-<p class="formula">output = activation( w₁x₁ + w₂x₂ + … + b )</p>
-<ul>
-  <li><b>Weights live on the connections</b> and belong to the <b>receiving</b> neuron. Inputs are the data (different for every example); weights are what the network learns (the same for every example).</li>
-  <li><b>Activations:</b> ReLU (negatives → 0) in hidden layers; logistic/sigmoid (squeezes to 0–1, a probability) at the output for yes/no.</li>
-  <li><b>Layers:</b> input layer (one neuron per feature, no calculation) → hidden layers (learn combinations of features) → output layer (the answer).</li>
-  <li><b>Fully connected:</b> every neuron links to every neuron in the next layer. The 4–10–5–1 network has 4×10 + 10×5 + 5×1 = 95 weights.</li>
-  <li><b>Training:</b> backpropagation finds every weight's slope; gradient descent (e.g. SGD) takes the step. It's the same loop as linear regression, with many more weights.</li>
-  <li><b>Perceptron</b> (1958): a single neuron with a step function. It can only separate classes with a straight line, which is why we need multiple layers.</li>
-</ul>
-<h3>Reading training graphs</h3>
-<div class="tablewrap"><table>
-<tr><th>Graph</th><th>Shows</th><th>Converged when</th></tr>
-<tr><td>Error (loss) graph</td><td>How the loss changes per epoch</td><td>The curve flattens out</td></tr>
-<tr><td>Weight graph</td><td>How individual weights change per epoch</td><td>The lines become horizontal</td></tr>
-</table></div>
-<div class="trap"><b>Careful:</b> a curve can <i>look</i> flat only because of the axis scale. Check the numbers or the weight graph before saying it has stopped learning. And flat at a <b>high</b> loss means stuck, not finished.</div>
-
-<!-- 10 -->
-<h2 id="project">10. Lessons from the course project</h2>
-<p>The project: an MLP (scikit-learn) that classifies banknotes as genuine or forged from 4 image features (variance, skewness, curtosis, entropy), with a 7-option menu and an 18-run experiment (3 topologies × 3 learning steps × 2 splits).</p>
-<div class="tablewrap"><table>
-<tr><th>Finding</th><th>The general lesson</th></tr>
-<tr><td>The unshuffled 60/40 split looked decent (0.91–0.99) but tested only forged notes, so specificity couldn't be measured.</td><td>A good score on an unfair test means nothing. Check what the test set actually contains.</td></tr>
-<tr><td>Precision was 1.0 on split 1 "for free": with no genuine notes, false positives were impossible.</td><td>Some perfect metrics are automatic. Ask whether a mistake was even possible.</td></tr>
-<tr><td>Learning rate 0.1 ended with about 10× lower loss than 0.01 in every case.</td><td>The step size controls how far training gets in a fixed number of epochs.</td></tr>
-<tr><td>Adaptive mode ended with a slightly higher loss than constant every time.</td><td>Shrinking the step too early slows learning on an easy problem.</td></tr>
-<tr><td>The (5,) network was still learning at epoch 200; (10, 5) settled within about 10 epochs.</td><td>Network size changes learning speed. Watch the graphs, not just the final score.</td></tr>
-<tr><td>8 runs scored 1.0 on everything; (10, 5) with 0.1 constant won on fast convergence and low loss.</td><td>When scores tie, decide on the balance: accuracy, epochs to converge, size and time.</td></tr>
-<tr><td>All results came from one split of 138 test notes, with one random seed.</td><td>A single test can be lucky. Cross-validation and several seeds make results trustworthy.</td></tr>
-<tr><td>The best run converged by about epoch 20 but trained for 200.</td><td>Early stopping saves time without losing accuracy.</td></tr>
-</table></div>
-
-<!-- 11 -->
-<h2 id="code">11. The code pattern to remember</h2>
-<p>Every scikit-learn model follows the same six steps: <b>Load → Split → Scale → Fit → Predict → Score</b>.</p>
-<pre><code>from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LinearRegression      # or SGDRegressor
-from sklearn.neural_network import MLPClassifier        # for classification
-from sklearn.metrics import mean_squared_error, r2_score, accuracy_score, confusion_matrix
-
-# 1. LOAD: X = features, y = target
-# 2. SPLIT (shuffle! random_state makes it repeatable)
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-# 3. SCALE: fit on TRAIN only, transform both
-scaler = StandardScaler()
-X_train = scaler.fit_transform(X_train)
-X_test  = scaler.transform(X_test)
-
-# 4. FIT (learn the weights)
-model = LinearRegression()
-# model = MLPClassifier(hidden_layer_sizes=(10, 5), solver="sgd", learning_rate_init=0.1)
-model.fit(X_train, y_train)
-
-# 5. PREDICT on unseen data
-y_pred = model.predict(X_test)
-
-# 6. SCORE
-print(mean_squared_error(y_test, y_pred), r2_score(y_test, y_pred))   # regression
-# print(accuracy_score(y_test, y_pred), confusion_matrix(y_test, y_pred))  # classification</code></pre>
-<ul>
-  <li><code>fit</code> = learn (needs X and y); <code>predict</code> = apply (needs only X). Swapping models changes only the <code>model = …</code> line.</li>
-  <li><code>partial_fit</code> trains one epoch at a time, which lets you record the weights after every epoch.</li>
-  <li>The libraries: <b>numpy</b> (arrays), <b>pandas</b> (tables), <b>matplotlib</b> (plots), <b>scikit-learn</b> (machine learning).</li>
-</ul>
-
-<!-- 12 -->
-<h2 id="today">12. How this connects to today's AI</h2>
-<p>The course is the foundation modern AI is built on. A chatbot is a giant neural network trained with the same loop.</p>
-<div class="tablewrap"><table>
-<tr><th>Course concept</th><th>In a large language model</th></tr>
-<tr><td>w·x + b, neurons in layers</td><td>A Transformer with billions of weights</td></tr>
-<tr><td>Classification</td><td>Predicting the next token (one class out of ~100,000)</td></tr>
-<tr><td>Loss</td><td>Cross-entropy</td></tr>
-<tr><td>Gradient descent + backpropagation</td><td>The same, with an improved optimiser (Adam), in mini-batches on thousands of GPUs</td></tr>
-<tr><td>Supervised learning</td><td>Fine-tuning on example conversations</td></tr>
-<tr><td>Reinforcement learning, the learning agent's critic</td><td>RLHF: human preferences act as rewards</td></tr>
-<tr><td>Encoding categories as numbers</td><td>Tokens and embeddings</td></tr>
-<tr><td>Agents: sense → think → act</td><td>LLM agents using tools in a loop</td></tr>
-</table></div>
-<p>What still holds everywhere: train/test discipline, overfitting, data leakage, scaling, choosing metrics by the cost of mistakes. Decision trees and gradient boosting remain the go-to for table data; expert systems are mostly historical; FSMs live on in games and robotics.</p>
-
-<!-- 13 -->
-<h2 id="glossary">13. Glossary</h2>
-<div class="tablewrap"><table>
-<tr><th>Term</th><th>Meaning</th></tr>
-<tr><td>Feature / target</td><td>The input the model looks at / the correct answer it learns to predict</td></tr>
-<tr><td>Weight, bias</td><td>The numbers a model learns (slope and offset)</td></tr>
-<tr><td>Loss (cost)</td><td>How wrong the predictions are; training minimises it</td></tr>
-<tr><td>MSE / RMSE / R²</td><td>Average squared error / its square root / share of variation explained</td></tr>
-<tr><td>Gradient</td><td>The slope of the loss; points uphill</td></tr>
-<tr><td>Learning rate (step)</td><td>Size of each weight update; a hyperparameter</td></tr>
-<tr><td>Epoch</td><td>One full pass through the training data</td></tr>
-<tr><td>Convergence</td><td>The loss (and weights) stop changing; learning has finished</td></tr>
-<tr><td>Overfitting</td><td>Memorising the training data instead of the general pattern</td></tr>
-<tr><td>Data leakage</td><td>Test information sneaking into training, giving a too-good score</td></tr>
-<tr><td>Threshold</td><td>The probability cut-off that turns an output into a class</td></tr>
-<tr><td>Activation function</td><td>The "bend" after a neuron's weighted sum (ReLU, sigmoid)</td></tr>
-<tr><td>Backpropagation</td><td>Computes every weight's gradient, layer by layer</td></tr>
-<tr><td>Cross-validation</td><td>Testing on several different splits and averaging the results</td></tr>
-<tr><td>Agent / PEAS</td><td>Something that senses and acts / Performance, Environment, Actuators, Sensors</td></tr>
-<tr><td>Inference engine</td><td>The part of an expert system that applies rules to facts</td></tr>
-<tr><td>Induction</td><td>Specific examples → general rule; what machine learning does</td></tr>
-</table></div>
-
-<footer>
-  CS340 Introduction to AI &amp; Machine Learning · Fall 2026 · Ntouanoglou Konstantinos<br>
-  Built from my study guide and the course project.
-</footer>
-
-</div>
 <script>
-(function(){
-  var btn=document.getElementById('themebtn'), root=document.documentElement, key='cs340-theme';
-  try{ var saved=localStorage.getItem(key); if(saved){ root.setAttribute('data-theme',saved); } }catch(e){}
-  btn.addEventListener('click',function(){
-    var cur=root.getAttribute('data-theme');
-    if(!cur){ cur=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }
-    var next=cur==='dark'?'light':'dark';
+{
+  const root=document.documentElement;
+  const btn=document.getElementById('themebtn');
+  try{const s=localStorage.getItem('cs340-theme');if(s)root.setAttribute('data-theme',s);}catch(e){}
+  btn.addEventListener('click',()=>{
+    let cur=root.getAttribute('data-theme');
+    if(!cur)cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    const next=cur==='dark'?'light':'dark';
     root.setAttribute('data-theme',next);
-    try{ localStorage.setItem(key,next); }catch(e){}
+    try{localStorage.setItem('cs340-theme',next);}catch(e){}
   });
-})();
+
+  // split dots: 762 genuine / 610 forged ≈ 17 / 13 of 30
+  const sorted=Array.from({length:30},(_,i)=>i<17?'g':'f');
+  const dot=t=>`<span class="d${t==='f'?' f':''}"></span>`;
+  const cut='<span class="d cut"></span>';
+  document.getElementById('dotsA').innerHTML=sorted.slice(0,18).map(dot).join('')+cut+sorted.slice(18).map(dot).join('');
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const mixed=sorted.slice().sort(()=>rnd()-.5);
+  if(!mixed.slice(27).includes('g'))mixed[27]='g';
+  if(!mixed.slice(27).includes('f'))mixed[28]='f';
+  document.getElementById('dotsB').innerHTML=mixed.slice(0,27).map(dot).join('')+cut+mixed.slice(27).map(dot).join('');
+
+  // threshold demo
+  const genuine=[.04,.08,.1,.14,.18,.22,.25,.3,.33,.38,.42,.47,.55,.62];
+  const forged=[.36,.45,.52,.58,.63,.68,.72,.76,.8,.84,.88,.92,.95,.97];
+  const svg=document.getElementById('thfig');
+  const X=v=>30+v*460;
+  const draw=t=>{
+    const tp=forged.filter(v=>v>=t).length, fn=forged.length-tp;
+    const fp=genuine.filter(v=>v>=t).length, tn=genuine.length-fp;
+    let s='';
+    s+=`<line x1="30" y1="120" x2="490" y2="120" stroke="var(--rule)" stroke-width="2"/>`;
+    s+=`<text x="30" y="142" font-size="12" fill="var(--muted)">0 · surely genuine</text><text x="490" y="142" font-size="12" text-anchor="end" fill="var(--muted)">surely forged · 1</text>`;
+    s+=`<text x="4" y="44" font-size="12" fill="var(--muted)">real</text><text x="4" y="94" font-size="12" fill="var(--muted)">fake</text>`;
+    genuine.forEach(v=>{s+=`<circle cx="${X(v)}" cy="40" r="8" fill="var(--blue)" opacity="${v>=t?1:.45}"/>`;});
+    forged.forEach(v=>{s+=`<circle cx="${X(v)}" cy="90" r="8" fill="var(--amber)" opacity="${v>=t?1:.45}"/>`;});
+    s+=`<line x1="${X(t)}" y1="14" x2="${X(t)}" y2="124" stroke="var(--ink)" stroke-width="3"/>`;
+    s+=`<text x="${X(t)}" y="11" font-size="12" text-anchor="middle">says forged →</text>`;
+    svg.innerHTML=s;
+    const sens=tp/(tp+fn), spec=tn/(tn+fp);
+    document.getElementById('tp').textContent=tp;document.getElementById('fn').textContent=fn;
+    document.getElementById('fp').textContent=fp;document.getElementById('tn').textContent=tn;
+    document.getElementById('sensB').style.width=(sens*100)+'%';document.getElementById('specB').style.width=(spec*100)+'%';
+    document.getElementById('sensV').textContent=Math.round(sens*100)+'%';document.getElementById('specV').textContent=Math.round(spec*100)+'%';
+    document.getElementById('thv').textContent=t.toFixed(2);
+  };
+  const th=document.getElementById('th');
+  th.addEventListener('input',()=>draw(+th.value));
+  draw(.5);
+
+  // FSM explosion bars
+  const rows=[1,2,3,4,5,6,8,10].map(e=>({e,s:2**e}));
+  const max=1024;
+  document.getElementById('fsm').innerHTML=rows.map(r=>`<div class="r"><span>${r.e} condition${r.e>1?'s':''}</span><div class="b" style="width:${Math.max(r.s/max*100,0.8)}%"></div><span>${r.s}</span></div>`).join('');
+
+  // neural network drawing
+  const layers=[4,6,5,1], nn=document.getElementById('nn');
+  const lx=[60,200,340,470], H=240;
+  const ys=n=>Array.from({length:n},(_,i)=>H/2+(i-(n-1)/2)*36);
+  let g='';
+  for(let l=0;l<3;l++){ys(layers[l]).forEach(a=>ys(layers[l+1]).forEach(b=>{g+=`<line x1="${lx[l]}" y1="${a}" x2="${lx[l+1]}" y2="${b}" stroke="var(--muted)" stroke-width="1" opacity=".45"/>`;}));}
+  const fills=['var(--ink)','var(--blue)','var(--blue)','var(--amber)'];
+  layers.forEach((n,l)=>ys(n).forEach(y=>{g+=`<circle cx="${lx[l]}" cy="${y}" r="11" fill="${fills[l]}"/>`;}));
+  const names=['4 inputs','hidden · ReLU','hidden · ReLU','P(forged)'];
+  names.forEach((t,l)=>{g+=`<text x="${lx[l]}" y="${H-6}" font-size="13" text-anchor="middle">${t}</text>`;});
+  g+=`<text x="200" y="${ys(6)[0]-18}" font-size="12" text-anchor="middle" fill="var(--muted)">(10 in the project)</text>`;
+  nn.innerHTML=g;
+}
 </script>
 </body>
 </html>
