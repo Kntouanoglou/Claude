@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="2.7.1" version="1.0">
+This file is intended to be loaded by Logisim (http://www.cburch.com/logisim/).
+<lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Plexers" name="2"/>
+  <lib desc="#Arithmetic" name="3"/>
+  <lib desc="#Memory" name="4"/>
+  <lib desc="#I/O" name="5"/>
+  <lib desc="#Base" name="6"/>
+  <main name="main"/>
+  <options>
+    <a name="gateUndefined" val="ignore"/>
+    <a name="simlimit" val="1000"/>
+    <a name="simrand" val="0"/>
+  </options>
+  <mappings>
+    <tool lib="6" map="Button2" name="Menu Tool"/>
+    <tool lib="6" map="Button3" name="Menu Tool"/>
+    <tool lib="6" map="Ctrl Button1" name="Menu Tool"/>
+  </mappings>
+  <toolbar>
+    <tool lib="6" name="Poke Tool"/>
+    <tool lib="6" name="Edit Tool"/>
+  </toolbar>
+  <circuit name="main">
+    <a name="circuit" val="main"/>
+    <wire from="(100,20)" to="(650,20)"/>
+    <wire from="(650,20)" to="(650,100)"/>
+    <wire from="(600,100)" to="(650,100)"/>
+    <wire from="(120,30)" to="(660,30)"/>
+    <wire from="(660,30)" to="(660,120)"/>
+    <wire from="(600,120)" to="(660,120)"/>
+    <wire from="(140,40)" to="(670,40)"/>
+    <wire from="(670,40)" to="(670,250)"/>
+    <wire from="(600,250)" to="(670,250)"/>
+    <wire from="(160,50)" to="(680,50)"/>
+    <wire from="(680,50)" to="(680,270)"/>
+    <wire from="(600,270)" to="(680,270)"/>
+    <wire from="(180,60)" to="(690,60)"/>
+    <wire from="(690,60)" to="(690,400)"/>
+    <wire from="(600,400)" to="(690,400)"/>
+    <wire from="(200,70)" to="(700,70)"/>
+    <wire from="(700,70)" to="(700,420)"/>
+    <wire from="(600,420)" to="(700,420)"/>
+    <wire from="(200,100)" to="(560,100)"/>
+    <wire from="(160,150)" to="(300,150)"/>
+    <wire from="(200,190)" to="(300,190)"/>
+    <wire from="(350,170)" to="(400,170)"/>
+    <wire from="(400,170)" to="(400,120)"/>
+    <wire from="(400,120)" to="(560,120)"/>
+    <wire from="(540,250)" to="(560,250)"/>
+    <wire from="(100,280)" to="(300,280)"/>
+    <wire from="(180,320)" to="(300,320)"/>
+    <wire from="(350,300)" to="(400,300)"/>
+    <wire from="(400,300)" to="(400,270)"/>
+    <wire from="(400,270)" to="(560,270)"/>
+    <wire from="(100,360)" to="(300,360)"/>
+    <wire from="(160,400)" to="(300,400)"/>
+    <wire from="(350,380)" to="(400,380)"/>
+    <wire from="(400,380)" to="(400,400)"/>
+    <wire from="(400,400)" to="(560,400)"/>
+    <wire from="(100,440)" to="(290,440)"/>
+    <wire from="(140,480)" to="(290,480)"/>
+    <wire from="(350,460)" to="(400,460)"/>
+    <wire from="(400,460)" to="(400,420)"/>
+    <wire from="(400,420)" to="(560,420)"/>
+    <wire from="(100,20)" to="(100,280)"/>
+    <wire from="(100,280)" to="(100,360)"/>
+    <wire from="(100,360)" to="(100,440)"/>
+    <wire from="(140,40)" to="(140,480)"/>
+    <wire from="(160,50)" to="(160,150)"/>
+    <wire from="(160,150)" to="(160,400)"/>
+    <wire from="(180,60)" to="(180,320)"/>
+    <wire from="(200,70)" to="(200,100)"/>
+    <wire from="(200,100)" to="(200,190)"/>
+    <wire from="(490,520)" to="(520,520)"/>
+    <wire from="(520,520)" to="(520,410)"/>
+    <wire from="(520,410)" to="(520,260)"/>
+    <wire from="(520,260)" to="(520,110)"/>
+    <wire from="(520,110)" to="(560,110)"/>
+    <wire from="(520,260)" to="(560,260)"/>
+    <wire from="(520,410)" to="(560,410)"/>
+    <wire from="(650,100)" to="(750,100)"/>
+    <wire from="(670,250)" to="(750,250)"/>
+    <wire from="(690,400)" to="(750,400)"/>
+    <comp lib="1" loc="(350,170)" name="OR Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="0" loc="(540,250)" name="Constant">
+      <a name="value" val="0x1"/>
+    </comp>
+    <comp lib="1" loc="(350,300)" name="OR Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="1" loc="(350,380)" name="OR Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="1" loc="(350,460)" name="XOR Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="0" loc="(490,520)" name="Clock">
+    </comp>
+    <comp lib="4" loc="(600,100)" name="J-K Flip-Flop">
+      <a name="label" val="FF3"/>
+    </comp>
+    <comp lib="4" loc="(600,250)" name="J-K Flip-Flop">
+      <a name="label" val="FF2"/>
+    </comp>
+    <comp lib="4" loc="(600,400)" name="J-K Flip-Flop">
+      <a name="label" val="FF1"/>
+    </comp>
+    <comp lib="0" loc="(750,100)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="Q3"/>
+      <a name="labelloc" val="east"/>
+    </comp>
+    <comp lib="0" loc="(750,250)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="Q2"/>
+      <a name="labelloc" val="east"/>
+    </comp>
+    <comp lib="0" loc="(750,400)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="Q1"/>
+      <a name="labelloc" val="east"/>
+    </comp>
+  </circuit>
+</project>
