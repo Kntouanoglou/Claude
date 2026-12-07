@@ -1,0 +1,30 @@
+In script.js, replace your whole "const paintings = [ ... ];" list
+with this one. Only the last line (Flora) is new: it has "center 15%".
+
+    const paintings = [
+        ["images/birth-of-venus.jpg", "The Birth of Venus by Botticelli"],
+        ["images/bacchus.jpg", "Bacchus by Caravaggio"],
+        ["images/madonna-magnificat.jpg", "Madonna of the Magnificat by Botticelli"],
+        ["images/eleonora-toledo.jpg", "Portrait of Eleonora of Toledo by Bronzino", "center 20%"],
+        ["images/exhibition-botticelli.jpg", "Primavera by Botticelli"],
+        ["images/medusa.jpg", "Medusa by Caravaggio"],
+        ["images/gates-of-paradise.jpg", "Gates of Paradise by Ghiberti"],
+        ["images/doni-tondo.jpg", "Doni Tondo by Michelangelo"],
+        ["images/perseus.jpg", "Perseus with the Head of Medusa by Cellini"],
+        ["images/madonna-pomegranate.jpg", "Madonna of the Pomegranate by Botticelli"],
+        ["images/adoration-magi.jpg", "Adoration of the Magi by Botticelli"],
+        ["images/flora-titian.jpg", "Flora by Titian", "center 15%"]
+    ];
+
+Or change only the last line, from:
+
+        ["images/flora-titian.jpg", "Flora by Titian"]
+
+to:
+
+        ["images/flora-titian.jpg", "Flora by Titian", "center 15%"]
+
+Note: the last line has no comma at the end, because it is the last item in the list.
+
+To move the picture further up, use a smaller number ("center 10%" or "center top").
+To move it back down a little, use a bigger number ("center 25%").
