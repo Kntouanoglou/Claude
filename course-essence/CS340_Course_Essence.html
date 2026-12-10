@@ -58,6 +58,7 @@ svg text{font-family:inherit;fill:var(--ink);paint-order:stroke;stroke:var(--bg)
 .lbl{font-size:14px;color:var(--muted)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:6px}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend span.hollow::before{background:transparent;border:2px solid var(--ink);box-sizing:border-box}
 .cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:15px;margin-top:10px}
 .cm div{padding:10px;border-radius:8px;text-align:center}
 .cm .h{color:var(--muted);font-size:13px;padding:6px}
@@ -226,8 +227,46 @@ footer{color:var(--muted);font-size:14px}
  </div>
 </section>
 
-<!-- THRESHOLD -->
+<!-- OVERFITTING -->
 <section class="band alt">
+ <div class="in">
+  <h2>Learn the pattern, not the noise</h2>
+  <p>Overfitting = memorising the training data. It looks perfect on what it has seen and fails on new data.</p>
+  <div class="three">
+   <div class="mini"><svg viewBox="0 0 220 130" role="img" aria-label="Underfit: a flat line misses the rising trend of the points."><g id="ofpts"></g><line x1="15" y1="64" x2="205" y2="64" stroke="var(--amber)" stroke-width="3"/></svg><b>Too simple</b><span>misses the trend (underfit)</span></div>
+   <div class="mini"><svg viewBox="0 0 220 130" role="img" aria-label="Good fit: a smooth curve follows the trend and passes close to the test points."><use href="#ofpts"/><path d="M15 106 Q110 84 205 18" fill="none" stroke="var(--green)" stroke-width="3"/></svg><b>Just right</b><span>follows the trend, works on new data</span></div>
+   <div class="mini"><svg viewBox="0 0 220 130" role="img" aria-label="Overfit: a wiggly line passes through every training point but misses the test points."><use href="#ofpts"/><polyline points="15,112 25,100 36,118 48,88 59,104 70,86 81,56 92,70 103,84 115,66 126,36 138,50 149,62 160,46 171,58 182,28 191,44 200,24 205,14" fill="none" stroke="var(--amber)" stroke-width="3" stroke-linejoin="round"/></svg><b>Too complex</b><span>hits every training point, misses the test points (overfit)</span></div>
+  </div>
+  <div class="legend"><span style="--c:var(--blue)">training data</span><span class="hollow">test data (never seen)</span></div>
+  <div class="two" style="margin-top:18px">
+   <div>
+    <b>How to spot it</b>
+    <p class="lbl">A gap: training error keeps falling while test error starts rising.</p>
+    <b style="display:block;margin-top:10px">How to prevent it</b>
+    <div class="chips" style="margin-top:8px">
+     <span class="chip">test set</span><span class="chip">cross-validation</span><span class="chip">early stopping</span><span class="chip">regularisation</span><span class="chip">simpler model</span><span class="chip">more data</span>
+    </div>
+    <p class="lbl">Banknote project: training loss near 0 <b>and</b> test accuracy 1.0 on split 2, so no clear overfitting.</p>
+   </div>
+   <svg viewBox="0 0 480 240" role="img" aria-label="As training goes on, training error keeps falling, while test error falls and then rises again. The best point is where test error is lowest.">
+    <line x1="50" y1="200" x2="460" y2="200" stroke="var(--ink)" stroke-width="2"/>
+    <line x1="50" y1="20" x2="50" y2="200" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M55 55 C150 150 260 175 450 188" fill="none" stroke="var(--blue)" stroke-width="4"/>
+    <path d="M55 35 C140 130 190 140 236 138 S380 80 450 52" fill="none" stroke="var(--amber)" stroke-width="4"/>
+    <line x1="225" y1="30" x2="225" y2="200" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="233" y="40" font-size="13">stop here</text>
+    <text x="440" y="170" font-size="13" text-anchor="end" fill="var(--blue)" font-weight="800">training error</text>
+    <text x="445" y="80" font-size="13" text-anchor="end" fill="var(--amber)" font-weight="800">test error</text>
+    <text x="365" y="140" font-size="13" text-anchor="middle" fill="var(--muted)">the gap = overfitting</text>
+    <text x="255" y="224" font-size="13" text-anchor="middle" fill="var(--muted)">training time / model complexity →</text>
+    <text x="40" y="110" font-size="13" text-anchor="middle" fill="var(--muted)" transform="rotate(-90 40 110)">error</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<!-- THRESHOLD -->
+<section class="band">
  <div class="in two" style="align-items:start">
   <div>
    <h2>Accuracy can lie: look at which mistakes</h2>
@@ -252,7 +291,7 @@ footer{color:var(--muted);font-size:14px}
 </section>
 
 <!-- AGENTS -->
-<section class="band">
+<section class="band alt">
  <div class="in">
   <h2>An agent is the body, the AI is the brain</h2>
   <p>It senses, thinks and acts in a loop that never ends. The brain can be an FSM, a rulebook or a learned model.</p>
@@ -288,7 +327,7 @@ footer{color:var(--muted);font-size:14px}
 </section>
 
 <!-- RULES -->
-<section class="band alt">
+<section class="band">
  <div class="in two">
   <div>
    <h2>Hand-written rules don't scale</h2>
@@ -303,7 +342,7 @@ footer{color:var(--muted);font-size:14px}
 </section>
 
 <!-- MLP -->
-<section class="band">
+<section class="band alt">
  <div class="in two">
   <div>
    <h2>A neural network is many small regressions</h2>
@@ -315,7 +354,7 @@ footer{color:var(--muted);font-size:14px}
 </section>
 
 <!-- PROJECT -->
-<section class="band alt">
+<section class="band">
  <div class="in">
   <h2>What the banknote project taught</h2>
   <div class="big">
@@ -328,7 +367,7 @@ footer{color:var(--muted);font-size:14px}
 </section>
 
 <!-- CODE -->
-<section class="band">
+<section class="band alt">
  <div class="in">
   <h2>Every scikit-learn model, six steps</h2>
   <div class="chips">
@@ -344,7 +383,7 @@ mean_squared_error(y_test, y_pred)   # or accuracy_score / confusion_matrix</cod
 </section>
 
 <!-- TODAY -->
-<section class="band alt">
+<section class="band">
  <div class="in">
   <h2>Today's chatbots are this course at enormous scale</h2>
   <p>A giant neural network, trained with gradient descent to classify the next word, then shaped by supervised examples and reinforcement learning.</p>
@@ -406,6 +445,11 @@ mean_squared_error(y_test, y_pred)   # or accuracy_score / confusion_matrix</cod
   const th=document.getElementById('th');
   th.addEventListener('input',()=>draw(+th.value));
   draw(.5);
+
+  // overfitting points
+  const tr=[[25,100],[48,88],[70,86],[92,70],[115,66],[138,50],[160,46],[182,28],[200,24]];
+  const te=[[36,92],[81,80],[126,58],[171,40]];
+  document.getElementById('ofpts').innerHTML=tr.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--blue)"/>`).join('')+te.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="var(--ink)" stroke-width="2"/>`).join('');
 
   // FSM explosion bars
   const rows=[1,2,3,4,5,6,8,10].map(e=>({e,s:2**e}));
