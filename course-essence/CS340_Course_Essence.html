@@ -389,7 +389,7 @@ mean_squared_error(y_test, y_pred)   # or accuracy_score / confusion_matrix</cod
       ['cls','dt','blue'],['cls','nn','blue'],['reg','lr','green'],['uns','clu','muted'],['clu','km','muted'],['rl','act','muted']];
     const P=k=>[C[N[k][0]],N[k][1]];
     let m='';
-    [['family',1],['kind / type of learning',2],['task',3],['method',4]].forEach(([t,i])=>{m+=`<text x="${C[i]}" y="24" font-size="13" fill="var(--muted)" text-anchor="${i===4?'start':'middle'}">${t}</text>`;});
+    [['family',1],['kind / type of learning',2],['task',3],['method',4]].forEach(([t,i])=>{m+=`<text x="${C[i]}" y="26" font-size="17" font-weight="800" text-anchor="${i===4?'start':'middle'}">${t}</text>`;});
     const order={muted:0,green:1,red:2,blue:3};E.sort((p,q)=>order[p[2]]-order[q[2]]);
     E.forEach(([f,t,c])=>{const [x1,y1]=P(f),[x2,y2]=P(t),dy=Math.abs(y2-y1),a=(x2-x1-dy)/2;
       m+=`<path d="M${x1} ${y1} L${x1+a} ${y1} L${x2-a} ${y2} L${x2} ${y2}" fill="none" stroke="var(--${c})" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;});
