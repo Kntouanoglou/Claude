@@ -93,52 +93,19 @@ footer{color:var(--muted);font-size:14px}
   <div class="top">
    <div>
     <h1>CS340, on one map</h1>
-    <p class="sub">AI either follows rules a person wrote, or learns them from data. Every idea in the course sits on one of these two lines.</p>
+    <p class="sub">Read it left to right: each step right goes one level deeper. Stations in the same column are alternatives at the same level.</p>
    </div>
    <button class="toggle" id="themebtn" type="button">Light / dark</button>
   </div>
   <div class="scroll">
-  <svg class="map" viewBox="0 0 1000 400" role="img" aria-label="Metro map: from AI, a red rule-based line runs through expert systems, FSMs and hand-built trees; a blue learning line runs through machine learning, supervised, classification, decision trees and neural networks; a green branch runs to regression and linear regression; a grey stub leads to unsupervised and reinforcement learning. Decision trees are the interchange of both lines.">
-   <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M60 230 L160 130 L640 130 L740 230" stroke="var(--red)"/>
-    <path d="M60 230 L900 230" stroke="var(--blue)"/>
-    <path d="M380 230 L460 310 L680 310" stroke="var(--green)"/>
-    <path d="M220 230 L220 370" stroke="var(--muted)"/>
-   </g>
-   <path d="M680 310 C780 310 860 300 900 245" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="6 6"/>
-   <text x="790" y="330" font-size="13" fill="var(--muted)">same engine: gradient descent</text>
-   <g stroke="var(--ink)" stroke-width="4" fill="var(--bg)">
-    <circle cx="60" cy="230" r="16"/>
-    <circle cx="300" cy="130" r="9"/><circle cx="450" cy="130" r="9"/><circle cx="600" cy="130" r="9"/>
-    <circle cx="220" cy="230" r="9"/><circle cx="380" cy="230" r="9"/><circle cx="560" cy="230" r="9"/>
-    <circle cx="900" cy="230" r="14"/>
-    <circle cx="520" cy="310" r="9"/><circle cx="680" cy="310" r="9"/>
-    <circle cx="220" cy="310" r="9"/><circle cx="220" cy="370" r="9"/>
-    <rect x="726" y="212" width="28" height="36" rx="14"/>
-   </g>
-   <text x="60" y="270" font-size="18" font-weight="800" text-anchor="middle">AI</text>
-   <text x="148" y="122" font-size="15" font-weight="800" fill="var(--red)" text-anchor="end">Rule-based</text>
-   <text x="300" y="112" font-size="14" text-anchor="middle">Expert systems</text>
-   <text x="450" y="112" font-size="14" text-anchor="middle">FSMs</text>
-   <text x="600" y="112" font-size="14" text-anchor="middle">Hand-built trees</text>
-   <text x="220" y="210" font-size="14" text-anchor="end" dx="-8">Machine learning</text>
-   <text x="380" y="212" font-size="14" text-anchor="middle">Supervised</text>
-   <text x="560" y="262" font-size="14" text-anchor="middle">Classification</text>
-   <text x="740" y="275" font-size="14" font-weight="800" text-anchor="middle">Decision trees</text>
-   <text x="740" y="293" font-size="12" text-anchor="middle" fill="var(--muted)">built by hand or learned</text>
-   <text x="900" y="270" font-size="14" font-weight="800" text-anchor="middle">Neural nets</text>
-   <text x="900" y="288" font-size="12" text-anchor="middle" fill="var(--muted)">the MLP</text>
-   <text x="520" y="342" font-size="14" text-anchor="middle" fill="var(--green)" font-weight="800">Regression</text>
-   <text x="680" y="342" font-size="14" text-anchor="middle">Linear regression</text>
-   <text x="236" y="315" font-size="14">Unsupervised · clusters</text>
-   <text x="236" y="375" font-size="14">Reinforcement · rewards</text>
-  </svg>
+  <svg class="map" id="map" viewBox="0 0 1000 510" role="img" aria-label="Map of AI read left to right, one level per column. AI splits into rule-based AI and machine learning. Rule-based branches into expert systems, FSMs and hand-built trees. Machine learning branches into supervised, unsupervised and reinforcement learning. Supervised branches into the tasks classification and regression; classification into decision trees and neural nets, regression into linear regression. Unsupervised leads to clustering and k-means; reinforcement to choosing actions. Hand-built trees and learned decision trees are the same idea; linear regression and neural nets both learn with gradient descent."></svg>
   </div>
   <p class="hint">Swipe the map sideways to see all of it →</p>
   <div class="legend">
-   <span style="--c:var(--red)">follows rules a person wrote</span>
-   <span style="--c:var(--blue)">learns from examples with answers</span>
-   <span style="--c:var(--green)">predicts a number</span>
+   <span style="--c:var(--red)">rule-based: a person writes the rules</span>
+   <span style="--c:var(--blue)">machine learning, supervised, classification</span>
+   <span style="--c:var(--green)">regression</span>
+   <span style="--c:var(--muted)">other types of learning</span>
   </div>
  </div>
 </section>
@@ -406,6 +373,37 @@ mean_squared_error(y_test, y_pred)   # or accuracy_score / confusion_matrix</cod
     root.setAttribute('data-theme',next);
     try{localStorage.setItem('cs340-theme',next);}catch(e){}
   });
+
+  // course map: columns = levels, a line = parent to child
+  {
+    const C=[60,210,400,600,800];
+    const N={
+      ai:[0,250,'AI','below'], rb:[1,120,'Rule-based','above'], ml:[1,380,'Machine learning','above'],
+      es:[2,70,'Expert systems','right'], fsm:[2,120,'FSMs','right'], hb:[2,170,'Hand-built trees','right'],
+      sup:[2,280,'Supervised','above'], uns:[2,410,'Unsupervised','above'], rl:[2,480,'Reinforcement','above'],
+      cls:[3,240,'Classification','above'], reg:[3,330,'Regression','above'], clu:[3,410,'Clustering','above'], act:[3,480,'Choosing actions','right'],
+      dt:[4,210,'Decision trees','right'], nn:[4,270,'Neural nets (MLP)','right'], lr:[4,330,'Linear regression','right'], km:[4,410,'k-means','right']
+    };
+    const E=[['ai','rb','red'],['ai','ml','blue'],['rb','es','red'],['rb','fsm','red'],['rb','hb','red'],
+      ['ml','sup','blue'],['ml','uns','muted'],['ml','rl','muted'],['sup','cls','blue'],['sup','reg','green'],
+      ['cls','dt','blue'],['cls','nn','blue'],['reg','lr','green'],['uns','clu','muted'],['clu','km','muted'],['rl','act','muted']];
+    const P=k=>[C[N[k][0]],N[k][1]];
+    let m='';
+    [['family',1],['kind / type of learning',2],['task',3],['method',4]].forEach(([t,i])=>{m+=`<text x="${C[i]}" y="24" font-size="13" fill="var(--muted)" text-anchor="${i===4?'start':'middle'}">${t}</text>`;});
+    const order={muted:0,green:1,red:2,blue:3};E.sort((p,q)=>order[p[2]]-order[q[2]]);
+    E.forEach(([f,t,c])=>{const [x1,y1]=P(f),[x2,y2]=P(t),dy=Math.abs(y2-y1),a=(x2-x1-dy)/2;
+      m+=`<path d="M${x1} ${y1} L${x1+a} ${y1} L${x2-a} ${y2} L${x2} ${y2}" fill="none" stroke="var(--${c})" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;});
+    m+=`<path d="M540 170 C640 170 710 206 786 209" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+    m+=`<text x="560" y="160" font-size="12" fill="var(--muted)">same idea, learned from data</text>`;
+    m+=`<path d="M944 270 L954 270 L954 330 L944 330" fill="none" stroke="var(--muted)" stroke-width="2.5"/>`;
+    m+=`<text x="972" y="300" font-size="12" fill="var(--muted)" text-anchor="middle" transform="rotate(-90 972 300)">gradient descent</text>`;
+    Object.keys(N).forEach(k=>{const [x,y]=P(k),r=k==='ai'?16:9;m+=`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>`;
+      const [,, t, pos]=N[k], bold=['ai','rb','ml'].includes(k)?' font-weight="800"':'';
+      if(pos==='right')m+=`<text x="${x+16}" y="${y+5}" font-size="14"${bold}>${t}</text>`;
+      else if(pos==='above')m+=`<text x="${x}" y="${y-16}" font-size="14" text-anchor="middle"${bold}>${t}</text>`;
+      else m+=`<text x="${x}" y="${y+40}" font-size="18" text-anchor="middle"${bold}>${t}</text>`;});
+    document.getElementById('map').innerHTML=m;
+  }
 
   // split dots: 762 genuine / 610 forged ≈ 17 / 13 of 30
   const sorted=Array.from({length:30},(_,i)=>i<17?'g':'f');
