@@ -397,7 +397,7 @@ mean_squared_error(y_test, y_pred)   # or accuracy_score / confusion_matrix</cod
     m+=`<path d="M540 170 C640 170 710 206 786 209" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
     m+=`<text x="560" y="160" font-size="12" fill="var(--muted)">same idea, learned from data</text>`;
     m+=`<path d="M944 270 L954 270 L954 330 L944 330" fill="none" stroke="var(--muted)" stroke-width="2.5"/>`;
-    m+=`<text x="972" y="300" font-size="12" fill="var(--muted)" text-anchor="middle" transform="rotate(-90 972 300)">gradient descent</text>`;
+    m+=`<text x="958" y="352" font-size="12" fill="var(--muted)" text-anchor="end">both learn with gradient descent</text>`;
     Object.keys(N).forEach(k=>{const [x,y]=P(k),r=k==='ai'?16:9;m+=`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>`;
       const [,, t, pos]=N[k], bold=['ai','rb','ml'].includes(k)?' font-weight="800"':'';
       if(pos==='right')m+=`<text x="${x+16}" y="${y+5}" font-size="14"${bold}>${t}</text>`;
