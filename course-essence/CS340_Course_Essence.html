@@ -242,10 +242,11 @@ footer{color:var(--muted);font-size:14px}
    <label for="th" class="lbl">Threshold: <b id="thv">0.50</b></label>
    <input type="range" id="th" min="0.05" max="0.95" step="0.05" value="0.5">
    <div class="meter">
+    <div class="row"><span>Accuracy</span><div class="track"><div class="fill" id="accB" style="background:var(--ink)"></div></div><span class="v" id="accV"></span></div>
     <div class="row"><span>Sensitivity</span><div class="track"><div class="fill" id="sensB"></div></div><span class="v" id="sensV"></span></div>
     <div class="row"><span>Specificity</span><div class="track"><div class="fill" id="specB" style="background:var(--green)"></div></div><span class="v" id="specV"></span></div>
    </div>
-   <p class="lbl">Sensitivity = TP/(TP+FN): fakes caught. Specificity = TN/(TN+FP): real notes cleared.</p>
+   <p class="lbl">Accuracy = (TP+TN)/all: right overall. Sensitivity = TP/(TP+FN): fakes caught. Specificity = TN/(TN+FP): real notes cleared.</p>
   </div>
   <div>
    <svg id="thfig" viewBox="0 0 520 150" role="img" aria-label="Genuine and forged notes placed by predicted probability of being forged, with a movable threshold line."></svg>
@@ -435,6 +436,8 @@ mean_squared_error(y_test, y_pred)   # or accuracy_score / confusion_matrix</cod
     s+=`<text x="${X(t)}" y="11" font-size="12" text-anchor="middle">says forged →</text>`;
     svg.innerHTML=s;
     const sens=tp/(tp+fn), spec=tn/(tn+fp);
+    const acc=(tp+tn)/(tp+tn+fp+fn);
+    document.getElementById('accB').style.width=(acc*100)+'%';document.getElementById('accV').textContent=Math.round(acc*100)+'%';
     document.getElementById('tp').textContent=tp;document.getElementById('fn').textContent=fn;
     document.getElementById('fp').textContent=fp;document.getElementById('tn').textContent=tn;
     document.getElementById('sensB').style.width=(sens*100)+'%';document.getElementById('specB').style.width=(spec*100)+'%';
