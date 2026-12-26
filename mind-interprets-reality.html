@@ -45,12 +45,13 @@ nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--ink)}
 /* watch list */
 .watch{background:var(--panel)}
 .watch ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;max-width:820px}
-.watch li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.watch li{display:grid;grid-template-columns:1.4em minmax(0,170px) minmax(0,1fr);gap:16px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 .watch li a{font:600 16px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--acc);text-decoration:none;min-height:24px;white-space:nowrap}
 .watch li span{font-weight:600}
+.watch .wn{font:600 16px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--soft)}
 .watch li a:hover{text-decoration:underline}
 .watch .fine2{font-size:14px;color:var(--soft);margin-top:12px}
-@media(max-width:560px){.watch li{grid-template-columns:1fr;gap:2px}}
+@media(max-width:560px){.watch li{grid-template-columns:1.4em minmax(0,1fr);gap:2px 10px}.watch li span{grid-column:2}}
 /* ladder */
 .ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
 .ladder div{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
@@ -239,7 +240,7 @@ footer .fine{font-size:14px;color:#8f90a8;margin-top:28px}
  <div class="wrap">
   <h2>The 50-minute version</h2>
   <p class="lede">Short on time? Watch these parts of the three-hour video. Each time opens the video at that point.</p>
-  <ul><li><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=0s">0:00 – 6:20</a><span>The core point</span></li><li><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=381s">6:21 – 7:30</a><span>Staying meta</span></li><li><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=1669s">27:49 – 43:00</a><span>Underdetermination and gavagai</span></li><li><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=7606s">2:06:46 – 2:08:40</a><span>The lost-phone story</span></li><li><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=9593s">2:39:53 – 2:45:10</a><span>The conclusion</span></li><li><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=9913s">2:45:13 – 2:56:05</a><span>Tips, conspiracy theories and recontextualization</span></li><li><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=10718s">2:58:38 – end</a><span>Closing: you misinterpret by design</span></li></ul>
+  <ul><li><b class="wn">1</b><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=0s">0:00 – 6:20</a><span>The core point</span></li><li><b class="wn">2</b><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=381s">6:21 – 7:30</a><span>Staying meta</span></li><li><b class="wn">3</b><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=1669s">27:49 – 43:00</a><span>Underdetermination and gavagai</span></li><li><b class="wn">4</b><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=7606s">2:06:46 – 2:08:40</a><span>The lost-phone story</span></li><li><b class="wn">5</b><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=9593s">2:39:53 – 2:45:10</a><span>The conclusion</span></li><li><b class="wn">6</b><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=9913s">2:45:13 – 2:56:05</a><span>Tips, conspiracy theories and recontextualization</span></li><li><b class="wn">7</b><a href="https://www.youtube.com/watch?v=Bs9g9B0O0to&amp;t=10718s">2:58:38 – end</a><span>Closing: you misinterpret by design</span></li></ul>
   <p class="fine2">Times are approximate.</p>
  </div>
 </section>
