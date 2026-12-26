@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How your mind interprets reality</title>
-<meta name="claude:search" content="A visual study guide to a talk on interpretation: every situation has many interpretations, and what we call facts are mostly the mind's interpretations. Explore example situations split like light through a prism, rate interpretations by quality, read the gavagai thought experiment, try an interactive demo of underdetermination, see which 50 minutes of the video to watch, and practise finding ten interpretations of your own situation. Reads like an illustrated explainer or study notes on epistemology.">
+<meta name="claude:search" content="A visual study guide to a talk on interpretation: every situation has many interpretations, and what we call facts are mostly the mind's interpretations. Explore example situations split like light through a prism, rate interpretations by quality, read the gavagai thought experiment, try an interactive demo of underdetermination, see which 50 minutes of the video to watch, and get practical tips for catching your own interpretations. Reads like an illustrated explainer or study notes on epistemology.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;600&display=swap">
 <style>
@@ -157,23 +157,6 @@ blockquote cite{display:block;margin-top:12px;font:15px Inter,sans-serif;color:v
 .tips li{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card)}
 .tips b{display:block;font-family:Syne,sans-serif;font-size:18px;margin-bottom:4px}
 .tips span{color:var(--soft);font-size:16px}
-.gen{margin-top:40px;border-radius:22px;background:var(--panel);padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-.gen label{font-weight:600;display:block;margin-bottom:6px}
-.gen textarea,.gen input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.gen textarea{min-height:84px;resize:vertical}
-.addrow{display:flex;gap:8px;margin-top:10px}
-.addrow button,.gen .small{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;flex:none}
-.gen .small{background:transparent;color:var(--soft);border:1.5px solid var(--line)}
-.prompts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.prompts button{font:15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:start}
-.meter{display:flex;gap:4px;margin:4px 0 10px}
-.meter i{flex:1;height:12px;border-radius:4px;background:var(--line)}
-.meter i.on:nth-child(6n+1){background:var(--r)}.meter i.on:nth-child(6n+2){background:var(--o)}.meter i.on:nth-child(6n+3){background:var(--y)}.meter i.on:nth-child(6n+4){background:var(--g)}.meter i.on:nth-child(6n+5){background:var(--b)}.meter i.on:nth-child(6n){background:var(--v)}
-.mine{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.mine li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 14px;font-size:16px}
-.mine li button{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--soft);font-size:20px;cursor:pointer;border-radius:8px}
-.status{font-size:15px;color:var(--soft)}
-@media(max-width:820px){.gen{grid-template-columns:1fr}}
 
 /* index */
 .idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:22px;align-items:start}
@@ -424,24 +407,6 @@ footer .fine{font-size:14px;color:#8f90a8;margin-top:28px}
    <li><b>Treat media as interpretation</b><span>Most reporting and online opinion is interpretation with hidden frames that you swallow unconsciously.</span></li>
    <li><b>Stay radically open-minded</b><span>Seriously entertain each possibility, without bias, before judging.</span></li>
   </ul>
-
-  <div class="gen" id="gen">
-   <div>
-    <h3 style="font-size:24px">Your turn: find ten</h3>
-    <label for="gsit">A situation that bothers you</label>
-    <textarea id="gsit" placeholder="e.g. My manager ignored my idea in the meeting"></textarea>
-    <label for="gadd" style="margin-top:16px">Add an interpretation</label>
-    <div class="addrow"><input id="gadd" type="text" placeholder="e.g. He thinks my ideas are bad"><button type="button" id="gbtn">Add</button></div>
-    <div class="prompts" id="prompts" aria-label="Prompts to help you find more"></div>
-   </div>
-   <div>
-    <div class="status" id="gstat"></div>
-    <div class="meter" id="meter" aria-hidden="true"></div>
-    <ul class="mine" id="mine"></ul>
-    <button type="button" class="small" id="gclear" style="margin-top:12px">Start over</button>
-    <p class="status" style="margin-top:10px">Saved in this browser only.</p>
-   </div>
-  </div>
  </div>
 </section>
 
@@ -505,27 +470,6 @@ const draw=()=>{const s=S[cur],n=s.r.length;
 pk.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=+b.dataset.i;draw();}});
 qb.addEventListener("click",()=>{q=!q;draw();});
 draw();
-
-/* generator */
-const KEY="interp-practice";
-let st={s:"",l:[]};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
-const gs=document.getElementById("gsit"),ga=document.getElementById("gadd"),ml=document.getElementById("mine"),me=document.getElementById("meter"),gst=document.getElementById("gstat");
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const P=["What’s the most charitable reading?","What if I’m the one who’s wrong?","What’s the simplest, most boring explanation?","What if the cause runs the other way?","What would they say their reason is?","Is my first reading fear-based?","What if it’s nobody’s fault?","What would someone who loves me say?","Is this a victim story?","What would I think in ten years?"];
-document.getElementById("prompts").innerHTML=P.map((p,i)=>`<button type="button" id="pr-${i}" data-p="${i}">${p}</button>`).join("");
-const gdraw=()=>{gs.value=st.s;const n=st.l.length;
- ml.innerHTML=st.l.map((x,i)=>`<li><span>${i+1}. ${esc(x)}</span><button type="button" data-d="${i}" aria-label="Remove interpretation ${i+1}">×</button></li>`).join("");
- me.innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("");
- gst.textContent=n>=10?`${n} interpretations. You’ve done your epistemic job.`:n==0?"0 of 10. Start with your gut reading; it’s usually the crudest.":`${n} of 10. ${n<3?"Keep going; one or two is the trap.":"Good. Try a prompt for the next one."}`;};
-const add=()=>{const v=ga.value.trim();if(!v)return;st.l.push(v);ga.value="";save();gdraw();ga.focus();};
-document.getElementById("gbtn").addEventListener("click",add);
-ga.addEventListener("keydown",e=>{if(e.key=="Enter"){e.preventDefault();add();}});
-gs.addEventListener("input",()=>{st.s=gs.value;save();});
-ml.addEventListener("click",e=>{const d=e.target.dataset.d;if(d!==undefined){st.l.splice(+d,1);save();gdraw();}});
-document.getElementById("prompts").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ga.placeholder=P[b.dataset.p];ga.focus();}});
-document.getElementById("gclear").addEventListener("click",()=>{st={s:"",l:[]};save();gdraw();gs.focus();});
-gdraw();
 
 /* index */
 const I=[
