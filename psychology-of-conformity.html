@@ -6,7 +6,7 @@
 <title>The psychology of conformity</title>
 <meta name="claude:search" content="A visual study guide to a talk on the psychology of conformity: most of your worldview comes from where and when you were born, you fall in love with that programming and defend it, and survival is why. A story about the cat of enlightenment, the core ideas, where conformity hides in everyday life, a self-audit, the eight symptoms of groupthink, and the traps of trying to be a non-conformist. Reads like illustrated study notes on psychology and independent thinking.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fcfbf8,#0e1118);--ink:light-dark(#151a2b,#eceef4);--soft:light-dark(#575c6e,#a8acbc);
@@ -51,14 +51,16 @@ nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--ink)}
 @media(max-width:760px){.story{grid-template-columns:1fr}}
 
 /* core */
-.core{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:24px}
-.core div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.core{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:14px;margin-top:24px}
+.core div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
 .core .n{font:800 15px Inter,sans-serif;color:var(--acc);display:block;margin-bottom:8px}
 .core p{margin:0;color:var(--soft);font-size:16px}
+.core p.deep{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);color:var(--ink);font:400 17px/1.65 Fraunces,Georgia,serif}
 
 /* survival */
 .surv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
 .surv svg{width:100%;height:auto;display:block}
+.sp{font:400 19px/1.6 Fraunces,Georgia,serif;color:#eef0f6!important}
 .money{margin-top:8px;padding:16px 20px;border-inline-start:4px solid var(--amber);background:rgba(246,185,59,.08);border-radius:0 14px 14px 0}
 .money p{margin:0;color:#eef0f6}
 @media(max-width:820px){.surv{grid-template-columns:1fr}}
@@ -88,6 +90,7 @@ nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--ink)}
 .gtnote{margin-top:20px;font-size:16px}
 
 /* traps */
+.essay{font:400 19px/1.65 Fraunces,Georgia,serif;max-width:62ch;margin:6px 0 0;padding-left:18px;border-left:3px solid var(--acc)}
 .traps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:24px}
 .traps div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 .traps .k{font:600 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px}
@@ -141,12 +144,12 @@ footer p b{color:#eef0f6}
  <div class="wrap">
   <h2>The core ideas</h2>
   <div class="core">
-   <div><span class="n">01</span><h3>You were born into it</h3><p>Your religion, politics and views on dating, family and sex come mostly from where and when you were born. Born elsewhere, you’d defend different ones just as firmly.</p></div>
-   <div><span class="n">02</span><h3>Programmed before you could think</h3><p>For your first 20 years you can’t really judge what’s true. Like crooked teeth without braces, what gets set then is hard to undo, except you can’t see it in the mirror.</p></div>
-   <div><span class="n">03</span><h3>You fall in love with it</h3><p>Your culture’s ideas get tangled up with warm memories of family, holidays and belonging. So you defend them without knowing why.</p></div>
-   <div><span class="n">04</span><h3>It feels true because everyone agrees</h3><p>“My parents, my teacher and my friends believe it, so it’s probably true.” The real problem isn’t a single belief but the whole shared frame.</p></div>
+   <div><span class="n">01</span><h3>You were born into it</h3><p>Your religion, politics and views on dating, family and sex come mostly from where and when you were born. Born elsewhere, you’d defend different ones just as firmly.</p><p class="deep">You did not arrive at your beliefs; you inherited them. Your religion, your politics, your sense of what is normal in love and family were settled largely by the accident of where and when you were born. Born a few borders away, you would defend a different set of convictions with exactly the same certainty, and feel exactly as sure that yours were simply the truth.</p></div>
+   <div><span class="n">02</span><h3>Programmed before you could think</h3><p>For your first 20 years you can’t really judge what’s true. Like crooked teeth without braces, what gets set then is hard to undo, except you can’t see it in the mirror.</p><p class="deep">For the first twenty years of life, the mind is being furnished before it has any means of inspecting the furniture. Ideas are installed long before the capacity to question them arrives, and by the time it does, they no longer feel like ideas at all; they feel like reality. Like crooked teeth left without braces, what sets early is hard to straighten later, with one cruel difference: you cannot see it in the mirror.</p></div>
+   <div><span class="n">03</span><h3>You fall in love with it</h3><p>Your culture’s ideas get tangled up with warm memories of family, holidays and belonging. So you defend them without knowing why.</p><p class="deep">We don’t merely hold our culture’s beliefs; we become attached to them. They arrive wrapped in the warmth of childhood: family gatherings, holidays, the feeling of belonging. And so to question them feels like betraying the people we love. That is why we defend them so fiercely, and so blindly: what we are really protecting is not an idea but a feeling of home.</p></div>
+   <div><span class="n">04</span><h3>It feels true because everyone agrees</h3><p>“My parents, my teacher and my friends believe it, so it’s probably true.” The real problem isn’t a single belief but the whole shared frame.</p><p class="deep">A belief rarely feels true because we have tested it. It feels true because everyone around us seems to hold it: our parents, our teachers, our friends, the voices we trust. Agreement masquerades as evidence. And because the people around us share not just our beliefs but the whole frame those beliefs sit in, the deepest assumptions are the ones no one ever thinks to question.</p></div>
    <div><span class="n">05</span><h3>It’s a stage of development</h3><p>Developmental psychology has a “conformist stage”: a mind that runs on its culture’s programming. Many adults never fully leave it, and real independence of mind is rare.</p></div>
-   <div><span class="n">06</span><h3>Smart people aren’t immune</h3><p>Knowing the list of cognitive biases, or feeling like a rebel, doesn’t free you. Clever, educated people are often deeply conformist in their own circles.</p></div>
+   <div><span class="n">06</span><h3>Smart people aren’t immune</h3><p>Knowing the list of cognitive biases, or feeling like a rebel, doesn’t free you. Clever, educated people are often deeply conformist in their own circles.</p><p class="deep">Knowing the names of cognitive biases is not the same as being free of them. Educated, articulate people are often the most skilful defenders of the assumptions they were raised with. Intelligence can serve the herd as easily as it can challenge it; it simply builds better arguments for whatever the mind was already disposed to believe.</p></div>
   </div>
  </div>
 </section>
@@ -155,9 +158,8 @@ footer p b{color:#eef0f6}
  <div class="wrap surv">
   <div>
    <h2>Why we conform: survival</h2>
-   <p>For most of history, the group was life itself. In a small tribe or an ancient city, thinking differently could get you thrown out or killed. Athens executed Socrates for it.</p>
-   <p>Safety, wealth and technology have loosened that cord. You can now think more independently and still survive. But the old habits still run most of the mind.</p>
-   <div class="money"><p><b>Where it bites hardest today: money.</b> Your boss, clients, industry and investors all expect you to fit their norms. That’s why the speaker sees financial independence as the base for independent thinking.</p></div>
+   <p class="sp">Conformity is not a character flaw; it is an ancient survival strategy. For most of human history, the group was the only shelter there was, and to think against it was to risk exile or death. Athens executed Socrates for asking too many questions. Modern safety has loosened that grip, but the old reflex remains, quietly steering what we dare to think.</p>
+   <div class="money"><p><b>Where it bites hardest today: money.</b> The most powerful conformity is rarely the obvious kind. It lives where we earn our living: in the norms of our industry, the expectations of our boss and clients, the unspoken rules of how things are done. It is hard to think freely about a world on which your rent depends. Independence of mind, the speaker argues, often begins with a measure of independence in life.</p></div>
   </div>
   <svg viewBox="0 0 420 300" role="img" aria-label="A person connected to a group by a cord, which grows longer as safety and technology increase">
    <rect width="420" height="300" rx="20" fill="#181e30"/>
@@ -226,6 +228,7 @@ footer p b{color:#eef0f6}
  <div class="wrap">
   <h2>Traps when you try to break free</h2>
   <p class="lede">The talk is clear that non-conformity isn’t the goal in itself, and it comes with costs.</p>
+  <p class="essay">The opposite of conformity is not contrarianism. To reject the mainstream only to adopt the uniform of a smaller tribe is not freedom; it is the same obedience in different clothes. And to make non-conformity an identity is to hand the ego a new costume. The aim was never to be different. It was to see clearly, and difference follows on its own.</p>
   <div class="traps">
    <div class="t"><span class="k">Trap</span><h3>Becoming “the non-conformist”</h3><p>The ego loves feeling special. Being different for its own sake is just another self-deception. The aim is truth and authenticity; uniqueness follows.</p></div>
    <div class="t"><span class="k">Trap</span><h3>Rebelling in a herd</h3><p>Many groups that feel rebellious, like conspiracy scenes, are just as conformist inside.</p></div>
@@ -234,6 +237,7 @@ footer p b{color:#eef0f6}
    <div class="w"><span class="k">Worth knowing</span><h3>Sometimes the crowd is right</h3><p>Collective wisdom is real. Big things like the Moon landing only happen through teamwork.</p></div>
    <div class="w"><span class="k">Worth knowing</span><h3>Imitating is fine at first</h3><p>Beginners in any art or skill learn by copying. Just don’t stay there forever.</p></div>
   </div>
+  <p class="essay" style="margin-top:28px">None of this is a case against belonging. Collective effort built cities, cured diseases and carried people to the Moon, and beginners in any craft rightly learn by imitation. The point is not to stand alone, but to know which of your convictions are truly yours and which you simply absorbed, and to keep the ones that survive honest examination.</p>
  </div>
 </section>
 
@@ -241,8 +245,7 @@ footer p b{color:#eef0f6}
  <div class="wrap">
   <div>
    <h2>The takeaway</h2>
-   <p>Much of what you think you chose, you absorbed. The aim isn’t to be different. It’s to <b>know why you believe and do what you do</b>, and keep only what still holds up.</p>
-   <p>Whenever something feels obviously right, ask: <b>would I think this if I’d been born somewhere else?</b></p>
+   <p class="sp">Most of what we call our beliefs are inheritances we never examined: absorbed in childhood, bound up with love and belonging, and held in place by the ancient need to fit in. Freedom of mind does not come from rejecting everything we were given, but from finally looking at it, asking of each conviction, <b>“Would I believe this if I had been born somewhere else?”</b>, and keeping only what still stands.</p>
    <p class="fine">Summarised from a transcript of the video. The talk’s sweeping comments on particular cultures, religions and politicians, and its spiritual claims, are left out here.</p>
   </div>
   <div>
