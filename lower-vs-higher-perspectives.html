@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lower vs higher perspectives</title>
+<meta name="claude:search" content="A visual study guide to part 1 of a talk on how to tell lower from higher quality perspectives: judge how a view is held, not what it says. The signs of a lower perspective grouped into eight themes, the key difference between belief and insight, quick tests for judging a podcaster, pundit or yourself, and why survival is the root of it all. Reads like illustrated study notes on critical thinking and epistemology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#0f1115);--ink:light-dark(#191a20,#ecedf1);--soft:light-dark(#585a66,#a7a9b6);
+--night:#12141a;--panel:light-dark(#f2f0ea,#171a21);--line:light-dark(#e2dfd6,#272b35);--card:light-dark(#fff,#151820);
+--lo:light-dark(#c2410c,#fb8b4b);--hi:light-dark(#0f766e,#3fd0bf);--amber:#f5b83d;--acc:light-dark(#0f766e,#3fd0bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.06;margin:0 0 .5em}
+h1{font-size:clamp(40px,5.8vw,66px);letter-spacing:-.025em;font-weight:800}
+h2{font-size:clamp(28px,3.8vw,42px);letter-spacing:-.015em;font-weight:800}
+h3{font-size:19px;line-height:1.25;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{font-size:19px;color:var(--soft)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dark{background:var(--night);color:#eef0f4}
+.dark p,.dark .lede{color:#bfc2cf}
+.alt{background:var(--panel)}
+
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+header .src{color:#9a9db0;font-size:15px;margin-bottom:18px}
+header .big{font-size:20px;line-height:1.5;color:#eef0f4;max-width:36ch}
+header .big b{color:var(--amber);font-weight:600}
+header svg{width:100%;height:auto;display:block}
+@media(max-width:820px){header .wrap{grid-template-columns:1fr}}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:8px 14px;border-radius:99px;font-size:15px;color:var(--soft);min-height:40px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--ink)}
+
+/* equal? */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:10px}
+.vs{display:grid;gap:12px}
+.vs div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.vs .k{font:600 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px}
+.vs .c .k{color:var(--soft)}.vs .s .k{color:var(--acc)}
+.vs div p{margin:0;font-size:16px}
+.vs .s{border-color:var(--acc);border-width:2px}
+.pull{font:600 clamp(22px,2.6vw,28px)/1.3 "Bricolage Grotesque",sans-serif;margin:0 0 16px;max-width:30ch}
+@media(max-width:820px){.eq{grid-template-columns:1fr}}
+
+/* signs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 22px}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button span{font-weight:400;opacity:.65;margin-left:4px}
+.tabintro{font-size:17px;color:var(--soft);margin:0 0 16px}
+.signs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.signs li{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--lo);border-radius:14px;padding:16px 18px}
+.signs b{display:block;font:600 18px/1.3 "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.signs span{display:block;color:var(--soft);font-size:16px}
+.count{font-size:14px;color:var(--soft);margin-top:16px}
+
+/* insight */
+.bi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:24px}
+.bi>div{border-radius:20px;padding:24px}
+.bi .b{background:#2a1c16;border:1px solid #4a2e22}
+.bi .i{background:#10292a;border:1px solid #1f4a48}
+.bi h3{font-size:26px;margin-bottom:12px}
+.bi .b h3{color:#fb8b4b}.bi .i h3{color:#3fd0bf}
+.bi ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.bi li{color:#d9dbe4;font-size:16px;padding-left:18px;position:relative}
+.bi li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%}
+.bi .b li::before{background:#fb8b4b}.bi .i li::before{background:#3fd0bf}
+.binote{margin-top:22px;font-size:17px}
+@media(max-width:720px){.bi{grid-template-columns:1fr}}
+
+/* tests */
+.tests{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;counter-reset:t}
+.tests li{counter-increment:t;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.tests li::before{content:counter(t);font:800 26px/1 "Bricolage Grotesque",sans-serif;color:var(--acc);min-width:1.1em}
+.tests b{display:block;font-weight:600;margin-bottom:2px}
+.tests span{color:var(--soft);font-size:16px}
+.self{margin-top:22px;padding:16px 20px;border-inline-start:4px solid var(--acc);background:var(--card);border-radius:0 14px 14px 0;max-width:820px}
+.self p{margin:0}
+
+/* root */
+.root{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
+.root svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.root{grid-template-columns:1fr}}
+
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:20px}
+.notes div{border-top:2px solid var(--ink);padding-top:12px}
+.notes p{color:var(--soft);font-size:16px;margin:0}
+
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}
+footer h3{color:var(--amber);font-size:17px}
+footer ul{margin:0;padding:0;list-style:none;columns:2 180px;column-gap:20px;font-size:15px;color:#bfc2cf}
+footer li{break-inside:avoid;padding:3px 0}
+footer .fine{font-size:14px;color:#8d90a3;margin-top:28px}
+footer p b{color:#eef0f4}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="band dark">
+ <div class="wrap">
+  <div>
+   <div class="src">Study notes from the video “How To Distinguish Lower vs Higher Perspectives – Part 1”</div>
+   <h1>Lower vs higher perspectives</h1>
+   <p class="big">Not all perspectives are equal. To tell them apart, don’t judge <b>what</b> a view says. Judge <b>how it is held</b>: with curiosity and honesty, or with fear, ego and a need to win.</p>
+  </div>
+  <svg viewBox="0 0 560 400" role="img" aria-label="A staircase rising from lower perspectives, marked belief, fear and tribe, to higher perspectives, marked insight, curiosity and nuance">
+   <defs>
+    <linearGradient id="st" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="520" y2="0"><stop offset="0" stop-color="#fb8b4b"/><stop offset="1" stop-color="#3fd0bf"/></linearGradient>
+   </defs>
+   <rect width="560" height="400" rx="20" fill="#1a1d25"/>
+   <g fill="url(#st)">
+    <rect x="40" y="300" width="96" height="60" rx="6" opacity=".95"/>
+    <rect x="136" y="250" width="96" height="110" rx="6" opacity=".95"/>
+    <rect x="232" y="200" width="96" height="160" rx="6" opacity=".95"/>
+    <rect x="328" y="150" width="96" height="210" rx="6" opacity=".95"/>
+    <rect x="424" y="100" width="96" height="260" rx="6" opacity=".95"/>
+   </g>
+   <g font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#1a1d25" text-anchor="middle">
+    <text x="88" y="336">belief</text>
+    <text x="184" y="286">fear</text>
+    <text x="280" y="236">tribe</text>
+    <text x="376" y="186">curiosity</text>
+    <text x="472" y="136">insight</text>
+   </g>
+   <g font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="20">
+    <text x="40" y="286" fill="#fb8b4b">lower</text>
+    <text x="520" y="84" fill="#3fd0bf" text-anchor="end">higher</text>
+   </g>
+   <text x="40" y="50" font-family="Inter,sans-serif" font-size="14" fill="#9a9db0">Part 1: the signs of the lower steps</text>
+   <text x="40" y="70" font-family="Inter,sans-serif" font-size="14" fill="#9a9db0">Part 2 (next video): the higher ones</text>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#equal">Are all views equal?</a><a href="#signs">Signs of a lower perspective</a><a href="#insight">Belief vs insight</a><a href="#tests">Quick tests</a><a href="#root">The root: survival</a><a href="#notes">Fair warnings</a>
+</div></nav>
+
+<section class="band" id="equal">
+ <div class="wrap">
+  <h2>Are all perspectives equal?</h2>
+  <p class="lede">The world is flooded with views, from experts, grifters, fools and ideologues. A relativist says it’s all subjective. But try a quick thought experiment: is a conspiracy forum really on the same level as a careful scientist? Almost nobody actually thinks so.</p>
+  <div class="eq">
+   <div>
+    <p class="pull">The trick is to judge the structure, not the content.</p>
+    <p>Disliking a view, or disagreeing with it, isn’t the test; that just repeats your own biases. The question is what makes a view low <b>epistemically, psychologically and ethically</b>: how it reaches its conclusions and how it reacts when challenged.</p>
+    <p>The same low structure can show up in very different belief systems, religious or secular, left or right.</p>
+   </div>
+   <div class="vs">
+    <div class="c"><span class="k">Content</span><p>What a view claims. Whether it’s conservative or liberal, religious or scientific.</p></div>
+    <div class="s"><span class="k">Structure</span><p>How the view is held. Is it open to questions? Does it check facts? Can it admit mistakes? What emotions drive it?</p></div>
+    <div class="c"><span class="k">The talk’s example</span><p>The problem with a low-quality news channel isn’t that it’s conservative; high-quality conservative analysis exists. It’s how it treats truth.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="signs">
+ <div class="wrap">
+  <h2>The signs of a lower perspective</h2>
+  <p class="lede">The talk’s list, grouped into eight themes. Each one can describe a person, or a whole belief system.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Choose a theme"></div>
+  <p class="tabintro" id="tabintro"></p>
+  <ul class="signs" id="signlist"></ul>
+  <p class="count" id="count"></p>
+ </div>
+</section>
+
+<section class="band dark" id="insight">
+ <div class="wrap">
+  <h2>The key difference: belief vs insight</h2>
+  <p class="lede">If you remember one distinction from the talk, make it this one.</p>
+  <div class="bi">
+   <div class="b">
+    <h3>Belief</h3>
+    <ul>
+     <li>Man-made: you can believe anything, right now.</li>
+     <li>Starts with the conclusion it needs, then looks for proof.</li>
+     <li>Has to be defended against reality, which keeps seeping in through the cracks.</li>
+     <li>Often discourages questions, through fear or taboo.</li>
+    </ul>
+   </div>
+   <div class="i">
+    <h3>Insight</h3>
+    <ul>
+     <li>Not man-made: you can’t fake it or talk yourself into it.</li>
+     <li>Starts from not knowing, without needing a particular answer.</li>
+     <li>It hits you; you don’t control when it comes.</li>
+     <li>Is happy to be questioned, because questioning confirms it.</li>
+    </ul>
+   </div>
+  </div>
+  <p class="binote">A simple check from the talk: ask someone how they came to believe what they believe. A view reached by real inquiry can describe the path. A view absorbed from upbringing usually can’t, however clever the arguments added later.</p>
+ </div>
+</section>
+
+<section class="band" id="tests">
+ <div class="wrap">
+  <h2>Quick tests you can use</h2>
+  <p class="lede">For a podcaster, a pundit, a friend in a debate, or a belief of your own.</p>
+  <ol class="tests">
+   <li><div><b>Do they care how they know?</b><span>Bring up how we know what’s true. Interest is a good sign; glazed eyes are not.</span></div></li>
+   <li><div><b>How do they react to questions?</b><span>Defensiveness, drama, anger or name-calling show the ego is wrapped up in the view.</span></div></li>
+   <li><div><b>Can they state the other side fairly?</b><span>If they can only straw-man the alternative, they haven’t really understood it.</span></div></li>
+   <li><div><b>Do they ever say “I don’t know” or “I was wrong”?</b><span>A view that can’t admit one mistake is fragile.</span></div></li>
+   <li><div><b>Do they know the field they talk about?</b><span>Experts outside their domain, and creators with an opinion on everything, are common traps.</span></div></li>
+   <li><div><b>What else do they gain?</b><span>Money, fame, status, belonging, salvation. Another agenda bends the truth.</span></div></li>
+   <li><div><b>What emotion is driving it?</b><span>Fear, resentment, bitterness and anger are strong signs of a lower view.</span></div></li>
+   <li><div><b>Do they try to convert or dominate?</b><span>A secure view doesn’t need everyone to live by it.</span></div></li>
+  </ol>
+  <div class="self"><p><b>Point them at yourself first.</b> The aim isn’t to score points on others. It’s to catch these tricks in your own mind.</p></div>
+ </div>
+</section>
+
+<section class="band alt" id="root">
+ <div class="wrap root">
+  <svg viewBox="0 0 420 300" role="img" aria-label="Survival at the root of a tree whose branches are belief, tribe, ego, fear and agenda">
+   <rect width="420" height="300" rx="20" fill="var(--card)" stroke="var(--line)"/>
+   <g stroke="var(--lo)" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M210 230 V120"/>
+    <path d="M210 160 L120 92"/><path d="M210 150 L300 84"/><path d="M210 125 L160 60"/><path d="M210 125 L262 56"/><path d="M210 175 L330 140"/>
+   </g>
+   <g stroke="var(--soft)" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6">
+    <path d="M210 230 L170 268"/><path d="M210 230 L250 268"/><path d="M210 230 V272"/>
+   </g>
+   <g font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">
+    <text x="108" y="84">belief</text><text x="312" y="76">tribe</text><text x="152" y="50">ego</text><text x="270" y="46">fear</text><text x="368" y="146">agenda</text>
+   </g>
+   <text x="210" y="292" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="18" fill="var(--lo)">survival</text>
+  </svg>
+  <div>
+   <h2>The root of it all: survival</h2>
+   <p>Every sign on the list is really a trick your mind plays to protect itself. When you need a view to be true for your safety, money, status or belonging, it stops being about truth.</p>
+   <p>Most people are too busy surviving, with family, work and social pressure, to do the slow work of checking their own minds. Nobody is born knowing these tricks; you learn them through years of experience and self-reflection.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="notes">
+ <div class="wrap">
+  <h2>Fair warnings</h2>
+  <div class="notes">
+   <div><h3>There are degrees</h3><p>It isn’t two boxes. There’s lower and higher science, lower and higher Buddhism, lower and higher Christianity, and many steps between.</p></div>
+   <div><h3>Nobody passes every test</h3><p>The speaker admits he still falls into some of these traps, and that his older videos show more of them. Avoiding all of them is a lifelong task.</p></div>
+   <div><h3>Question the list too</h3><p>He asks you not to take it on trust: test each point, drop what doesn’t hold up, add what’s missing. The higher qualities come in part 2.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band dark">
+ <div class="wrap">
+  <div>
+   <h2>The takeaway</h2>
+   <p>A view isn’t high or low because you agree with it. Look at how it’s held: <b>does it welcome questions, admit mistakes and care about the truth more than winning?</b></p>
+   <p>And use the list on yourself before anyone else.</p>
+   <p class="fine">Summarised from a transcript of the video. Political and religious examples are the speaker’s; some of the most charged ones are left out here.</p>
+  </div>
+  <div>
+   <h3>Episodes the talk points to</h3>
+   <ul id="refs"></ul>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+const T=[
+["Knowledge","Missing or wrong information, and opinions without experience.",[
+ ["Lack of basic education","Weak on history, science, geography: some can’t find a country on a map, yet hold strong opinions about it."],
+ ["Misinformed","Gets information from low-quality sources, so the basic facts are simply wrong."],
+ ["No direct experience","Opinions about fields they’ve never worked in. Even experts slip when they speak outside their domain."],
+ ["The opinion-on-everything trap","Creators who need content daily end up talking about everything, with experience in little."],
+ ["Doesn’t check sources","No research or fact-checking; assumes what it hears is true."],
+ ["Relies on anecdotes","“My friend got sick after the vaccine” counts as evidence."],
+ ["Narrow scope","Focuses on one small slice of reality and ignores the wider context."]]],
+["Belief over inquiry","Defending a belief instead of finding out what’s true.",[
+ ["Built on belief and ideology","Its main job is defending a belief system against contradicting evidence."],
+ ["Starts with the conclusion","Reasons backwards: “I need this to be true”, then looks for proof."],
+ ["Blocks questions","Uses fear, guilt or taboo to stop you questioning it. A true view wouldn’t mind."],
+ ["No interest in how we know","Never asks “how do I know this is true?” and is bored by the question."],
+ ["Magical thinking","Superstition, faith and gut feeling stand in for checking."],
+ ["Builds on fantasy","Invents a story of how reality works, then keeps building on it."],
+ ["Can’t say “I don’t know”","Needs certainty and can’t tolerate ambiguity or paradox."]]],
+["Closed mind","Stuck, no matter what comes in.",[
+ ["Closed-minded","Stubborn as an old mule."],
+ ["Resists new information","Ignores, dismisses, dodges or explains away evidence that doesn’t fit."],
+ ["Can’t admit mistakes","Admitting one crack feels like the whole thing could fall."],
+ ["Won’t update","Doesn’t change its view in light of new evidence."],
+ ["Overconfident","Sure of itself far beyond what it knows."],
+ ["Highly opinionated","Takes its own opinions too seriously and can’t let go of them."],
+ ["Monopolistic","“Only we have the truth; everyone else is wrong.”"],
+ ["Static","Doesn’t see that its own ideas have changed over time, and will keep changing."]]],
+["Thinking errors","Mistakes in how cause, meaning and evidence are read.",[
+ ["No nuance","Can’t make fine distinctions, so everything turns black and white."],
+ ["Sees no partial truth","Can’t find what’s partly right even in views it rejects."],
+ ["Correlation as causation","Sees two things together and assumes one causes the other."],
+ ["Oversimplified causes","Pins complex events on one simple cause."],
+ ["Sees intent everywhere","Assigns intention to chance or natural events, which feeds conspiracy thinking."],
+ ["Story-making","Invents tidy stories to explain random events, and self-serving patterns."],
+ ["Facts and interpretations mixed up","Treats its reading of the data as the data itself."],
+ ["Projection","Can’t separate reality from what it projects onto it."],
+ ["Too literal","Struggles with metaphor and abstract ideas."]]],
+["Herd and tribe","Thinking with the group instead of for yourself.",[
+ ["Conformist","Little independent thought, even when it feels rebellious."],
+ ["Cookie-cutter worldview","Picked up from pop culture and memes, so it’s very predictable."],
+ ["Believes to fit in","Holds views mainly to belong to a social circle."],
+ ["Us vs them","Tribalism and loyalty to the team come before truth."],
+ ["Partisan","Politically radicalised; winning the political fight matters most."],
+ ["Struggles with diversity","Different people, cultures and ways of life feel threatening."],
+ ["Confuses indoctrination with education","Repeating what you were told isn’t the same as learning to think."]]],
+["Ego and emotion","Feelings and self-image running the show.",[
+ ["Emotional attachment","A strong honest signal, because you can’t fake it."],
+ ["Fragile ego","Takes criticism personally instead of as a chance to improve."],
+ ["Personalises disagreement","A different view feels like an attack."],
+ ["Righteous crusading","Arrogance, pride and a mission to defeat the “evil” side."],
+ ["Judgmental and demonising","The more someone demonises others, the lower the view."],
+ ["Driven by lower emotions","Fear, hatred, resentment, bitterness, cynicism and anger."],
+ ["Low empathy","Can’t step into another person’s perspective."]]],
+["Dishonest tactics","Playing to win rather than to understand.",[
+ ["Postures as truth-loving","Says truth matters most, but won’t question its own beliefs."],
+ ["Another agenda","Money, status, sex, salvation or belonging matter more than truth."],
+ ["Motivated learning","Reads a lot, but only to arm itself and cherry-pick support."],
+ ["Eager to debate and “own” others","Debate is a game to win, not a way to learn."],
+ ["Straw-manning","Misrepresents other views and can’t state them at their best."],
+ ["Cheap tactics","Gaslighting, whataboutism, lying, name-calling, dodging questions."],
+ ["Double standards","Judges others by rules it doesn’t apply to itself, without shame."],
+ ["Selective doubt","Uses “it’s all relative” or skepticism only against views it dislikes."],
+ ["Optics over truth","Cares about looking good and winning."],
+ ["Ignores conflicts of interest","Has a stake in the answer and doesn’t mind."]]],
+["Selfish and controlling","Using a view to serve yourself and control others.",[
+ ["Avoids responsibility","Blames others; conspiracy theories are often a way of doing this."],
+ ["Self-serving","Manipulative and exploitative, out to extract value."],
+ ["Authoritarian","Coercive and dominating in style."],
+ ["Narrow ethics","Only cares about me, my family or my group."],
+ ["Short-sighted","Doesn’t care if its ways are unsustainable or damage the wider world."],
+ ["Imposes its values","Everyone should live my way; it needs to convert or dominate others."],
+ ["Survival equals truth","Whatever serves me must be true and good."]]]];
+const tabs=document.getElementById("tabs"),list=document.getElementById("signlist"),intro=document.getElementById("tabintro"),count=document.getElementById("count");
+const total=T.reduce((n,t)=>n+t[2].length,0);
+tabs.innerHTML=T.map((t,i)=>`<button type="button" id="tab-${i}" data-i="${i}" aria-pressed="${i==0}">${t[0]}<span>${t[2].length}</span></button>`).join("");
+const show=i=>{[...tabs.children].forEach((b,j)=>b.setAttribute("aria-pressed",j==i));const t=T[i];intro.textContent=t[1];
+ list.innerHTML=t[2].map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join("");
+ count.textContent=`Theme ${i+1} of ${T.length} · ${total} signs in all`;};
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i);});
+show(0);
+addEventListener("claude:export",e=>{e.detail.setRows("#signlist",T.flatMap(t=>t[2].map(s=>({Theme:t[0],Sign:s[0],Explanation:s[1]}))));});
+const R=["What is insight","The power of not knowing","Learning equals making distinctions","Self-deception (3 parts)","Double standards and hypocrisy","Spiral Dynamics series","Lower vs higher perspectives, part 2 (next)"];
+document.getElementById("refs").innerHTML=R.map(r=>`<li>${r}</li>`).join("");
+}
+</script>
+</body>
+</html>
