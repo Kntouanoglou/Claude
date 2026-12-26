@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What is maturity</title>
-<meta name="claude:search" content="A visual study guide to a talk on maturity: what it is, how it differs from immaturity, and how to develop it. Filterable side-by-side contrasts, a growth illustration from seedling to oak, reflection questions and a practice checklist you can tick off. Reads like an illustrated magazine feature or study notes.">
+<meta name="claude:search" content="A visual study guide to a talk on maturity: what it is, how it differs from immaturity, and how to develop it. Filterable side-by-side contrasts, a growth illustration from seedling to oak, reflection questions and ideas for growing more mature. Reads like an illustrated magazine feature or study notes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600&display=swap">
 <style>
@@ -99,16 +99,13 @@ summary small{display:block;font:400 15px Figtree,sans-serif;color:var(--soft);m
 @media(max-width:700px){.squared .wrap{grid-template-columns:1fr;gap:10px}}
 
 /* practice */
-.prog{display:flex;align-items:center;gap:14px;margin:10px 0 22px;font-size:15px;color:var(--soft)}
-.bar{flex:1;max-width:340px;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px}
-.steps label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;min-height:44px}
-.steps input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--leaf);flex:none}
-.steps b{display:block}
-.steps span span{color:var(--soft);font-size:15px}
-.steps label:has(input:checked){background:var(--sage)}
-.steps label:has(input:checked) b{text-decoration:line-through;text-decoration-color:var(--leaf)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.steps>li{padding:22px 22px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--leaf)}
+.steps h3{font:700 22px/1.2 "Familjen Grotesk",sans-serif;margin:0 0 4px}
+.steps .gl{margin:0 0 14px;color:var(--leaf);font-size:16px;font-style:italic}
+.steps ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps ul li{font-size:16px;color:var(--soft);line-height:1.45}
+.steps ul b{color:var(--ink);font-weight:600}
 
 /* questions */
 .qs{background:var(--blush)}
@@ -290,8 +287,7 @@ footer .fine{font-size:14px;color:#9bb8a6;margin-top:28px}
 <section class="band" id="practice">
  <div class="wrap">
   <h2>How to become more mature</h2>
-  <p class="lede">The talk’s practical list. Tick off what you’re working on; your ticks stay saved in this browser.</p>
-  <div class="prog"><div class="bar"><i id="barfill"></i></div><span id="progtxt"></span></div>
+  <p class="lede">Ideas from the talk to grow into. Not a to-do list: read them, and let the one that speaks to you stay with you.</p>
   <ul class="steps" id="steps"></ul>
  </div>
 </section>
@@ -376,38 +372,8 @@ addEventListener("claude:export",e=>e.detail.setRows("#pairs",P.map(p=>({Theme:T
 const C=["Abandoning your child","Lying, cheating, scamming","Theft in all its forms","Losing your temper","Getting triggered in a flame war","Trolling","Enjoying someone else’s defeat","Moral outrage","Bragging about cars or conquests","Calling women names","Manipulating people for sex or money","Calling people pedophiles","Smearing reputations","Seeking validation on social media","Avoiding emotional labour","Leeching off friends and family","Taking all the credit","Exaggerating","Bad faith","Behaving well only when watched","Exploiting naive people","Slamming doors, throwing things","Whining without acting","Dirty political campaigns","Expecting others to do your work"];
 document.getElementById("chips").innerHTML=C.map(c=>`<span>${c}</span>`).join("");
 
-const S=[["Take ownership","Ask: where am I not taking responsibility? Who do I blame? How do I act like a child?"],
-["Cut out the noise","Stop blaming, arguing, judging, name-calling, creating drama and complaining."],
-["Stop living for raw pleasure","Don’t make cravings your way of life."],
-["Take on leadership","Others depending on you pulls you out of yourself, fast."],
-["Master your emotions","Build emotional intelligence."],
-["Find something larger","Develop a life purpose beyond yourself."],
-["Contemplate and introspect","Do philosophy; journal; ask powerful questions."],
-["Burn through your karma","Exhaust your pettiness and see how ugly selfishness is."],
-["Meet your survival needs","Get self-reliant first. A solid foundation, not a house of cards."],
-["Practise right action","Do the right thing at the right time."],
-["Strive to be good","Pursue the good life."],
-["Be honest when it hurts","Build the honesty habit."],
-["Work hard and smart","Forty serious hours on something that creates real value."],
-["Expose yourself to experience","Take on bigger challenges before life forces them on you."],
-["Pursue truth","Confront harsh truths; do serious spirituality."],
-["Practise conscious relationships",""],
-["Have children consciously","If you want them, make parenting your path of growth."],
-["Learn to communicate","Put your thoughts and emotions into clear words."],
-["Study developmental models","Spiral Dynamics and Cook-Greuter’s stages map the road ahead."],
-["Practise not knowing",""],
-["Stop tolerating immaturity","Call it out; drop people unwilling to grow."],
-["Keep your promises","Stop making ones you can’t keep."],
-["Think before you speak","Especially with a platform."],
-["Stop being defensive","Stop justifying yourself."],
-["List your past immaturity","How have I been immature? Which parts of me still are?"]];
-const st=document.getElementById("steps"),key="maturity-steps";
-let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
-st.innerHTML=S.map((s,i)=>`<li><label for="s${i}"><input type="checkbox" id="s${i}"${saved["s"+i]?" checked":""}><span><b>${s[0]}</b>${s[1]?`<span>${s[1]}</span>`:""}</span></label></li>`).join("");
-const fill=document.getElementById("barfill"),pt=document.getElementById("progtxt");
-const prog=()=>{const n=st.querySelectorAll("input:checked").length;fill.style.width=n/S.length*100+"%";pt.textContent=`${n} of ${S.length} in practice`;};
-st.addEventListener("change",e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem(key,JSON.stringify(saved))}catch(x){}prog();});
-prog();
+const G=[["Own your life", "Stop waiting to be rescued. Your life is your responsibility.", [["Take ownership", "Ask: where am I not taking responsibility? Who do I blame? How do I act like a child?"], ["Cut out the noise", "Stop blaming, arguing, judging, name-calling, creating drama and complaining."], ["Stop being defensive", "Stop justifying yourself."], ["Keep your promises", "Stop making ones you can’t keep."], ["List your past immaturity", "How have I been immature? Which parts of me still are?"]]], ["Steady your inner world", "Calm, deliberate and curious instead of reactive.", [["Master your emotions", "Build emotional intelligence."], ["Think before you speak", "Especially with a platform."], ["Practise not knowing", ""], ["Contemplate and introspect", "Do philosophy; journal; ask powerful questions."]]], ["Build a solid base", "Take care of yourself first, then build on it.", [["Meet your survival needs", "Get self-reliant first. A solid foundation, not a house of cards."], ["Work hard and smart", "Forty serious hours on something that creates real value."], ["Practise right action", "Do the right thing at the right time."], ["Stop living for raw pleasure", "Don’t make cravings your way of life."]]], ["Grow through others", "Relationships are where maturity gets tested.", [["Take on leadership", "Others depending on you pulls you out of yourself, fast."], ["Practise conscious relationships", ""], ["Have children consciously", "If you want them, make parenting your path of growth."], ["Learn to communicate", "Put your thoughts and emotions into clear words."], ["Stop tolerating immaturity", "Call it out; drop people unwilling to grow."]]], ["Reach beyond yourself", "Truth, goodness and a purpose bigger than you.", [["Find something larger", "Develop a life purpose beyond yourself."], ["Pursue truth", "Confront harsh truths; do serious spirituality."], ["Be honest when it hurts", "Build the honesty habit."], ["Strive to be good", "Pursue the good life."], ["Expose yourself to experience", "Take on bigger challenges before life forces them on you."], ["Burn through your karma", "Exhaust your pettiness and see how ugly selfishness is."], ["Study developmental models", "Spiral Dynamics and Cook-Greuter’s stages map the road ahead."]]]];
+document.getElementById("steps").innerHTML=G.map(g=>`<li><h3>${g[0]}</h3><p class="gl">${g[1]}</p><ul>${g[2].map(x=>`<li><b>${x[0]}</b>${x[1]?` ${x[1]}`:""}</li>`).join("")}</ul></li>`).join("");
 
 const Q=["Who is the most mature person you know, and the most immature? What exactly is the difference?","Why are children born immature? What is actually doing the maturing?","What does maturity cost, and what does staying immature cost?","Why is avoiding truth immature?","Where in your life are you not taking responsibility?","Who do you blame?","Which parts of you are mature, and which are not?","If you had a child tomorrow, would you be mature enough to raise them?","What would a mature conversation, relationship, business or society look like?","What is mature love?"];
 document.getElementById("qlist").innerHTML=Q.map(q=>`<p>${q}</p>`).join("");
