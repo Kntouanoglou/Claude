@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How your mind interprets reality</title>
+<meta name="claude:search" content="A visual study guide to a talk on interpretation: every situation has many interpretations, and what we call facts are mostly the mind's interpretations. Explore example situations split like light through a prism, rate interpretations by quality, read the gavagai thought experiment, and practise finding ten interpretations of your own situation. Reads like an illustrated explainer or study notes on epistemology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101014);--ink:light-dark(#16161c,#ececf2);--soft:light-dark(#55566a,#a9aabd);
+--night:#141419;--panel:light-dark(#f4f4f8,#18181f);--line:light-dark(#e0e0ea,#2a2a36);--card:light-dark(#fff,#16161c);
+--r:#ff5a5f;--o:#ff9f1c;--y:#ffd23f;--g:#2ec486;--b:#3a86ff;--v:#9b5de5;--acc:light-dark(#d93b6a,#ff6f97)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,system-ui,sans-serif;line-height:1.06;margin:0 0 .5em}
+h1{font-size:clamp(38px,5.6vw,62px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.8vw,42px);letter-spacing:-.01em}
+h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{font-size:19px;color:var(--soft)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dark{background:var(--night);color:#f1f1f6}
+.dark p,.dark .lede{color:#c2c3d3}
+
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+header .src{color:#9fa0b8;font-size:15px;margin-bottom:18px}
+header .big{font-size:20px;line-height:1.5;color:#f1f1f6;max-width:36ch}
+header .big b{color:var(--y);font-weight:600}
+header svg{width:100%;height:auto;display:block}
+@media(max-width:820px){header .wrap{grid-template-columns:1fr}}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+nav a{flex:none;text-decoration:none;padding:8px 14px;border-radius:99px;font-size:15px;color:var(--soft)}
+nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--ink)}
+.scroll{overflow-x:auto;scrollbar-width:none}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.ladder div{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+.ladder svg{width:100%;height:70px;display:block;margin-bottom:14px}
+.ladder .k{font:600 15px Inter,sans-serif;color:var(--soft)}
+.ladder h3{font-size:22px;margin:4px 0 8px}
+.ladder p{margin:0;font-size:16px;color:var(--soft)}
+.ladder div:last-child{border:2px solid var(--b)}
+@media(max-width:760px){.ladder{grid-template-columns:1fr}}
+
+/* facts */
+.facts{background:var(--panel)}
+.facts .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.split{display:flex;height:84px;border-radius:14px;overflow:hidden;margin:6px 0 14px}
+.split i{display:block}
+.split i:first-child{width:1%;background:var(--ink);min-width:6px}
+.split i:last-child{flex:1;background:linear-gradient(90deg,var(--r),var(--o),var(--y),var(--g),var(--b),var(--v))}
+.splitlab{display:flex;justify-content:space-between;font-size:15px;color:var(--soft);gap:12px}
+.splitlab b{font:800 40px/1 Syne,sans-serif;color:var(--ink);display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px}
+@media(max-width:820px){.facts .wrap{grid-template-columns:1fr}}
+
+blockquote{margin:0;font:700 clamp(22px,2.8vw,31px)/1.25 Syne,sans-serif}
+.dark blockquote cite{color:#9fa0b8}
+blockquote cite{display:block;margin-top:12px;font:15px Inter,sans-serif;color:var(--soft);font-style:normal}
+
+/* explorer */
+.picker{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:4px 2px 12px;margin:20px 0 6px}
+.picker button{flex:none;font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.picker button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:28px;align-items:center;background:var(--night);color:#f1f1f6;border-radius:22px;padding:clamp(18px,3vw,36px)}
+.stage .sit{font:800 clamp(24px,3vw,34px)/1.12 Syne,sans-serif}
+.stage .sit small{display:block;font:600 14px Inter,sans-serif;color:#9fa0b8;margin-bottom:10px}
+.stage svg{width:100%;height:auto;display:block;margin-top:18px}
+.rays{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rays li{display:grid;grid-template-columns:8px minmax(0,1fr);gap:14px;align-items:stretch;background:#1d1d25;border-radius:12px;padding:12px 14px 12px 0;overflow:hidden}
+.rays li i{display:block;border-radius:0 6px 6px 0}
+.rays li span{font-size:16px}
+.rays li em{display:block;font-style:normal;font-size:13px;color:#a9aabd;margin-top:3px}
+.rays.q li[data-q="1"]{opacity:.62}
+.stage .note2{font-size:14px;color:#a9aabd;margin-top:14px}
+.qtoggle{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px}
+.qtoggle button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid #3a3a48;background:transparent;color:#f1f1f6;cursor:pointer}
+.qtoggle button[aria-pressed=true]{background:#f1f1f6;color:var(--night)}
+@media(max-width:820px){.stage{grid-template-columns:1fr}}
+
+/* gavagai */
+.gava .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.gava svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.gava .wrap{grid-template-columns:1fr}}
+
+/* quality */
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border-radius:18px;overflow:hidden}
+.scale div{padding:22px 20px;color:#fff}
+.scale div:nth-child(1){background:#c23b3f}.scale div:nth-child(2){background:#d9811a}.scale div:nth-child(3){background:#1f9a6a}.scale div:nth-child(4){background:#2f6fe0}
+.scale b{display:block;font:800 13px Inter,sans-serif;opacity:.85;margin-bottom:6px}
+.scale h3{font-size:20px;margin-bottom:6px}
+.scale p{margin:0;font-size:15px;opacity:.95}
+.scale small{display:block;margin-top:10px;font-size:14px;opacity:.9;font-style:italic}
+@media(max-width:820px){.scale{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.scale{grid-template-columns:1fr}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:36px}
+.cols div{border-top:2px solid var(--ink);padding-top:12px}
+.cols p{color:var(--soft);font-size:16px;margin:0}
+
+/* story */
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.story div{border-radius:16px;padding:20px;background:#1d1d25}
+.story div:last-child{background:var(--y);color:#1a1400}
+.story div:last-child p{color:#1a1400}
+.story b{font:800 14px Inter,sans-serif;color:#9fa0b8;display:block;margin-bottom:6px}
+.story div:last-child b{color:#5a4a00}
+.story p{margin:0;font-size:16px}
+@media(max-width:760px){.story{grid-template-columns:1fr}}
+
+/* practice */
+.tips{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.tips li{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card)}
+.tips b{display:block;font-family:Syne,sans-serif;font-size:18px;margin-bottom:4px}
+.tips span{color:var(--soft);font-size:16px}
+.gen{margin-top:40px;border-radius:22px;background:var(--panel);padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.gen label{font-weight:600;display:block;margin-bottom:6px}
+.gen textarea,.gen input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.gen textarea{min-height:84px;resize:vertical}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow button,.gen .small{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;flex:none}
+.gen .small{background:transparent;color:var(--soft);border:1.5px solid var(--line)}
+.prompts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.prompts button{font:15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:start}
+.meter{display:flex;gap:4px;margin:4px 0 10px}
+.meter i{flex:1;height:12px;border-radius:4px;background:var(--line)}
+.meter i.on:nth-child(6n+1){background:var(--r)}.meter i.on:nth-child(6n+2){background:var(--o)}.meter i.on:nth-child(6n+3){background:var(--y)}.meter i.on:nth-child(6n+4){background:var(--g)}.meter i.on:nth-child(6n+5){background:var(--b)}.meter i.on:nth-child(6n){background:var(--v)}
+.mine{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mine li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 14px;font-size:16px}
+.mine li button{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--soft);font-size:20px;cursor:pointer;border-radius:8px}
+.status{font-size:15px;color:var(--soft)}
+@media(max-width:820px){.gen{grid-template-columns:1fr}}
+
+/* index */
+.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:22px;align-items:start}
+.idx details{border:1px solid var(--line);border-radius:14px;padding:0 18px;background:var(--card)}
+.idx summary{cursor:pointer;list-style:none;padding:16px 0;display:flex;justify-content:space-between;gap:10px;font:700 18px Syne,sans-serif}
+.idx summary::-webkit-details-marker{display:none}
+.idx summary span{font:600 14px Inter,sans-serif;color:var(--soft)}
+.idx ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:10px}
+.idx li{font-size:15px;line-height:1.45;border-top:1px solid var(--line);padding-top:10px}
+.idx li b{display:block;font-weight:600}
+.idx li span{color:var(--soft)}
+
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}
+footer h3{color:var(--y);font-size:17px}
+footer ul{margin:0;padding:0;list-style:none;columns:2 180px;column-gap:20px;font-size:15px;color:#c2c3d3}
+footer li{break-inside:avoid;padding:3px 0}
+footer .fine{font-size:14px;color:#8f90a8;margin-top:28px}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="band dark">
+ <div class="wrap">
+  <div>
+   <div class="src">Study notes from the video “How Your Mind Interprets Reality”</div>
+   <h1>How your mind interprets reality</h1>
+   <p class="big">Every situation has <b>many interpretations</b>, not one. Under 1% of your picture of the world is raw fact; the rest is interpretation, shaped by survival. So don’t hunt for the one right reading. <b>Notice all of them.</b></p>
+  </div>
+  <svg viewBox="0 0 640 400" role="img" aria-label="A single beam labelled 'she didn't text back' enters a prism labelled 'your mind' and splits into five coloured rays, each an interpretation; the last ray, 'she lost her phone', is what actually happened">
+   <defs>
+    <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9ecff" stop-opacity=".55"/><stop offset="1" stop-color="#9aa3d6" stop-opacity=".25"/></linearGradient>
+   </defs>
+   <rect width="640" height="400" rx="20" fill="#1b1b23"/>
+   <circle cx="560" cy="60" r="1.6" fill="#fff" opacity=".5"/><circle cx="96" cy="70" r="1.4" fill="#fff" opacity=".4"/><circle cx="420" cy="34" r="1.2" fill="#fff" opacity=".4"/>
+   <path d="M18 214 L236 200" stroke="url(#beam)" stroke-width="7" stroke-linecap="round"/>
+   <text x="24" y="190" font-family="Inter,sans-serif" font-size="15" fill="#d9d9e6">“She didn’t text back”</text>
+   <g stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M300 196 L620 84" stroke="#ff5a5f"/>
+    <path d="M302 202 L620 146" stroke="#ff9f1c"/>
+    <path d="M304 208 L620 208" stroke="#ffd23f"/>
+    <path d="M302 214 L620 270" stroke="#2ec486"/>
+    <path d="M300 220 L620 332" stroke="#3a86ff" stroke-width="9"/>
+   </g>
+   <path d="M268 112 L338 262 L198 262Z" fill="url(#glass)" stroke="#f0f2ff" stroke-width="2" stroke-linejoin="round"/>
+   <path d="M268 112 L338 262 L296 262Z" fill="#ffffff" opacity=".12"/>
+   <text x="268" y="290" text-anchor="middle" font-family="Syne,sans-serif" font-weight="700" font-size="15" fill="#f1f1f6">your mind</text>
+   <g font-family="Inter,sans-serif" font-size="14" fill="#f1f1f6">
+    <text x="436" y="112" transform="rotate(-19 436 112)">she doesn’t like me</text>
+    <text x="436" y="168" transform="rotate(-10 436 168)">I was too needy</text>
+    <text x="440" y="200">I ruined everything</text>
+    <text x="440" y="244" transform="rotate(10 440 244)">she’s just busy</text>
+    <text x="430" y="296" transform="rotate(19 430 296)" font-weight="600">she lost her phone</text>
+   </g>
+   <text x="620" y="380" text-anchor="end" font-family="Inter,sans-serif" font-size="13" fill="#9fa0b8">blue: what actually happened</text>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#core">The core point</a><a href="#facts">Facts vs interpretation</a><a href="#explore">Explore situations</a><a href="#gavagai">Gavagai</a><a href="#quality">Better interpretations</a><a href="#recon">Recontextualization</a><a href="#practice">Practise it</a><a href="#all">All examples</a>
+</div></nav>
+
+<section class="band" id="core">
+ <div class="wrap">
+  <h2>How many interpretations can you see?</h2>
+  <p class="lede">The core point is simple, though it may take years to fully sink in: every situation has multiple interpretations, and people treat situations as if they had only one or two.</p>
+  <div class="ladder">
+   <div>
+    <svg viewBox="0 0 300 70" aria-hidden="true"><path d="M10 35 H290" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".85"/></svg>
+    <span class="k">One interpretation</span><h3>It becomes “fact”</h3>
+    <p>You can’t imagine alternatives, so you don’t even see it as an interpretation. It becomes your absolute truth. The most unconscious way to live, and the most common.</p>
+   </div>
+   <div>
+    <svg viewBox="0 0 300 70" aria-hidden="true"><path d="M10 35 L120 35 L290 10 M120 35 L290 60" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none" opacity=".85"/></svg>
+    <span class="k">Two interpretations</span><h3>A tug of war</h3>
+    <p>You get a taste that interpreting is going on, but reality turns black and white. Two sides of a coin breed tribalism and partisanship.</p>
+   </div>
+   <div>
+    <svg viewBox="0 0 300 70" aria-hidden="true"><g stroke-width="6" stroke-linecap="round" fill="none"><path d="M10 35 L110 35" stroke="currentColor" opacity=".85"/><path d="M110 35 L290 4" stroke="#ff5a5f"/><path d="M110 35 L290 19" stroke="#ff9f1c"/><path d="M110 35 L290 35" stroke="#ffd23f"/><path d="M110 35 L290 51" stroke="#2ec486"/><path d="M110 35 L290 66" stroke="#3a86ff"/></g></svg>
+    <span class="k">Many interpretations</span><h3>Going meta</h3>
+    <p>Each reading captures part of the situation, none the whole. You see how your mind builds them. In Spiral Dynamics, this interpretation awareness is what defines tier-two thinking.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band facts" id="facts">
+ <div class="wrap">
+  <div>
+   <h2>Raw facts are under 1% of your world</h2>
+   <div class="split" role="img" aria-label="A bar: under 1% raw fact, 99% interpretation"><i></i><i></i></div>
+   <div class="splitlab"><span><b>&lt;1%</b>raw facts</span><span style="text-align:end"><b>99%</b>everything your mind adds</span></div>
+   <div class="tags"><span>Projections</span><span>Interpretations</span><span>Assumptions</span><span>Metaphysical frameworks</span><span>Biases</span><span>Attitudes</span><span>Beliefs</span><span>Fears</span><span>Emotions</span><span>Even logic and reason</span></div>
+  </div>
+  <div>
+   <p><b>A fact alone tells you nothing</b> about what’s right or wrong, good or bad, worth pursuing or not. That takes interpretation, and there’s always more than one way to make sense of the same facts.</p>
+   <p><b>The blunder isn’t in the facts</b>, it’s in how you make sense of them, and in which facts you cherry-pick to bolster your picture of reality.</p>
+   <p><b>Interpretations aren’t random.</b> They’re hitched to your survival needs and insecurities, so you interpret in self-serving ways that reaffirm the worldview you already hold, however wrong it is.</p>
+   <p><b>How you interpret is how you feel.</b> Believe the world is run by an evil cabal and you feel like a victim. You never really care about facts, only about what they mean for you.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="explore">
+ <div class="wrap">
+  <h2>One situation, many readings</h2>
+  <p class="lede">A selection of the talk’s examples. Pick a situation and watch it split. The point isn’t to choose the right one: “Stay meta with me here. Don’t get lost in the content.”</p>
+  <div class="picker" id="picker" role="group" aria-label="Choose a situation"></div>
+  <div class="stage">
+   <div>
+    <div class="sit" id="sit"></div>
+    <svg viewBox="0 0 300 150" aria-hidden="true" id="prism"></svg>
+    <div class="qtoggle"><button type="button" id="qbtn" aria-pressed="false">Show quality</button><span id="qhint" style="color:#a9aabd">Dims the cruder readings</span></div>
+   </div>
+   <div>
+    <ul class="rays" id="rays"></ul>
+    <p class="note2" id="snote"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band gava dark" id="gavagai">
+ <div class="wrap">
+  <div>
+   <h2>Gavagai: you can’t even agree on a rabbit</h2>
+   <p>Philosopher W. V. O. Quine imagined meeting a tribe no outsider has ever contacted. A rabbit runs past, a tribesman points and says “gavagai”. You write down “rabbit”. But does he mean a furry animal? Lunch? The essence of rabbit-ness? God appearing as a rabbit? A picture his mind is constructing?</p>
+   <p>Your word “rabbit” carries a whole hidden worldview: a separate physical object made of atoms, edible, existing apart from your mind. If gavagai means consciousness, he won’t eat it tomorrow. You might.</p>
+   <blockquote style="margin-top:22px">“Evidence alone does not dictate the choice of a scientific theory.”<cite>Underdetermination, as quoted in the talk: any body of evidence fits more than one theory</cite></blockquote>
+  </div>
+  <svg viewBox="0 0 520 420" role="img" aria-label="A rabbit in the centre with five possible meanings of the word gavagai around it">
+   <rect width="520" height="420" rx="20" fill="#1d1d25"/>
+   <path d="M0 330 Q260 300 520 330 V420 H0Z" fill="#23232d"/>
+   <g transform="translate(260 250)">
+    <ellipse cx="0" cy="62" rx="70" ry="10" fill="#0f0f14"/>
+    <ellipse cx="-6" cy="22" rx="62" ry="42" fill="#d8d2c8"/>
+    <ellipse cx="10" cy="34" rx="44" ry="28" fill="#c4bdb1"/>
+    <circle cx="44" cy="-20" r="30" fill="#d8d2c8"/>
+    <path d="M30 -44 C20 -100 34 -112 44 -60Z" fill="#d8d2c8"/><path d="M48 -46 C52 -104 70 -108 62 -56Z" fill="#c4bdb1"/>
+    <path d="M33 -52 C28 -88 35 -96 40 -62Z" fill="#f0b7b0"/>
+    <circle cx="54" cy="-24" r="4" fill="#16161c"/><circle cx="72" cy="-14" r="3" fill="#f0b7b0"/>
+    <circle cx="-66" cy="18" r="12" fill="#f4f1ec"/>
+   </g>
+   <g font-family="Inter,sans-serif" font-size="15" text-anchor="middle">
+    <g><rect x="22" y="28" width="150" height="40" rx="20" fill="#ff5a5f"/><text x="97" y="53" fill="#fff">a furry animal</text></g>
+    <g><rect x="190" y="18" width="140" height="40" rx="20" fill="#ff9f1c"/><text x="260" y="43" fill="#1a1100">lunch</text></g>
+    <g><rect x="348" y="28" width="150" height="40" rx="20" fill="#ffd23f"/><text x="423" y="53" fill="#1a1400">rabbit-ness</text></g>
+    <g><rect x="22" y="110" width="170" height="40" rx="20" fill="#2ec486"/><text x="107" y="135" fill="#062b1c">God as a rabbit</text></g>
+    <g><rect x="328" y="110" width="170" height="40" rx="20" fill="#3a86ff"/><text x="413" y="135" fill="#fff">my mind’s image</text></g>
+   </g>
+   <text x="260" y="396" text-anchor="middle" font-family="Syne,sans-serif" font-weight="700" font-size="20" fill="#f1f1f6">“Gavagai!”</text>
+  </svg>
+ </div>
+ <div class="wrap" style="margin-top:44px;display:block">
+  <div class="cols" style="margin-top:0">
+   <div style="border-color:#f1f1f6"><h3>Science is underdetermined too</h3><p style="color:#c2c3d3">Science gathers a small set of facts, then interprets. Many theories can fit the same data. New data may rule one out, but then more theories fit the new data, and so on forever.</p></div>
+   <div style="border-color:#f1f1f6"><h3>Same chair, different worlds</h3><p style="color:#c2c3d3">A materialist and an idealist see the identical chair. Looking at more chairs, trees or people will never settle which of them is right. The speaker argues it can be settled, but not by materialist methods at your current level of consciousness.</p></div>
+   <div style="border-color:#f1f1f6"><h3>Not a word game</h3><p style="color:#c2c3d3">The stakes are real: these blunders shape how you live and can destroy lives. Survival forces you to act on incomplete information, so build your capacity for ambiguity instead of grabbing one answer.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="quality">
+ <div class="wrap">
+  <h2>Interpretations aren’t all equal</h2>
+  <p class="lede">Some readings are crude and some are profound. But a higher reading doesn’t squeeze out the lower ones; even a twisted interpretation holds some partial truth.</p>
+  <div class="scale">
+   <div><b>Lowest</b><h3>Demonizing</h3><p>They’re evil, monsters, idiots, criminals.</p><small>“Bush was an idiot and Cheney a war criminal.”</small></div>
+   <div><b>Crude</b><h3>Fear and victimhood</h3><p>Us versus them, disempowering, tribal.</p><small>“Greedy executives conspired for oil.”</small></div>
+   <div><b>Nuanced</b><h3>Charitable</h3><p>Compassionate, sees real motives and pressures.</p><small>“A collective fear response to 9/11.”</small></div>
+   <div><b>Higher</b><h3>Integrative</h3><p>Holds and includes the other readings.</p><small>“Jesus was a son of God, because we all are.”</small></div>
+  </div>
+  <div class="cols">
+   <div><h3>Higher includes lower</h3><p>A higher perspective doesn’t demonize or exclude lower ones; lower perspectives do. “We are all sons of God” contains “Jesus was the son of God”, so it’s the more robust reading.</p></div>
+   <div><h3>Your mind will defend its reading to the death</h3><p>There’s no limit to the denial your mind will use to protect an interpretation. When you think someone is wrong, always consider the alternative: maybe you are.</p></div>
+   <div><h3>Why conspiracy theories hook you</h3><p>They lack interpretive awareness: the mind latches onto one fear-based, victim framework and dismisses every charitable alternative, while feeling empowered by it.</p></div>
+   <div><h3>Victim stories come true</h3><p>Interpret yourself as a victim and over time you become one. It’s easier to change your mind than to change reality, unless you’re stubborn as a mule.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="recon">
+ <div class="wrap">
+  <h2>When reality breaks your interpretation</h2>
+  <p class="lede">The speaker’s own story, early on in dating, when he was still needy and insecure:</p>
+  <div class="story">
+   <div><b>Evening</b><p>He texts a woman he really likes, worries he’s texted too much. No reply, for a whole day.</p></div>
+   <div><b>That night</b><p>He’s certain he was too needy and ruined it. He goes to bed thinking he has lost her.</p></div>
+   <div><b>Next morning</b><p>A knock at the door. It’s her, in tears: she lost her phone at a party.</p></div>
+  </div>
+  <p style="margin-top:26px">That’s a <b>recontextualization</b>: reality hits your interpretation so hard that it can’t survive and has to die. Interpretation happens hundreds of times a day at a micro level; a major recontextualization is rarer, maybe monthly or yearly. It can be painful, funny, or a relief, especially when a toxic, victim reading drops away.</p>
+ </div>
+</section>
+
+<section class="band" id="practice">
+ <div class="wrap">
+  <h2>How to put this into practice</h2>
+  <p class="lede">The talk’s tips for catching your own interpretations, which is much harder than spotting other people’s.</p>
+  <ul class="tips">
+   <li><b>Aim for ten, not one or two</b><span>If you can only see one or two readings, you aren’t being creative or curious enough. Ten means you’ve done your epistemic job.</span></li>
+   <li><b>Distrust your first reading</b><span>Your gut interpretation is usually the crudest. It only becomes reliable after decades of studying your own mind.</span></li>
+   <li><b>Make it a game</b><span>See how many new interpretations you can find for anything: politics, business, relationships.</span></li>
+   <li><b>Seek nuance, not just quantity</b><span>Compare crude readings with the more nuanced ones.</span></li>
+   <li><b>Write them down</b><span>Generate fresh interpretations in a notebook: your partner, children, sexuality, government.</span></li>
+   <li><b>Reinterpret yourself</b><span>“Weak, unlovable, not funny, bad genes” are interpretations about you, not facts.</span></li>
+   <li><b>Choose charitable and loving readings</b><span>Readings that don’t straw-man and can see the partial truth in others.</span></li>
+   <li><b>Drop fear-based readings</b><span>Fear is the smog that clouds your vision, and it sneaks into interpretations unnoticed.</span></li>
+   <li><b>Drop victim readings</b><span>Toxic, disempowering stories become your reality the more you repeat them.</span></li>
+   <li><b>Notice the retcon</b><span>Catch yourself relabelling an interpretation as “fact”, “science”, “obvious” or “just how it is”.</span></li>
+   <li><b>Treat media as interpretation</b><span>Most reporting and online opinion is interpretation with hidden frames that you swallow unconsciously.</span></li>
+   <li><b>Stay radically open-minded</b><span>Seriously entertain each possibility, without bias, before judging.</span></li>
+  </ul>
+
+  <div class="gen" id="gen">
+   <div>
+    <h3 style="font-size:24px">Your turn: find ten</h3>
+    <label for="gsit">A situation that bothers you</label>
+    <textarea id="gsit" placeholder="e.g. My manager ignored my idea in the meeting"></textarea>
+    <label for="gadd" style="margin-top:16px">Add an interpretation</label>
+    <div class="addrow"><input id="gadd" type="text" placeholder="e.g. He thinks my ideas are bad"><button type="button" id="gbtn">Add</button></div>
+    <div class="prompts" id="prompts" aria-label="Prompts to help you find more"></div>
+   </div>
+   <div>
+    <div class="status" id="gstat"></div>
+    <div class="meter" id="meter" aria-hidden="true"></div>
+    <ul class="mine" id="mine"></ul>
+    <button type="button" class="small" id="gclear" style="margin-top:12px">Start over</button>
+    <p class="status" style="margin-top:10px">Saved in this browser only.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="all" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Every example from the talk</h2>
+  <p class="lede">A reference list of the talk’s examples, by area. Each one is written as “common reading → an alternative the talk offers”. These are the speaker’s examples, given to stretch your mind, not as claims about which reading is true.</p>
+  <div class="idx" id="idx"></div>
+ </div>
+</section>
+
+<footer class="band dark">
+ <div class="wrap">
+  <div>
+   <h2>You misinterpret by design</h2>
+   <p>Your mind misreads reality on purpose, so you can survive as the finite thing you believe you are. The speaker calls that the biggest misinterpretation of all: mistaking infinity for something finite, and consciousness for matter.</p>
+   <p>That’s why epistemology is foundational work. Like the foundation of a skyscraper, it isn’t flashy, but everything higher stands on it. And it applies to this talk too: be careful how you interpret these teachings, because even the words “God”, “love” or “nothingness” may not mean what you think he means.</p>
+  </div>
+  <div>
+   <h3>Episodes the talk points to</h3>
+   <ul id="refs"></ul>
+  </div>
+ </div>
+ <div class="wrap fine">Summarised from a transcript of the video. Examples are presented as the speaker gives them, as exercises in seeing alternatives.</div>
+</footer>
+
+<script>
+{
+const COL=["#ff5a5f","#ff9f1c","#ffd23f","#2ec486","#3a86ff","#9b5de5"];
+const QL={1:"crude or fear-based",2:"plausible",3:"nuanced or charitable"};
+const S=[
+{t:"She didn’t text me back",k:"Dating",r:[["She doesn’t like me",1],["I was too needy and ruined it",1],["She’s busy",2],["She lost her phone",3]],n:"In the speaker’s story, she had lost her phone at a party and turned up at his door the next morning."},
+{t:"Why did the US invade Iraq?",k:"Politics",r:[["To defend against terrorism",2],["Greedy defence and oil executives conspired",1],["Cheney was a war criminal and Bush his puppet",1],["A collective fear response to 9/11",3],["People believed there were weapons of mass destruction",2]],n:"The speaker singles out the fear-response reading as the most profound: it lets you empathise instead of demonize."},
+{t:"Why does religion exist?",k:"Religion",r:[["Wishful thinking left over from superstitious ancestors",1],["A tool to control the masses",1],["Myths with deep psychological lessons",2],["It points to an absolute truth that can’t be put into words",3]],n:"Each reading changes how you’ll treat religious people."},
+{t:"What are psychedelics?",k:"Spirituality",r:[["Just dangerous drugs",1],["Just hallucinations in the brain",2],["They expand consciousness to show higher truths",3],["An immature shortcut, fake spirituality",2],["The future of spiritual work, held back by stigma",2]],n:"Some readings rule out ever exploring the domain; others open it up, along with its real risks."},
+{t:"A senator won’t vote for gun reform",k:"Politics",r:[["The NRA bribed or scared him",1],["He grew up in gun culture and genuinely believes in gun rights",3],["Reverse causality: believers like him are where the NRA’s power comes from",3]],n:"Misreading causes leads to straw-manning opponents and political polarization."},
+{t:"Democrats support immigration",k:"Politics",r:[["They want more voters",1],["They genuinely feel compassion for immigrants and fear them less",3]],n:"The talk shows this trap cuts both ways: each side assumes the other has selfish motives."},
+{t:"I’m poor",k:"Self",r:[["Capitalists exploit me",1],["I haven’t built valuable skills, mastery or expertise",3]],n:"Blame can be an excuse for avoiding the hard work of developing yourself."},
+{t:"Life is unfair",k:"Self",r:[["Life sucks and it’s unfair",1],["I haven’t been living by the right principles",3]],n:"Hit your toe with a hammer and it hurts. Is that unfair, or a natural consequence?"},
+{t:"Life has no meaning",k:"Self",r:[["Then life sucks",1],["Then I can construct whatever meaning I want",3],["Then death has no meaning either, and I’m free of it",3]],n:""},
+{t:"I need lots of money to be happy",k:"Self",r:[["A fact about me",1],["An interpretation I can change by finding a new source of happiness",3]],n:"It’s usually easier to change an interpretation than to change the facts."},
+{t:"You’re the problem in this relationship",k:"Relationships",r:[["You’re the problem",1],["Maybe I’m the problem",2],["We’re simply not a good fit",3],["We’re both the problem",2]],n:""},
+{t:"Being short makes me bad with women",k:"Dating",r:[["My height is the cause",1],["My insecurity about my height is the cause",3]],n:"One of the best players the speaker knew was 5′5″, and he got there through confidence."},
+{t:"Consciousness and the brain",k:"Science",r:[["Consciousness is a product of the brain",2],["The brain is imagined by consciousness",3]],n:"The talk’s challenge: don’t believe either, just open your mind to the second and consider what it would mean."},
+{t:"The universe and life",k:"Science",r:[["So many stars and galaxies mean life is common",2],["So many stars and galaxies mean life is extremely rare",2]],n:"The same observation, flipped on its head."},
+{t:"Spiritual teachers disagree",k:"Spirituality",r:[["It’s just words and style, not substance",2],["Some teachers really are more conscious than others",3],["Both at once",3]],n:"Interpretations aren’t always mutually exclusive. Often the truth is a blend."},
+{t:"There’s something wrong with the world",k:"Self",r:[["The world is broken",1],["Something is off in how my mind sees the world",3]],n:"Assuming the world is imperfect quietly assumes your own perception is perfect."},
+{t:"A 666 on the speaker’s wall",k:"About the speaker",r:[["A secret occult or Illuminati sign",1],["Decorative swirls from a home store that happened to look like 666",3]],n:"He hadn’t even noticed the shape until people commented, yet they were sure he had put it there on purpose."}];
+const pk=document.getElementById("picker"),sit=document.getElementById("sit"),rays=document.getElementById("rays"),sn=document.getElementById("snote"),pr=document.getElementById("prism"),qb=document.getElementById("qbtn");
+let cur=0,q=false;
+pk.innerHTML=S.map((s,i)=>`<button type="button" id="sit-${i}" data-i="${i}">${s.t}</button>`).join("");
+const draw=()=>{const s=S[cur],n=s.r.length;
+ sit.innerHTML=`<small>${s.k}</small>“${s.t}”`;
+ rays.innerHTML=s.r.map((r,i)=>`<li data-q="${r[1]}"><i style="background:${COL[i%6]}"></i><span>${r[0]}${q?`<em>${QL[r[1]]}</em>`:""}</span></li>`).join("");
+ rays.classList.toggle("q",q);
+ sn.textContent=s.n;
+ let lines="";for(let i=0;i<n;i++){const y=n==1?75:12+i*(126/(n-1));lines+=`<path d="M170 75 L292 ${y.toFixed(1)}" stroke="${COL[i%6]}" stroke-width="5" stroke-linecap="round"/>`;}
+ pr.innerHTML=`<path d="M6 80 L120 76" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>${lines}<path d="M145 30 L185 118 L105 118Z" fill="#e9ecff" fill-opacity=".35" stroke="#f0f2ff" stroke-width="2" stroke-linejoin="round"/><text x="145" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#a9aabd">${n} readings</text>`;
+ pk.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==cur));
+ qb.setAttribute("aria-pressed",q);qb.textContent=q?"Hide quality":"Show quality";};
+pk.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=+b.dataset.i;draw();}});
+qb.addEventListener("click",()=>{q=!q;draw();});
+draw();
+
+/* generator */
+const KEY="interp-practice";
+let st={s:"",l:[]};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const gs=document.getElementById("gsit"),ga=document.getElementById("gadd"),ml=document.getElementById("mine"),me=document.getElementById("meter"),gst=document.getElementById("gstat");
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=["What’s the most charitable reading?","What if I’m the one who’s wrong?","What’s the simplest, most boring explanation?","What if the cause runs the other way?","What would they say their reason is?","Is my first reading fear-based?","What if it’s nobody’s fault?","What would someone who loves me say?","Is this a victim story?","What would I think in ten years?"];
+document.getElementById("prompts").innerHTML=P.map((p,i)=>`<button type="button" id="pr-${i}" data-p="${i}">${p}</button>`).join("");
+const gdraw=()=>{gs.value=st.s;const n=st.l.length;
+ ml.innerHTML=st.l.map((x,i)=>`<li><span>${i+1}. ${esc(x)}</span><button type="button" data-d="${i}" aria-label="Remove interpretation ${i+1}">×</button></li>`).join("");
+ me.innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("");
+ gst.textContent=n>=10?`${n} interpretations. You’ve done your epistemic job.`:n==0?"0 of 10. Start with your gut reading; it’s usually the crudest.":`${n} of 10. ${n<3?"Keep going; one or two is the trap.":"Good. Try a prompt for the next one."}`;};
+const add=()=>{const v=ga.value.trim();if(!v)return;st.l.push(v);ga.value="";save();gdraw();ga.focus();};
+document.getElementById("gbtn").addEventListener("click",add);
+ga.addEventListener("keydown",e=>{if(e.key=="Enter"){e.preventDefault();add();}});
+gs.addEventListener("input",()=>{st.s=gs.value;save();});
+ml.addEventListener("click",e=>{const d=e.target.dataset.d;if(d!==undefined){st.l.splice(+d,1);save();gdraw();}});
+document.getElementById("prompts").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ga.placeholder=P[b.dataset.p];ga.focus();}});
+document.getElementById("gclear").addEventListener("click",()=>{st={s:"",l:[]};save();gdraw();gs.focus();});
+gdraw();
+
+/* index */
+const I=[
+["Politics and society",[["Trump is a secret genius playing dumb","or an opportunistic grifter, or God seeking love from his own point of view"],["Bill Gates wants control and money through vaccines","or he’s trying to help mankind the best way he knows, imperfectly"],["Obama’s drone strikes were war crimes","or they may have saved more lives than they cost; the calculus is unknowable"],["Cop X is a racist","or he’s acting under extreme pressure that only a cop can appreciate (or the system itself is racist)"],["Liberalism is a mental disorder","or liberals are more conscious than you"],["Conservatives are racists","or conservative minds are more prone to fear, and so more xenophobic"],["Capitalism exploits workers","or we aren’t yet conscious and selfless enough to sustain a higher system"],["Jordan Peterson is a fascist","or your political attachment stops you reading him with nuance"],["CEOs are greedy","or they face crazy pressure for the company to survive"],["People voted for Trump because they’re racist","or he appealed to their stage blue and orange values"],["Communism was a failure","or it brought huge growth in living standards in Russia and China"],["Taxation is theft","or it funds everything you enjoy, from roads to courts"],["Government regulation is socialism","or no government can exist without regulation"],["The constitution says so","or it holds outdated ideas that need updating"],["Stage green socialism is dangerous","or it’s being confused with red and blue Soviet communism"],["Slavery is evil","or evil relative to today’s norms and level of development"],["The Middle East is behind because of inferiority","or a harsher environment meant it needed more time to develop"]]],
+["Religion and God","[]"],
+["Science and reality","[]"],
+["Spirituality","[]"],
+["Dating and relationships","[]"],
+["Self and life","[]"],
+["About the speaker","[]"]];
+const MORE={
+"Religion and God":[["God is a fiction from people who didn’t know evolution","or God is a state of higher consciousness"],["Islam is the highest truth / evil and violent","or it has good and bad parts, or it holds truths beyond science in outdated packaging"],["A lack of proof means God doesn’t exist","or God comes before proof, and created the notion of proof"],["Evolution proves God isn’t real","or evolution is how God creates"],["People who talk about God are dogmatic","or some of them have direct experience of God"],["Jesus was the son of God","or a son of God, because we all are"],["Rejecting Christianity is working for the devil","or Christianity itself was co-opted long ago"],["God will punish you for your sins","or sins produce their own suffering by disconnecting you from love"],["God created an evil world, so God can’t exist","or evil is an illusion created by your own selfish bias"],["The Buddha didn’t talk about love, so love isn’t truth","or nirvana, deeply experienced, is love"],["The miracles of Jesus are myths","or he was conscious enough to have those powers"]],
+"Science and reality":[["Science is truth","or science is a set of constructions useful for survival"],["Criticising science is unscientific","or it can come from a more rigorous, meta-scientific position (Wilber’s pre/trans fallacy)"],["The Earth moves around the Sun","or the universe moves around the Earth: a fact only once you forget the alternative"],["Other people exist","or this is a dream and I’m dreaming them up"],["Walls are real because I can’t walk through them","or I imagine walls I can’t walk through"],["Landing on the Moon proves science is true","or you can land on the Moon even with untrue science"],["Logic reveals truth","or logic is the ego’s survival rationalisation"],["Men have penises, women vaginas: scientific fact","or these are abstract categories created outside empirical science"],["If the paranormal were real, science would say so","or scientists who said so would be outcast"],["No proof of the paranormal","or the methods of proof are too limited for it"],["UFO sightings are hoaxes","or they’re real, or there’s a cover-up, or nobody knows what they are"],["Witches don’t exist","or they’re people with abilities that society demonized"],["It’s impossible to know if anything is outside consciousness","or you can know there isn’t, because you are infinite consciousness"]],
+"Spirituality":[["Mystics are fools avoiding death","or they’ve accessed higher dimensions"],["Absolute truth is inaccessible","or you just haven’t done the 10,000 hours of work yet"],["If absolute truth were accessible, everyone would know","or it’s so radical that almost everyone is in denial"],["All paths lead up the same mountain","or it’s a mountain range with many peaks of different heights"],["Immortality is wishful thinking","or death is a mental construction"],["Love is just a mammalian emotion","or love is a core metaphysical aspect of universal mind"],["Solipsism is bad and depressing","or it’s profoundly beautiful"],["A guru worked very hard for enlightenment","or he was born with exceptional spiritual talent"],["Guru X is a rapist, so he can’t be enlightened","or enlightenment doesn’t work the way you think"],["Supernatural healing is delusion","or it’s real, but only from rare high states of consciousness"],["Spiral Dynamics: is Trump orange with red, or red with an orange veneer?","the model itself is an interpretation you project onto reality"],["Philosophy is a waste of time","or you haven’t done it long enough to see its value"]],
+"Dating and relationships":[["Women only want rich “Chads”","or you have nothing to offer but money"],["Women are cheating","or you’re projecting your own willingness to cheat"],["She’s selfish for not giving me sex","or you’re selfish for wanting it on demand"],["I can’t get laid because of my jaw or my size","or I don’t understand attraction, have low self-esteem and don’t socialise"],["I can’t get laid because of feminism","or feminism is a scapegoat for not doing the work"],["Women care about my size","or only you care about it"],["All men are shallow cheaters","or low self-esteem keeps attracting immature men"]],
+"Self and life":[["Person X is insane","or person X understands something you don’t"],["Person X is evil","or doing good from limited consciousness, or working for a greater good you can’t see"],["Person X is a lying hypocrite grifter","or just weak like all of us, and corrupted by money"],["X criticised me because I did something wrong","or X is projecting their shadow, or maybe I really was wrong"],["X is a crazy charlatan","or X is teaching something I fear"],["X won the debate, so X is right","or winning debates has nothing to do with truth"],["Animals suffer, so I must not eat them","or “is” doesn’t automatically tell you “ought”"]],
+"About the speaker":[["Leo deleted my comment to censor me","or YouTube’s spam filter caught it"],["Leo ripped this off from Advaita Vedanta","or he discovered it independently, as anyone can"],["Leo won’t debate because he’s a fraud","or mature teachers aren’t interested in debating"],["Leo denies being a cult leader, which proves he is one","or that’s circular logic that would make anyone a cult leader"],["Leo didn’t reply to my email because he dislikes me","or he gets so much email he never saw it"],["Leo stole my insight","or people reach the same insight independently"],["Leo saying he’s God is narcissism","or maybe he is, and you aren’t conscious of it yet"],["Actualized.org is a cult","or misinformation, or partial insight, or threatening to the ego, or the universe teaching itself"],["Leo is wrong because he didn’t consider my point","or he considered it and saw beyond it"]]};
+document.getElementById("idx").innerHTML=I.map(([h,l])=>{const L=MORE[h]||l;return `<details><summary>${h}<span>${L.length}</span></summary><ul>${L.map(x=>`<li><b>${x[0]}</b><span>→ ${x[1]}</span></li>`).join("")}</ul></details>`}).join("");
+addEventListener("claude:export",e=>{e.detail.setRows("#rays",S.flatMap(s=>s.r.map(r=>({Situation:s.t,Interpretation:r[0],Quality:QL[r[1]]}))));e.detail.setRows("#idx",I.flatMap(([h,l])=>(MORE[h]||l).map(x=>({Area:h,"Common reading":x[0],Alternative:x[1]}))));});
+
+const R=["What it means to go meta","Content versus structure","Deconstructing the myth of science (3 parts)","How open-mindedness works","Understanding survival (2 parts)","Is gender a social construct","Self-deception (3 parts)","Self-bias","Understanding recontextualization","Spiral Dynamics series"];
+document.getElementById("refs").innerHTML=R.map(r=>`<li>${r}</li>`).join("");
+}
+</script>
+</body>
+</html>
