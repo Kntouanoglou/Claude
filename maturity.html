@@ -99,13 +99,10 @@ summary small{display:block;font:400 15px Figtree,sans-serif;color:var(--soft);m
 @media(max-width:700px){.squared .wrap{grid-template-columns:1fr;gap:10px}}
 
 /* practice */
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
-.steps>li{padding:22px 22px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--leaf)}
-.steps h3{font:700 22px/1.2 "Familjen Grotesk",sans-serif;margin:0 0 4px}
-.steps .gl{margin:0 0 14px;color:var(--leaf);font-size:16px;font-style:italic}
-.steps ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.steps ul li{font-size:16px;color:var(--soft);line-height:1.45}
-.steps ul b{color:var(--ink);font-weight:600}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.steps li{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--leaf)}
+.steps b{display:block;font:700 18px/1.3 "Familjen Grotesk",sans-serif;margin-bottom:4px}
+.steps span{display:block;color:var(--soft);font-size:16px}
 
 /* questions */
 .qs{background:var(--blush)}
@@ -372,8 +369,32 @@ addEventListener("claude:export",e=>e.detail.setRows("#pairs",P.map(p=>({Theme:T
 const C=["Abandoning your child","Lying, cheating, scamming","Theft in all its forms","Losing your temper","Getting triggered in a flame war","Trolling","Enjoying someone else’s defeat","Moral outrage","Bragging about cars or conquests","Calling women names","Manipulating people for sex or money","Calling people pedophiles","Smearing reputations","Seeking validation on social media","Avoiding emotional labour","Leeching off friends and family","Taking all the credit","Exaggerating","Bad faith","Behaving well only when watched","Exploiting naive people","Slamming doors, throwing things","Whining without acting","Dirty political campaigns","Expecting others to do your work"];
 document.getElementById("chips").innerHTML=C.map(c=>`<span>${c}</span>`).join("");
 
-const G=[["Own your life", "Stop waiting to be rescued. Your life is your responsibility.", [["Take ownership", "Ask: where am I not taking responsibility? Who do I blame? How do I act like a child?"], ["Cut out the noise", "Stop blaming, arguing, judging, name-calling, creating drama and complaining."], ["Stop being defensive", "Stop justifying yourself."], ["Keep your promises", "Stop making ones you can’t keep."], ["List your past immaturity", "How have I been immature? Which parts of me still are?"]]], ["Steady your inner world", "Calm, deliberate and curious instead of reactive.", [["Master your emotions", "Build emotional intelligence."], ["Think before you speak", "Especially with a platform."], ["Practise not knowing", ""], ["Contemplate and introspect", "Do philosophy; journal; ask powerful questions."]]], ["Build a solid base", "Take care of yourself first, then build on it.", [["Meet your survival needs", "Get self-reliant first. A solid foundation, not a house of cards."], ["Work hard and smart", "Forty serious hours on something that creates real value."], ["Practise right action", "Do the right thing at the right time."], ["Stop living for raw pleasure", "Don’t make cravings your way of life."]]], ["Grow through others", "Relationships are where maturity gets tested.", [["Take on leadership", "Others depending on you pulls you out of yourself, fast."], ["Practise conscious relationships", ""], ["Have children consciously", "If you want them, make parenting your path of growth."], ["Learn to communicate", "Put your thoughts and emotions into clear words."], ["Stop tolerating immaturity", "Call it out; drop people unwilling to grow."]]], ["Reach beyond yourself", "Truth, goodness and a purpose bigger than you.", [["Find something larger", "Develop a life purpose beyond yourself."], ["Pursue truth", "Confront harsh truths; do serious spirituality."], ["Be honest when it hurts", "Build the honesty habit."], ["Strive to be good", "Pursue the good life."], ["Expose yourself to experience", "Take on bigger challenges before life forces them on you."], ["Burn through your karma", "Exhaust your pettiness and see how ugly selfishness is."], ["Study developmental models", "Spiral Dynamics and Cook-Greuter’s stages map the road ahead."]]]];
-document.getElementById("steps").innerHTML=G.map(g=>`<li><h3>${g[0]}</h3><p class="gl">${g[1]}</p><ul>${g[2].map(x=>`<li><b>${x[0]}</b>${x[1]?` ${x[1]}`:""}</li>`).join("")}</ul></li>`).join("");
+const S=[["Take ownership","Ask: where am I not taking responsibility? Who do I blame? How do I act like a child?"],
+["Cut out the noise","Stop blaming, arguing, judging, name-calling, creating drama and complaining."],
+["Stop living for raw pleasure","Don’t make cravings your way of life."],
+["Take on leadership","Others depending on you pulls you out of yourself, fast."],
+["Master your emotions","Build emotional intelligence."],
+["Find something larger","Develop a life purpose beyond yourself."],
+["Contemplate and introspect","Do philosophy; journal; ask powerful questions."],
+["Burn through your karma","Exhaust your pettiness and see how ugly selfishness is."],
+["Meet your survival needs","Get self-reliant first. A solid foundation, not a house of cards."],
+["Practise right action","Do the right thing at the right time."],
+["Strive to be good","Pursue the good life."],
+["Be honest when it hurts","Build the honesty habit."],
+["Work hard and smart","Forty serious hours on something that creates real value."],
+["Expose yourself to experience","Take on bigger challenges before life forces them on you."],
+["Pursue truth","Confront harsh truths; do serious spirituality."],
+["Practise conscious relationships",""],
+["Have children consciously","If you want them, make parenting your path of growth."],
+["Learn to communicate","Put your thoughts and emotions into clear words."],
+["Study developmental models","Spiral Dynamics and Cook-Greuter’s stages map the road ahead."],
+["Practise not knowing",""],
+["Stop tolerating immaturity","Call it out; drop people unwilling to grow."],
+["Keep your promises","Stop making ones you can’t keep."],
+["Think before you speak","Especially with a platform."],
+["Stop being defensive","Stop justifying yourself."],
+["List your past immaturity","How have I been immature? Which parts of me still are?"]];
+document.getElementById("steps").innerHTML=S.map(s=>`<li><b>${s[0]}</b>${s[1]?`<span>${s[1]}</span>`:""}</li>`).join("");
 
 const Q=["Who is the most mature person you know, and the most immature? What exactly is the difference?","Why are children born immature? What is actually doing the maturing?","What does maturity cost, and what does staying immature cost?","Why is avoiding truth immature?","Where in your life are you not taking responsibility?","Who do you blame?","Which parts of you are mature, and which are not?","If you had a child tomorrow, would you be mature enough to raise them?","What would a mature conversation, relationship, business or society look like?","What is mature love?"];
 document.getElementById("qlist").innerHTML=Q.map(q=>`<p>${q}</p>`).join("");
