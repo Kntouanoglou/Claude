@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The science of happiness</title>
+<meta name="claude:search" content="Study notes on Arthur Brooks's eight-lecture course The Science of Happiness: happiness as enjoyment, satisfaction and meaning; the neuroscience of emotions and how to manage them; affect profiles; the science of romantic love; family conflict, estrangement and honesty; the worldly idols of money, power, pleasure and fame; finding meaning in a distracted age; and transcendence, service and faith. One section per lecture with stories, key ideas and practical advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f3,#12101a);--ink:light-dark(#1f1a2b,#efebf5);--soft:light-dark(#5d566b,#aca5ba);
+--card:light-dark(#fff,#1b1826);--line:light-dark(#e7e0d4,#2d2939);--panel:light-dark(#f4eee4,#17141f);
+--night:#1c1530;--gold:#f2b33d;--c:var(--gold)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em;letter-spacing:-.015em}
+h1{font-size:clamp(44px,6.4vw,80px)}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:17px;line-height:1.3;margin:0 0 6px;font-weight:700}
+p{margin:0 0 1em;max-width:70ch}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.band{padding-block:clamp(44px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+.alt{background:var(--panel)}
+.lede{font-size:19px;color:var(--soft)}
+.c1{--c:light-dark(#b7790b,#f2b33d)}.c2{--c:light-dark(#c4472f,#ff8a72)}.c3{--c:light-dark(#6f4fc4,#b49cff)}.c4{--c:light-dark(#c2335f,#ff8fb1)}
+.c5{--c:light-dark(#2f8159,#6fd3a0)}.c6{--c:light-dark(#a6561c,#f0a46a)}.c7{--c:light-dark(#2c6db8,#86b8ff)}.c8{--c:light-dark(#1f7f7c,#6fd6d0)}
+
+/* hero */
+header{background:var(--night);color:#f3eefa}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+header .src{color:#a99fc0;font-size:15px;margin-bottom:16px}
+header .big{font-size:20px;line-height:1.55;color:#e9e3f3;max-width:38ch}
+header .big b{color:var(--gold);font-weight:600}
+header svg{width:100%;max-width:440px;height:auto;display:block;margin:auto}
+@media(max-width:820px){header .wrap{grid-template-columns:1fr}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-inline:max(5vw,16px);max-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;display:flex;align-items:center;gap:6px;min-height:52px;padding:0 12px;text-decoration:none;font-size:15px;color:var(--soft);white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a i{font-style:normal;font-weight:700;color:var(--c)}
+
+/* overview */
+.eight{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.eight li{border-bottom:1px solid var(--line)}
+.eight a{display:grid;grid-template-columns:44px minmax(0,15em) minmax(0,1fr);gap:16px;align-items:baseline;padding:16px 4px;text-decoration:none;min-height:44px}
+.eight a:hover b{text-decoration:underline}
+.eight .n{font:600 26px/1 Newsreader,serif;color:var(--c)}
+.eight b{font-weight:700}
+.eight span{color:var(--soft)}
+@media(max-width:700px){.eight a{grid-template-columns:36px minmax(0,1fr);gap:4px 12px}.eight .n{grid-row:span 2}.eight b,.eight span:not(.n){grid-column:2}.eight .n{grid-column:1}}
+.def{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:34px}
+.def div{border-radius:16px;padding:20px;background:var(--card);border:1px solid var(--line)}
+.def b{display:block;font:600 24px/1.2 Newsreader,serif;margin-bottom:4px}
+.def p{margin:0;color:var(--soft);font-size:16px}
+
+/* lecture */
+.lec .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:10px}
+.lec h2{max-width:20ch}
+.essay{font:400 clamp(19px,1.9vw,22px)/1.6 Newsreader,Georgia,serif;max-width:60ch;padding-left:20px;border-left:3px solid var(--c);margin:18px 0 34px}
+.story{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:0 0 30px}
+.story .q{font:600 64px/0.8 Newsreader,serif;color:var(--c)}
+.story h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:700}
+.story p{margin:0;font-size:17px}
+.story p+p{margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.g4{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;border-top:3px solid var(--c)}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.card p+p{margin-top:8px}
+.sub{font:600 13px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:38px 0 14px}
+.does{margin-top:30px;border-radius:20px;padding:24px 26px;background:color-mix(in oklab,var(--c) 11%,var(--card));border:1px solid color-mix(in oklab,var(--c) 30%,var(--line))}
+.does h3{color:var(--c);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.does ul{margin:0;padding-left:20px}
+.does li{margin:0 0 8px;max-width:75ch}
+.does li:last-child{margin:0}
+
+/* visuals */
+.vis{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:0 0 30px}
+.vis h3{margin-bottom:14px}
+.vis .note{font-size:14px;color:var(--soft);margin:12px 0 0}
+.formula{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;font:400 clamp(22px,2.6vw,30px)/1.2 Newsreader,serif}
+.formula .frac{display:inline-grid;text-align:center}
+.formula .frac span:first-child{border-bottom:2px solid var(--c);padding:0 8px 2px}
+.formula em{color:var(--c);font-style:normal}
+.bar{display:flex;height:46px;border-radius:12px;overflow:hidden;font-size:14px;font-weight:700}
+.bar div{display:flex;align-items:center;justify-content:center;padding:0 8px;text-align:center;line-height:1.15;color:#fff}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative}
+.chain div{border-radius:14px;padding:16px;background:var(--panel);border:1px solid var(--line)}
+.chain b{display:block;color:var(--c);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.chain strong{display:block;font:600 21px/1.2 Newsreader,serif;margin:4px 0}
+.chain span{font-size:15px;color:var(--soft)}
+@media(max-width:700px){.chain{grid-template-columns:1fr}}
+.emo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.emo div{border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:var(--panel)}
+.emo div.pos{border-left:4px solid #2f9a68}.emo div.neg{border-left:4px solid #c4472f}
+.emo b{display:block}
+.emo span{font-size:14px;color:var(--soft)}
+.quad{display:grid;grid-template-columns:28px repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,auto) 28px;gap:10px}
+.quad .q{border-radius:16px;padding:18px;border:1px solid var(--line);background:var(--panel)}
+.quad .q b{display:block;font:600 22px/1.2 Newsreader,serif;color:var(--c)}
+.quad .q i{display:block;font-style:normal;font-size:13px;color:var(--soft);margin:2px 0 8px;font-weight:600}
+.quad .q span{display:block;font-size:15px}
+.quad .q span+span{color:var(--soft);margin-top:6px}
+.quad .ax{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;justify-content:center}
+.quad .ay{writing-mode:vertical-rl;transform:rotate(180deg);grid-row:1/3}
+.quad .axx{grid-column:2/4}
+@media(max-width:640px){.quad{grid-template-columns:1fr;grid-template-rows:none}.quad .ax{display:none}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps div{border-radius:14px;padding:16px;background:var(--panel);border:1px solid var(--line);position:relative}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:14px;margin-bottom:10px}
+.steps b{display:block;font:600 19px/1.2 Newsreader,serif}
+.steps span{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.steps{grid-template-columns:1fr}}
+.pbf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 20px/1.2 Newsreader,serif}
+.pbf span{padding:8px 16px;border-radius:999px;background:color-mix(in oklab,var(--c) 14%,var(--card));border:1px solid color-mix(in oklab,var(--c) 35%,var(--line))}
+.pbf .arr{background:none;border:0;padding:0;color:var(--soft)}
+.pbf small{font:400 14px Manrope,sans-serif;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.stats div{border-radius:16px;padding:18px;background:var(--panel);border:1px solid var(--line)}
+.stats b{display:block;font:600 40px/1 Newsreader,serif;color:var(--c);margin-bottom:6px}
+.stats span{font-size:15px;color:var(--soft)}
+.idols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.idols div{border-radius:16px;padding:18px;background:var(--panel);border:1px solid var(--line);text-align:center}
+.idols b{display:block;font:600 24px/1.2 Newsreader,serif}
+.idols span{font-size:14px;color:var(--soft)}
+@media(max-width:700px){.idols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.money{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.money li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.money li b{font:600 19px/1.2 Newsreader,serif}
+.money li span{font-size:15px;color:var(--soft)}
+.money li.no{opacity:.75;border-style:dashed}
+.money li.no b{text-decoration:line-through;text-decoration-color:var(--c)}
+@media(max-width:520px){.money li{grid-template-columns:1fr;gap:2px}}
+.hemi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hemi div{border-radius:16px;padding:20px;border:1px solid var(--line);background:var(--panel)}
+.hemi div:last-child{background:color-mix(in oklab,var(--c) 12%,var(--card));border-color:color-mix(in oklab,var(--c) 35%,var(--line))}
+.hemi b{display:block;font:600 22px/1.2 Newsreader,serif;margin-bottom:6px}
+.hemi i{display:block;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.hemi span{display:block;font-size:15px}
+.hemi span+span{color:var(--soft);margin-top:6px}
+@media(max-width:600px){.hemi{grid-template-columns:1fr}}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.times div{border-radius:14px;padding:16px;background:var(--panel);border:1px solid var(--line)}
+.times b{display:block;font:600 19px/1.2 Newsreader,serif;margin-bottom:4px}
+.times span{font-size:14px;color:var(--soft)}
+.life{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.life div{padding:16px;background:var(--panel)}
+.life div+div{border-left:1px solid var(--line)}
+.life i{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--c)}
+.life b{display:block;font:600 19px/1.2 Newsreader,serif;margin:4px 0}
+.life span{font-size:14px;color:var(--soft)}
+.life div:nth-child(1){background:color-mix(in oklab,var(--c) 5%,var(--panel))}
+.life div:nth-child(2){background:color-mix(in oklab,var(--c) 10%,var(--panel))}
+.life div:nth-child(3){background:color-mix(in oklab,var(--c) 16%,var(--panel))}
+.life div:nth-child(4){background:color-mix(in oklab,var(--c) 24%,var(--panel))}
+@media(max-width:700px){.life{grid-template-columns:repeat(2,minmax(0,1fr))}.life div:nth-child(3){border-left:0}.life div:nth-child(n+3){border-top:1px solid var(--line)}}
+.formulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.formulas div{border-radius:18px;padding:22px;border:1px solid var(--line)}
+.formulas div:first-child{background:var(--panel);border-style:dashed}
+.formulas div:last-child{background:color-mix(in oklab,var(--c) 14%,var(--card));border-color:color-mix(in oklab,var(--c) 40%,var(--line))}
+.formulas i{display:block;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.formulas b{display:block;font:400 clamp(24px,2.6vw,30px)/1.3 Newsreader,serif}
+.formulas div:first-child b{color:var(--soft)}
+@media(max-width:600px){.formulas{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--night);color:#e9e3f3}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px}
+footer p{color:#cfc6df}
+footer .big{font:400 clamp(20px,2vw,23px)/1.6 Newsreader,serif;color:#f3eefa}
+footer b{color:#fff}
+footer h4{font:600 20px Newsreader,serif;color:var(--gold);margin:0 0 12px}
+footer ul{margin:0 0 26px;padding-left:18px;color:#cfc6df;font-size:15px}
+footer li{margin-bottom:6px}
+footer .fine{font-size:13px;color:#9e94b4;margin-top:26px}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div>
+   <div class="src">Study notes from Arthur Brooks’s eight-lecture course “The Science of Happiness”</div>
+   <h1>The science of happiness</h1>
+   <p class="big">Happiness isn’t a feeling you wait for. It’s made of <b>enjoyment</b>, <b>satisfaction</b> and <b>meaning</b>, and it’s far more in your hands than you think: through how you manage your emotions, love the people around you, use money and technology, and look for something bigger than yourself.</p>
+  </div>
+  <svg viewBox="0 0 420 400" role="img" aria-label="Three overlapping circles: enjoyment, satisfaction and meaning. Where they overlap: happier.">
+   <g style="mix-blend-mode:screen">
+    <circle cx="160" cy="150" r="108" fill="#f2b33d" fill-opacity=".62"/>
+    <circle cx="260" cy="150" r="108" fill="#ef6f5e" fill-opacity=".62"/>
+    <circle cx="210" cy="238" r="108" fill="#8f73e6" fill-opacity=".66"/>
+   </g>
+   <g font-family="Manrope,sans-serif" font-weight="700" font-size="16" fill="#1c1530" text-anchor="middle">
+    <text x="128" y="122">Enjoyment</text>
+    <text x="294" y="122">Satisfaction</text>
+    <text x="210" y="300" fill="#fff">Meaning</text>
+   </g>
+   <text x="210" y="190" text-anchor="middle" font-family="Newsreader,serif" font-size="25" font-style="italic" fill="#fff">happier</text>
+   <text x="210" y="388" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" fill="#a99fc0">the three “macronutrients” of happiness</text>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap">
+ <a href="#overview">Overview</a>
+ <a class="c1" href="#l1"><i>1</i>Happiness</a>
+ <a class="c2" href="#l2"><i>2</i>Emotions</a>
+ <a class="c3" href="#l3"><i>3</i>Yourself</a>
+ <a class="c4" href="#l4"><i>4</i>Love</a>
+ <a class="c5" href="#l5"><i>5</i>Family</a>
+ <a class="c6" href="#l6"><i>6</i>Idols</a>
+ <a class="c7" href="#l7"><i>7</i>Meaning</a>
+ <a class="c8" href="#l8"><i>8</i>Faith</a>
+ <a href="#takeaway">Takeaway</a>
+</div></nav>
+
+<main>
+<section class="band" id="overview">
+ <div class="wrap">
+  <h2>The course in eight lines</h2>
+  <p class="lede">Brooks’s method is to learn the science, change your habits, then teach it to others. Each lecture adds one piece.</p>
+  <ol class="eight">
+   <li class="c1"><a href="#l1"><span class="n">1</span><b>Happiness vs unhappiness</b><span>Happiness is enjoyment, satisfaction and meaning. Unhappiness isn’t its opposite, and you need it.</span></a></li>
+   <li class="c2"><a href="#l2"><span class="n">2</span><b>Understanding emotions</b><span>Feelings are data, not orders. Put space between what you feel and what you do.</span></a></li>
+   <li class="c3"><a href="#l3"><span class="n">3</span><b>Managing yourself</b><span>Know your emotional profile, use its gifts, and team up with people unlike you.</span></a></li>
+   <li class="c4"><a href="#l4"><span class="n">4</span><b>Romantic love</b><span>Passion is a storm that passes. The prize is a best friend for life, kept by practice.</span></a></li>
+   <li class="c5"><a href="#l5"><span class="n">5</span><b>Family life</b><span>Live your own life without rejecting theirs, make truth a gift, and never give up.</span></a></li>
+   <li class="c6"><a href="#l6"><span class="n">6</span><b>The worldly idols</b><span>Money, power, pleasure and fame are fine as tools and ruinous as goals. Know your idol.</span></a></li>
+   <li class="c7"><a href="#l7"><span class="n">7</span><b>Finding your life’s meaning</b><span>Meaning needs quiet. Put the phone in its place and ask the big “why” questions.</span></a></li>
+   <li class="c8"><a href="#l8"><span class="n">8</span><b>Faith and transcendence</b><span>Get a break from yourself through service and spirit. Use things, love people.</span></a></li>
+  </ol>
+  <div class="def">
+   <div><b>Not a feeling</b><p>Feelings are evidence of happiness, the way the smell of the turkey is evidence of Thanksgiving dinner.</p></div>
+   <div><b>Not a destination</b><p>You can’t be perfectly happy in this life. The realistic aim is to be happier: a direction, not a place.</p></div>
+   <div><b>Psychology is biology</b><p>His refrain. Emotions run on brain circuits and chemicals, so knowing how they work gives you control.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 1 -->
+<section class="band alt lec c1" id="l1">
+ <div class="wrap">
+  <span class="tag">Lecture 1</span>
+  <h2>Happiness vs unhappiness</h2>
+  <p class="essay">Most people chase happiness as if it were a feeling, and so they chase a smell instead of a meal. What you can actually pursue are its three parts: enjoyment, satisfaction and meaning. Unhappiness is not their opposite but a separate system, built to keep you alive, and it will never go away entirely. So the honest goal is not to be happy, once and for all, but to keep becoming happier.</p>
+
+  <div class="story"><span class="q" aria-hidden="true">“</span><div>
+   <h3>Why he started</h3>
+   <p>At 50, on a night flight, Brooks overheard an old man telling his wife he might as well be dead, that nobody remembered him anymore. When the lights came on, it was one of the most famous heroes in America. Minutes later the pilot told the man he’d been his hero since boyhood.</p>
+   <p>Brooks went home asking how not to end up like that. His wife’s answer: “Don’t you have a PhD? Use it for something actually useful.”</p>
+  </div></div>
+
+  <div class="vis">
+   <h3>Two formulas worth remembering</h3>
+   <div class="formula">
+    <span>Pleasure + <em>people</em> + <em>memory</em> = enjoyment</span>
+   </div>
+   <div class="formula" style="margin-top:18px">
+    <span>Satisfaction =</span><span class="frac"><span>what you have</span><span>what you want</span></span>
+   </div>
+   <p class="note">Working on the top (have more) feeds a treadmill. The lasting move is to work on the bottom: want less.</p>
+  </div>
+
+  <div class="grid g4">
+   <div class="card"><h3>Enjoyment isn’t pleasure</h3><p>Pleasure is animal: your dog has it too. Add people and memory and it becomes enjoyment. Nobody eats Thanksgiving dinner alone, and everyone takes a photo.</p><p>Rule of thumb: if a pleasure can become addictive and you do it alone, you’re probably doing it wrong.</p></div>
+   <div class="card"><h3>Satisfaction needs struggle</h3><p>It’s the joy of a goal reached with effort. That’s why his students don’t cheat: an A you didn’t earn gives nothing. And why parents say “don’t snack before dinner”: food tastes better when you’re hungry.</p></div>
+   <div class="card"><h3>The arrival fallacy</h3><p>Three months after the new car, it’s “just a car”. A friend drove his first Mercedes off the lot thinking he should have saved for a Ferrari. A caliph who had everything counted 14 happy days in his life.</p></div>
+   <div class="card"><h3>Meaning is three whys</h3><p><b>Coherence:</b> why do things happen? <b>Purpose:</b> why am I doing this? <b>Significance:</b> why does my life matter, and to whom? About half of people under 30 now say no one knows them well.</p></div>
+   <div class="card"><h3>Unhappiness is a separate system</h3><p>Its parts mirror happiness: suffering, craving and emptiness. The two coexist. An average day is about 41% positive, 16% negative and 33% mixed. Mixed feelings mean nothing is wrong.</p></div>
+   <div class="card"><h3>Sad and anxious isn’t broken</h3><p>“If you’re doing an MBA and you’re not sad and anxious, you need therapy.” Low moods are on a dial, not a switch. The real test is whether they’re getting in the way of your life.</p></div>
+   <div class="card"><h3>Feelings lie about permanence</h3><p>Heartbreak feels forever; so does the thrill of the new thing. Neither lasts. Strong couples know this: “I’m angry now, but I won’t be later.”</p></div>
+  </div>
+
+  <p class="sub">What makes one person happier than another</p>
+  <div class="vis">
+   <div class="bar" role="img" aria-label="About half genes, a quarter circumstances, a quarter habits">
+    <div style="flex:2;background:#8a7f9c">Genes ~50%</div>
+    <div style="flex:1;background:#c9893a">Circumstances ~25%</div>
+    <div style="flex:1;background:#2f8159">Habits ~25%</div>
+   </div>
+   <p class="note">Genes aren’t destiny: if happiness doesn’t run in your family, you need better habits, the way a family history of alcoholism means you shouldn’t drink. Circumstances fade fast. Habits are what you control.</p>
+  </div>
+  <div class="grid g4">
+   <div class="card"><h3>Faith</h3><p>Something greater than you, by whatever path, to get you out of the “me, me, me” drama.</p></div>
+   <div class="card"><h3>Friendship</h3><p>List the 20 people you spend most time with and mark each “real friend” or “deal friend”. If it’s all deal friends, you’ll be lonely.</p></div>
+   <div class="card"><h3>Family</h3><p>Once natural, now harder: fewer marriages, fewer children, families living farther apart.</p></div>
+   <div class="card"><h3>Meaningful work</h3><p>Not money or prestige. Two things: earned success (creating real value) and serving other people.</p></div>
+  </div>
+
+  <div class="does"><h3>What he suggests</h3><ul>
+   <li>Keep a disappointment journal. Write down setbacks; three weeks later note what each one taught you, and a couple of months later, how it helped.</li>
+   <li>Make a reverse bucket list: things you’ll stop wanting this year.</li>
+   <li>Ask yourself his two meaning questions: <b>Why am I alive?</b> And <b>for what would I happily give my life right now</b>, besides my children?</li>
+  </ul></div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="band lec c2" id="l2">
+ <div class="wrap">
+  <span class="tag">Lecture 2</span>
+  <h2>Understanding emotions</h2>
+  <p class="essay">Emotions feel like the most private thing about us, yet they are the most universal: everyone is given the same kitchen, with the same appliances and ingredients, and only the dishes differ. Signals become emotions, and emotions become decisions. Trouble starts when that last step is skipped and the feeling decides for you. There are no good or bad feelings, only information, and the work of a lifetime is to read it rather than obey it.</p>
+
+  <div class="vis">
+   <h3>How a feeling becomes an action</h3>
+   <div class="chain">
+    <div><b>Oldest brain</b><strong>Signal</strong><span>Picks up threats and opportunities, mostly below awareness.</span></div>
+    <div><b>Limbic system</b><strong>Emotion</strong><span>Translates the signal into fear, joy, anger… fast.</span></div>
+    <div><b>Prefrontal cortex</b><strong>Decision</strong><span>The “C-suite”. Decides what the emotion means and what to do. Slower.</span></div>
+   </div>
+   <p class="note">Snapping at your child, crying in a meeting: that’s the emotion running the boss. Teenagers take wild risks partly because this wiring isn’t finished yet.</p>
+  </div>
+
+  <p class="sub">The seven basic emotions</p>
+  <div class="emo">
+   <div class="pos"><b>Joy</b><span>Love and drugs tap the same reward circuits, so people missing love seek joy elsewhere.</span></div>
+   <div class="pos"><b>Interest</b><span>Learning is rewarded because the curious found more food. His favourite.</span></div>
+   <div class="pos"><b>Surprise</b><span>Usually positive. Every joke is a surprise resolved; so is peekaboo.</span></div>
+   <div class="neg"><b>Fear</b><span>Don’t want a fearless leader. Want one who feels fear and acts with courage.</span></div>
+   <div class="neg"><b>Anger</b><span>Gets you ready to fight when you can’t run. Some people have a hair trigger.</span></div>
+   <div class="neg"><b>Sadness</b><span>The pain of loss and exclusion. It stops us saying everything we think.</span></div>
+   <div class="neg"><b>Disgust</b><span>Our old defence against germs: the chicken forgotten at the back of the fridge.</span></div>
+  </div>
+
+  <div class="story" style="margin-top:30px"><span class="q" aria-hidden="true">“</span><div>
+   <h3>74 milliseconds</h3>
+   <p>A car runs the light as you cross. Before you’ve thought anything, your brain reads it as a predator, floods you with stress hormones and you leap out of the way, heart pounding, and make a rude gesture at the driver. Seconds later your thinking brain catches up: “That’s not who I am.” The fear saved your life. The gesture was the emotion deciding.</p>
+  </div></div>
+
+  <div class="grid g4">
+   <div class="card"><h3>We fear our feelings</h3><p>We’re not really afraid of bad events. We’re afraid of how we’ll feel when they happen.</p></div>
+   <div class="card"><h3>Watch for disgust aimed at people</h3><p>Turning people into “vermin” is the oldest way to bypass judgment: “rats”, “cockroaches”. When you hear “those people are disgusting”, it will usually be from your own side. His line: “Hands off my insula.”</p></div>
+   <div class="card"><h3>Anxiety is fear without a target</h3><p>Fear was meant to be rare and intense. Now it’s a low, constant trickle from traffic, work and every glance at social media.</p></div>
+   <div class="card"><h3>Shortcuts that backfire</h3><p>Alcohol doesn’t switch off the alarm; it cuts the wire to your awareness, and the anxiety returns stronger. Workaholism is worse in one way: people praise you for it.</p></div>
+   <div class="card"><h3>Count to 30</h3><p>Jefferson said count to 10, or 100 if very angry. Research suggests about 30 seconds. While counting, imagine saying it and play out what follows: her face, the boss’s office, HR. You’ll feel relief.</p></div>
+   <div class="card"><h3>Metacognition: mind the gap</h3><p>Think about what you’re feeling. Name it in the third person (“Arthur is anxious because of last night’s argument”), write it down with pen and paper, or pray it. You can’t write with your limbic system.</p></div>
+   <div class="card"><h3>Love is a decision</h3><p>Aquinas: “To love is to will the good of the other.” Martin Luther King noted Jesus said love your enemies, not like them. When you want love, go and give some.</p></div>
+   <div class="card"><h3>Act as if</h3><p>Act as if you feel something and you start to. Holding a pencil between your teeth forces a real smile and lifts your mood. Treating someone with love you don’t feel changes them, and you.</p></div>
+  </div>
+
+  <div class="does"><h3>What he suggests</h3><ul>
+   <li>Find one steady technique for emotional storms: a meditation or prayer practice, a journal, or one person you talk to. In a 70-year Harvard study, the people who were happy and healthy in their 80s all had one.</li>
+   <li>Each morning, observe your strongest negative emotion as if it belonged to someone else: its cause, what it makes you want to do, and how you’d rather act.</li>
+  </ul></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="band alt lec c3" id="l3">
+ <div class="wrap">
+  <span class="tag">Lecture 3</span>
+  <h2>Managing yourself</h2>
+  <p class="essay">We share the same emotions, but not the same volume. Some people feel joy and fear at full blast; others barely hear either. That intensity is largely inborn and remarkably stable, so the goal is not to become someone else but to know your profile, use its gifts and manage its costs. And because no profile is complete, the wisest partnerships are not between copies but between people who supply what the other lacks.</p>
+
+  <div class="vis">
+   <h3>Four emotional profiles</h3>
+   <div class="quad">
+    <div class="ax ay">Negative emotions: stronger ↑</div>
+    <div class="q"><b>Poet</b><i>weak positive · strong negative</i><span>Deep, creative, romantic. Prone to melancholy and criticism.</span><span>Needs most: remember that feelings lie.</span></div>
+    <div class="q"><b>Mad Scientist</b><i>strong positive · strong negative</i><span>Energetic, creative, great communicators. Moody and exhausting to live with.</span><span>Brooks is one. Needs: don’t drain the people around you.</span></div>
+    <div class="q"><b>Judge</b><i>weak positive · weak negative</i><span>Calm, steady: surgeons, pilots, traders. Can seem cold or uninterested.</span><span>Needs: show more emotion than you feel.</span></div>
+    <div class="q"><b>Cheerleader</b><i>strong positive · weak negative</i><span>Encouraging, great to work with. Misses threats and avoids bad news.</span><span>Needs: people around who spot danger.</span></div>
+    <div></div><div class="ax axx">Positive emotions: stronger →</div>
+   </div>
+   <p class="note">Roughly a quarter of people fall in each. Don’t judge your type in the middle of a storm: a breakup can make anyone look like a Poet for a while.</p>
+  </div>
+
+  <div class="story"><span class="q" aria-hidden="true">“</span><div>
+   <h3>His own marriage</h3>
+   <p>Brooks is a Mad Scientist; his wife Ester is a Cheerleader. Her steady positivity calms his dips, and he points out the hazards she’d skip past. The risks are just as clear: she can feel dragged down by his lows, and he can feel she doesn’t see the problems. Knowing the pattern is what makes it work.</p>
+  </div></div>
+
+  <div class="grid">
+   <div class="card"><h3>Terms, made precise</h3><p><b>Emotion:</b> the brain’s response. <b>Feeling:</b> your conscious experience of it. <b>Mood:</b> your emotional colouring right now. <b>Affect:</b> what others see you display.</p></div>
+   <div class="card"><h3>The hardest partner is a moody one</h3><p>Not knowing which version of you will walk in is harder on a partner than a predictable low.</p></div>
+   <div class="card"><h3>Melancholy fuels creativity</h3><p>Rumination (from the Latin for chewing the cud) can circle on “I’m worthless”, but also on a poem, an idea, or a person you’re falling for.</p></div>
+   <div class="card"><h3>Two Cheerleaders, eleven credit cards</h3><p>Same-profile couples are fun and blind in the same direction. “What could go wrong?”</p></div>
+   <div class="card"><h3>Seek a complement, not a copy</h3><p>Dating apps let us look for our mirror image. Matchmakers used to look for someone who completes you. In a famous study, women preferred the smell of T-shirts worn by men whose immune systems differed most from their own.</p></div>
+   <div class="card"><h3>Storm meets calm</h3><p>A Mad Scientist with a Judge: the calm one de-escalates, the intense one brings excitement. The risk: “you’re boring” meets “you’re exhausting”.</p></div>
+  </div>
+
+  <div class="does"><h3>What he suggests</h3><ul>
+   <li>Work out which profile you are, and what it explains about your struggles and successes.</li>
+   <li>Shape your work around it, and fill the gaps with growth, a team, or a partner unlike you. Be the director of your emotional life, not a bit player in it.</li>
+  </ul></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="band lec c4" id="l4">
+ <div class="wrap">
+  <span class="tag">Lecture 4</span>
+  <h2>Romantic love</h2>
+  <p class="essay">Falling in love is a chemical storm: anticipation, euphoria, and a dip in serotonin to the levels seen in depression, so that you think about one person almost obsessively. It is thrilling and miserable at once, and it is not meant to last. The prize waiting on the other side is quieter and better, companionate love, a best friend you share a life with. And like happiness, lasting love is not a feeling you wait for; it is something you practise until you believe it, and often feel it.</p>
+
+  <div class="vis">
+   <h3>The cascade of falling in love</h3>
+   <div class="steps">
+    <div><b>Attraction</b><span>Sex hormones flag a possible mate.</span></div>
+    <div><b>Craving</b><span>Dopamine and norepinephrine: why a text saying “hey” at 3 p.m. makes your day.</span></div>
+    <div><b>Obsession</b><span>Serotonin drops. You ruminate on them, which bonds you. Sweet and torturous.</span></div>
+    <div><b>Bond</b><span>Oxytocin and vasopressin turn a stranger into family. This is where to stay.</span></div>
+   </div>
+   <p class="note">Brain scans of people in love look much like those of addicts. That’s also why love cures some addictions: most soldiers hooked on heroin in Vietnam stopped once they were home with family.</p>
+  </div>
+
+  <div class="story"><span class="q" aria-hidden="true">“</span><div>
+   <h3>36 questions</h3>
+   <p>Psychologist Arthur Aron sat pairs of strangers across a table to ask each other 36 questions in 45 minutes. They started with “who would be your ideal dinner guest?” and ended with ones like “when did you last cry by yourself?”. Then they looked into each other’s eyes in silence for four minutes. Many walked out saying they felt they’d fallen in love; two of them later married.</p>
+   <p>The warning: workplaces run this experiment by accident, with long hours, deep talk and retreats without spouses. About half of affairs start at work.</p>
+  </div></div>
+
+  <div class="grid g4">
+   <div class="card"><h3>One word isn’t enough</h3><p>English uses “love” for a spouse, a dog and pizza. The Greeks separated eros (passion), philia (friendship), storge (family), pragma (companionship), philautia (self-compassion) and agape (divine love).</p></div>
+   <div class="card"><h3>Falling in love isn’t the happiest time</h3><p>It brings jealousy over nothing, rumination and, now, social-media surveillance. Beliefs like “love at first sight” or “my one destined soulmate” go with less forgiveness and more anxiety.</p></div>
+   <div class="card"><h3>Keep companionate love alive</h3><p>Have fun together instead of only discussing problems. Touch often. Read or pray together. Hold long eye contact. In the absence of abuse, these four save many marriages.</p></div>
+   <div class="card"><h3>Have other friends</h3><p>The happiest couples aren’t each other’s only friend. Widowed men often struggle most because their wife was their only one.</p></div>
+   <div class="card"><h3>Five heartbreaks is normal</h3><p>That’s the average before finding your person. Successful founders fail about four times first. Try, fail, learn, try again.</p></div>
+   <div class="card"><h3>If it’s always the wrong person</h3><p>Three patterns: wanting people who are already taken; being drawn to addiction (daughters of alcoholics are twice as likely to marry one); and the “dark triad”: narcissistic, manipulative, remorseless people (about 1 in 14) who prey on those who fall fast.</p></div>
+   <div class="card"><h3>Timing</h3><p>Couples who marry in their mid-20s to early 30s grow up together, like a startup. Later marriages can thrive but are harder, like mergers. Divorce peaks around year five, and divorce after 25 years has doubled.</p></div>
+   <div class="card"><h3>Same values, different everything else</h3><p>Match on the basics: whether you want marriage, how you see faith. The rest can differ. Meet in person, at a place of worship, a running club, volunteering. “There’s no oxytocin through a screen.”</p></div>
+  </div>
+
+  <div class="vis" style="margin-top:30px">
+   <h3>How lasting love actually works</h3>
+   <div class="pbf"><span>Practise</span><span class="arr">→</span><span>Believe</span><span class="arr">→</span><span>Feel</span></div>
+   <p class="note">The world says feel it first, then believe, then commit. The happiest couples do the reverse: practise the marriage all the time, believe in it most of the time, feel it some of the time. “If feelings ran my marriage, I wouldn’t have been married 35 minutes.”</p>
+  </div>
+
+  <div class="does"><h3>His six rules for love that lasts</h3><ul>
+   <li><b>Respect the biology.</b> Use it, and don’t let it use you.</li>
+   <li><b>The goal is best friendship.</b> Someone who loves you on your worst days.</li>
+   <li><b>Look for your complement,</b> someone who’s right when you’re not.</li>
+   <li><b>Watch for the dark triad</b> and other patterns that keep repeating.</li>
+   <li><b>Build a startup, not a merger.</b> Think “ours”, down to a shared bank account.</li>
+   <li><b>Accept heartbreak.</b> Risk, fail, suffer, learn, and go again.</li>
+  </ul></div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="band alt lec c5" id="l5">
+ <div class="wrap">
+  <span class="tag">Lecture 5</span>
+  <h2>Family life</h2>
+  <p class="essay">Family is the one set of relationships you did not choose, and the one almost everyone, in nearly every country, ranks first. Its bonds are chemical as well as emotional, which is why estrangement feels like losing a limb. Most family conflict is ordinary and fixable: mismatched expectations, contagious moods, small habitual lies. What breaks families is rarer and deeper, above all the rejection of each other’s values. Live your own life, but don’t declare theirs worthless, and don’t stop trying.</p>
+
+  <div class="stats">
+   <div><b>38%</b><span>of American adults are estranged from a parent, child, sibling or grandparent.</span></div>
+   <div><b>11%</b><span>of mothers aged 65–75 are cut off from at least one adult child.</span></div>
+   <div><b>~8 in 10</b><span>of estrangements from mothers are eventually resolved.</span></div>
+   <div><b>56% vs 12%</b><span>The oxytocin rise in a dog vs a cat when you pet it. “Your dog loves you; your cat tolerates you.”</span></div>
+  </div>
+
+  <div class="story" style="margin-top:30px"><span class="q" aria-hidden="true">“</span><div>
+   <h3>The Rainbow Room</h3>
+   <p>Picking up his four-year-old from preschool, Brooks watched him laughing with friends. The moment the boy saw his dad, he burst into tears and spent ten minutes listing the day’s horrors. The teacher laughed: children save their bad feelings for the people they trust most. Fine for a four-year-old. As adults, we shouldn’t save all our garbage for the people who love us.</p>
+  </div></div>
+
+  <p class="sub">Common, fixable conflicts</p>
+  <div class="grid">
+   <div class="card"><h3>The ATM problem</h3><p>Parents think the relationship is about love; grown children often experience it as help flowing one way. Parents start to feel like ATMs, for money (“maybe get off the family phone plan”) and for reassurance. Sometimes ask: “So how’s your day, Dad?”</p></div>
+   <div class="card"><h3>Twenty questions</h3><p>“Are you wearing the sweater? Getting enough protein?” Calls that are interrogations satisfy nobody. Flip it: ask your parents about their lives, like how last Tuesday’s doctor’s visit went.</p></div>
+   <div class="card"><h3>Ask your grown children for advice</h3><p>About your work and your life, not your marriage to their parent. They know you well, and it turns the relationship into one between adults.</p></div>
+  </div>
+
+  <p class="sub">What actually breaks families</p>
+  <div class="grid">
+   <div class="card"><h3>Rejecting their values</h3><p>Living differently rarely causes a break: parents can handle a child who stops going to church or votes differently. What does it is announcing that the values you were raised with are wrong and worthless. That’s a rejection of the people.</p></div>
+   <div class="card"><h3>Disagreement isn’t abuse</h3><p>Real abuse or abandonment is different, and he isn’t talking about it. But political differences are not abuse, and those who tell you otherwise may profit from your rift.</p></div>
+   <div class="card"><h3>Second-hand depression</h3><p>Close people mirror each other’s emotions. Living with someone chronically low can bring a whole family down, like second-hand smoke.</p></div>
+  </div>
+
+  <div class="does"><h3>If someone you live with is struggling</h3><ul>
+   <li><b>Put your own oxygen mask on first.</b> Exercise, pray, take time away, so you’re steady before you help.</li>
+   <li><b>Don’t take it personally.</b> Depression often shows as sadness in women (“why can’t I make you happy?”) and as irritability in men (“why are you always mad at me?”). It’s usually not about you.</li>
+   <li><b>Surprise them.</b> A friend turns up with two bikes: “Let’s ride.” Doing what a happier person would do helps them feel better.</li>
+  </ul></div>
+
+  <p class="sub">Honesty</p>
+  <div class="grid">
+   <div class="card"><h3>We lie all the time</h3><p>In one study, strangers told several lies in a ten-minute chat. The five kinds: denying, inventing, minimising, exaggerating, leaving out.</p></div>
+   <div class="card"><h3>Why families lie</h3><p>To avoid conflict (“I’m not upset”), to protect feelings (grade inflation, participation trophies), and because it’s easier.</p></div>
+   <div class="card"><h3>Ask for the truth</h3><p>We lie partly because we want to be lied to. Invite honesty, and “suck it up, buttercup”, as his father said.</p></div>
+   <div class="card"><h3>Be honest with yourself first</h3><p>The hardest kind, and the most bracing. You can’t be truthful with others while deceiving yourself.</p></div>
+   <div class="card"><h3>Make truth a gift, not a weapon</h3><p>Hard truths offered in love land; the same truths used to wound get you “cancelled”, especially at home.</p></div>
+   <div class="card"><h3>Wrap it beautifully</h3><p>“I believe you can do better, because I believe in you.” Honest, and kind. Pretending a child is good at something they’re not holds them back.</p></div>
+  </div>
+
+  <div class="does"><h3>If your child has cut contact</h3><ul>
+   <li>It can feel like grief that never ends, because the door isn’t fully closed. His advice to parents: don’t give up. And sometimes, “stop bugging them; start bugging God about them”.</li>
+  </ul></div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="band lec c6" id="l6">
+ <div class="wrap">
+  <span class="tag">Lecture 6</span>
+  <h2>The worldly idols</h2>
+  <p class="essay">Money, power, pleasure and fame are not evil; they are useful things with a dangerous talent for impersonating the ultimate good. Pursue them as ends and you will probably get them, and be less happy for it. Each of us is drawn mostly to one, and most of our regrets can be traced back to it. Name your idol, keep it in its place as a means, and point your life at what the idols only imitate: love.</p>
+
+  <div class="vis">
+   <h3>Careful what you wish for</h3>
+   <p style="margin:0">University of Rochester graduates were split by their goals: <b>extrinsic</b> (money, status, fame) or <b>intrinsic</b> (close relationships, family). A year or two later most had got what they aimed for. But the extrinsic group was less happy <i>and</i> more unhappy: more anxiety, more headaches and stomach aches.</p>
+  </div>
+
+  <p class="sub">Aquinas’s four idols</p>
+  <div class="idols">
+   <div><b>Money</b><span>abundance</span></div>
+   <div><b>Power</b><span>being in charge</span></div>
+   <div><b>Pleasure</b><span>feeling good</span></div>
+   <div><b>Fame</b><span>admiration, prestige</span></div>
+  </div>
+  <p style="margin-top:14px;color:var(--soft)">Aquinas’s point, eight centuries ago: we want something ultimate, and these offer a convenient, godlike substitute. Fine as tools on the way, ruinous as the destination.</p>
+
+  <div class="grid" style="margin-top:20px">
+   <div class="card"><h3>Find your idol</h3><p>Cross out the one that tempts you least, then the next. Crossing one out doesn’t mean having none, just being average. The one that’s left is the one where average would feel worse than poverty.</p></div>
+   <div class="card"><h3>It’s often not what you think</h3><p>Seven in ten of his business students who think their idol is money actually want admiration: money is just the scoreboard for their parents and peers.</p></div>
+   <div class="card"><h3>Money removes unhappiness</h3><p>It doesn’t add happiness; it takes away sources of misery. A Danish politician told him so. Feelings stop improving at a fairly modest income, yet people keep thinking they <i>should</i> feel better, so they keep running.</p></div>
+   <div class="card"><h3>“Enough” is always 40% more</h3><p>Ask people how much they’d need, and it’s always about 40% more than they have, whatever they have. Lottery winners are often worse off.</p></div>
+   <div class="card"><h3>Debt is negative progress</h3><p>Worst for happiness: credit cards and car loans, then student debt for an unfinished degree. Least bad: a mortgage. “Less debt, more happiness.”</p></div>
+   <div class="card"><h3>Fame is the worst idol</h3><p>The only one you can be happy only in spite of. Our tribe used to be 50 people; now it’s 50 million. Lady Gaga: “Fame is prison.” The top career wish of British 12-year-olds: YouTuber.</p></div>
+  </div>
+
+  <div class="story" style="margin-top:30px"><span class="q" aria-hidden="true">“</span><div>
+   <h3>Couch or beach</h3>
+   <p>For their first anniversary, broke and living with lawn furniture, Brooks and Ester could afford a couch or three days at the beach, not both. He argued couch; she argued beach. They went to the beach. He can’t remember that couch, eleven couches ago. He remembers every place they went on that trip.</p>
+   <p>The lesson: we think things last and experiences fade. With people we love, it’s the other way round.</p>
+  </div></div>
+
+  <div class="vis">
+   <h3>Five things you can do with money</h3>
+   <ul class="money">
+    <li class="no"><b>Buy stuff</b><span>What instinct says. A short lift that wears off.</span></li>
+    <li><b>Buy time</b><span>Only if you spend it with people or on something worthwhile, not scrolling.</span></li>
+    <li><b>Buy experiences</b><span>Shared ones. A beach house is worth it as “bait” for your grown kids and grandkids.</span></li>
+    <li><b>Give it away</b><span>To something you truly care about.</span></li>
+    <li><b>Save it</b><span>Building a better future is a source of purpose. Even buying life insurance makes people happier.</span></li>
+   </ul>
+  </div>
+
+  <div class="grid">
+   <div class="card"><h3>The striver’s curse</h3><p>Workaholism sits on top of an addiction to success: winning lights up the same circuits as drugs. Beneath that, a belief learned in childhood, when good grades brought attention: that love must be earned.</p></div>
+   <div class="card"><h3>Love is a free gift</h3><p>You can’t win the points game; it’s rigged. Be with people who love you on your worst day, with your lowest score.</p></div>
+   <div class="card"><h3>Leaders: don’t rank people</h3><p>Constant status comparison pushes everyone towards the fame idol. And if you struggle with anxiety, delete the social apps: they’re “honour machines”.</p></div>
+  </div>
+
+  <div class="does"><h3>What he suggests</h3><ul>
+   <li>Imagine yourself five years from now, a quarter happier than today. List the three changes that got you there, most important first. For his students, money is never first: it’s love and family, then faith, and career comes last.</li>
+   <li>Then compare that list with where your time and energy actually go today. Usually the last item gets the most.</li>
+  </ul></div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="band alt lec c7" id="l7">
+ <div class="wrap">
+  <span class="tag">Lecture 7</span>
+  <h2>Finding your life’s meaning</h2>
+  <p class="essay">Meaning is the answer to three whys: why things happen, why you do what you do, and why your life matters. These are not problems to be solved like fixing an engine but mysteries to be lived, and the mind needs quiet to work on them. A life of constant distraction is never boring from moment to moment and deeply boring as a whole. The cure is not abandoning technology but giving the mind back its silence, its beauty and its big questions.</p>
+
+  <div class="grid">
+   <div class="card"><h3>A meaning problem, not a happiness problem</h3><p>For decades about 15% of young adults said their life felt meaningless. From around 2008 that began to climb, and it tracks the rise in depression. The best predictor of depression in under-30s he’s found is saying “my life feels meaningless”.</p></div>
+   <div class="card"><h3>What changed in 2008?</h3><p>Not just the financial crisis; that passed. The smartphone. The average American checks it about 205 times a day.</p></div>
+   <div class="card"><h3>Conspiracy theories are a cry for coherence</h3><p>Believers aren’t stupid; they’re missing an answer to “why do things happen?”. Yelling data at a relative won’t help. Helping them find coherence another way might.</p></div>
+  </div>
+
+  <div class="vis" style="margin-top:30px">
+   <h3>Two kinds of problems</h3>
+   <div class="hemi">
+    <div><i>Mostly left hemisphere</i><b>Complicated</b><span>How and what. Hard, but once solved, solved for good: fixing an engine, writing software, a toaster.</span><span>Where our devices keep us.</span></div>
+    <div><i>Mostly right hemisphere</i><b>Complex</b><span>Why. Easy to understand, impossible to solve. You live with them: purpose, love, a marriage.</span><span>“My marriage is the most complex problem in my life. I’ll never solve it, and I want it that way.”</span></div>
+   </div>
+   <p class="note">Based on psychiatrist Iain McGilchrist’s work. Not “left-brained” vs “right-brained” people: everyone uses both. A culture of “there’s an app for that” keeps us on one side.</p>
+  </div>
+
+  <div class="story"><span class="q" aria-hidden="true">“</span><div>
+   <h3>Great-grandfather Leroy</h3>
+   <p>Leroy Brooks farmed in Olathe, Kansas, behind a mule all day. Moment to moment his life was boring, but as a whole it was rich: a wife, children, friends, church. Today many young people are never bored for a moment, yet by Friday they can’t say what they did. “What did you watch?” “I don’t remember.” One told him: “I feel like I’m living in a simulation of a real life.”</p>
+  </div></div>
+
+  <div class="grid g4">
+   <div class="card"><h3>We’d rather be shocked than bored</h3><p>Left alone for 15 minutes with only a button that gave a painful shock, a quarter of women and two-thirds of men in one study pressed it. Pulling out your phone in a queue is the same move.</p></div>
+   <div class="card"><h3>Boredom is a feature</h3><p>Undistracted, the brain switches on its “default mode network”: mind-wandering, imagination, thoughts about your life. That’s why your best ideas come in the shower.</p></div>
+   <div class="card"><h3>Like food, not heroin</h3><p>You don’t quit your phone; you change your relationship with it. A tool that supports your relationships is fine. One that replaces them is the problem.</p></div>
+   <div class="card"><h3>AI: use it for the how, not the why</h3><p>Let it make tasks faster, then spend the time it saves on people and meaning, without it. Not as a best friend, partner or therapist: “You can simulate a lot. You can’t simulate meaning.”</p></div>
+  </div>
+
+  <p class="sub">Put technology in its place</p>
+  <div class="times">
+   <div><b>First hour</b><span>Skip the phone in the first hour and you’ll check it less all day. Many traditions keep it as a sacred hour.</span></div>
+   <div><b>Meals</b><span>Where we evolved to bond. Not even face down on the table.</span></div>
+   <div><b>Last hour</b><span>Not separate screens in bed. Read something beautiful to each other, then hold each other’s gaze.</span></div>
+   <div><b>Bedroom</b><span>Charge it in another room. After about six weeks the urge is gone.</span></div>
+   <div><b>Classrooms</b><span>From kindergarten to PhD, and at lunchtime too, when kids most need to talk.</span></div>
+  </div>
+
+  <div class="grid" style="margin-top:20px">
+   <div class="card"><h3>Make boredom great again</h3><p>Work out without headphones twice a week. Commute in silence (“Lord, give me a traffic jam”). Take a walk before dawn without a device. “Pastime” means passing the time, and time is short.</p></div>
+   <div class="card"><h3>Ask the big questions</h3><p>Machines answer questions; only humans ask the deepest ones. Why am I alive? What would I give my life for? Asking is what lets the answer find you.</p></div>
+   <div class="card"><h3>Seek beauty</h3><p>Artistic, natural and moral. His mother, a painter with severe depression, painted every morning as her respite. An atheist journalist met Mother Teresa among Calcutta’s dying and said, “Something happened to me.”</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="band lec c8" id="l8">
+ <div class="wrap">
+  <span class="tag">Lecture 8</span>
+  <h2>Faith and transcendence</h2>
+  <p class="essay">Our ability to see ourselves made us the most successful species and also the most anxious one: we watch ourselves, judge ourselves and know we will die. Every tradition of prayer and meditation offers the same relief, a step down from self-consciousness into simply seeing the world with awe. Two paths lead there most reliably: serving others without expecting anything back, and the spiritual life, which for most people grows hungrier with age. Faith, like love, begins with practice; belief and feeling tend to follow.</p>
+
+  <div class="vis">
+   <h3>Two ways of being aware</h3>
+   <div class="hemi">
+    <div><i>The “me-self”</i><b>Looking at yourself</b><span>Your image, your past, your future, your death. Makes us capable, and miserable.</span><span>More mirrors, more notifications, more anxiety.</span></div>
+    <div><i>The “I-self”</i><b>Looking out at the world</b><span>Attention on what’s in front of you. Where awe lives, and love: you can only love in the present.</span><span>Why your dog on the park bench is happier than you.</span></div>
+   </div>
+   <p class="note">From William James. Narcissus didn’t love himself; he loved an image of himself. Meditation and prayer don’t lift you higher, they let you step down from the me-self for a while.</p>
+  </div>
+
+  <div class="story"><span class="q" aria-hidden="true">“</span><div>
+   <h3>The loose muffler</h3>
+   <p>Fretting about a problem, Brooks filled up his car and drove off, then heard a clanking: someone near him had a loose muffler. He asked his daughter to look for it. It followed him everywhere, until another driver pointed. It was the gas station’s hose, still in his tank. He’d been so busy looking out that he hadn’t looked at himself. It cost him a gas pump.</p>
+  </div></div>
+
+  <div class="grid g4">
+   <div class="card"><h3>Serve others</h3><p>Random acts of kindness (feeding a stranger’s parking meter, an unexpected compliment) raise the giver’s happiness, not just the receiver’s. Bad day at work? Bring the person in the next cubicle a fresh coffee. It lowers your stress.</p></div>
+   <div class="card"><h3>Spiritual practice changes the brain</h3><p>In Buddhist monks and Catholic nuns alike, prayer and meditation quiet the self-focused parts of the brain and calm fear and pain.</p></div>
+   <div class="card"><h3>Faith and reason together</h3><p>His method all course: when philosophy, psychology and neuroscience point the same way, trust it. “Iron sharpens iron.”</p></div>
+   <div class="card"><h3>The rise of “none”</h3><p>In 1964, 1% of Americans had no religion; now about a third. Yet many young people say they want spiritual experience and don’t know where to start.</p></div>
+  </div>
+
+  <div class="vis" style="margin-top:30px">
+   <h3>Why we grow hungrier for the transcendent with age</h3>
+   <div class="life">
+    <div><i>Kierkegaard</i><b>Aesthetic</b><span>Youth: fun and experience.</span></div>
+    <div><i>Late 20s</i><b>Ethical</b><span>Commitment and love: something deeper.</span></div>
+    <div><i>The “leap of faith”</i><b>Religious</b><span>Love moves to what you can’t see.</span></div>
+    <div><i>Hindu life stages</i><b>Retreat at 50</b><span>Step back from worldly ambition; train for the last quarter of life.</span></div>
+   </div>
+   <p class="note">The Hindu model divides an ideal 100-year life into four 25-year stages: student, householder, “retiring to the forest” (alone, “or with one’s wife”) and devoted contemplation. Theologian James Fowler saw another common arc: leaving faith in your 20s because suffering makes no sense, and returning in your late 30s or 40s on realising that nothing else makes perfect sense either.</p>
+  </div>
+
+  <div class="grid">
+   <div class="card"><h3>Practise, believe, feel</h3><p>Same as marriage. Don’t wait to feel faith first. Go and sit at the back of the place of worship you grew up in, and see what grows.</p></div>
+   <div class="card"><h3>Return as an adult</h3><p>Many people reject a Sunday-school version of their faith. Study it with your grown-up mind; you may find more nuance and mercy than you remember, or a different path.</p></div>
+   <div class="card"><h3>The little way</h3><p>Asked what he’d be the patron saint of: “bald men”. Then seriously: saints don’t aim to be famous ones. Love the person in front of you, unrecognised.</p></div>
+  </div>
+
+  <div class="vis" style="margin-top:30px">
+   <h3>The real and the counterfeit</h3>
+   <div class="formulas">
+    <div><i>Counterfeit, sold everywhere</i><b>Use people. Love things. Worship yourself.</b></div>
+    <div><i>The real one</i><b>Use things. Love people. Worship only what deserves worship.</b></div>
+   </div>
+   <p class="note">The same words with the verbs and nouns swapped, the way a counterfeit note looks just like the real thing.</p>
+  </div>
+
+  <div class="does"><h3>What he suggests</h3><ul>
+   <li>A practice from Tibetan monks: start the day with “I don’t know what today will bring, but I accept it.” Then, through the day: no mirrors, no notifications, no judgment. Just notice and be amazed. You’ll keep failing; it still works.</li>
+   <li>If you’re searching, read: <i>The Brothers Karamazov</i>, <i>The Way of a Pilgrim</i>, <i>Autobiography of a Yogi</i>.</li>
+  </ul></div>
+ </div>
+</section>
+</main>
+
+<footer class="band" id="takeaway">
+ <div class="wrap">
+  <div>
+   <h2>The takeaway</h2>
+   <p class="big">Happiness isn’t a feeling to chase or a place to arrive. It’s a direction you walk: enjoy things with people, want a little less, know your why. Treat your feelings as information, not orders, and love on purpose, especially when you don’t feel like it.</p>
+   <p class="big">If you keep one line from the course, keep his last: <b>use things, love people.</b></p>
+   <p class="fine">Summarised from transcripts of the eight lectures. Figures and brain science are given as he presented them, often simplified. Left out: a few asides on politics and some speculative remarks (on autism, ADHD and how brains mature in men and women). The one-line summaries, the opening passage of each section and the grouping are my own wording.</p>
+  </div>
+  <div>
+   <h4>Books he mentions</h4>
+   <ul>
+    <li><i>Summa Theologiae</i>, Thomas Aquinas</li>
+    <li><i>The As If Principle</i>, Richard Wiseman</li>
+    <li><i>Drinking: A Love Story</i>, Caroline Knapp</li>
+    <li><i>How to Win Friends and Influence People</i>, Dale Carnegie</li>
+    <li><i>The Brothers Karamazov</i>, Fyodor Dostoevsky</li>
+    <li><i>The Way of a Pilgrim</i>, anonymous</li>
+    <li><i>Autobiography of a Yogi</i>, Paramahansa Yogananda</li>
+    <li><i>Who Really Cares</i>, Arthur Brooks</li>
+   </ul>
+   <h4>Researchers he draws on</h4>
+   <ul>
+    <li>Martin Seligman, Richard Davidson, Daniel Kahneman and Angus Deaton</li>
+    <li>Arthur Aron, Dan Gilbert, Brad Wilcox, Iain McGilchrist</li>
+    <li>William James, Søren Kierkegaard, James Fowler</li>
+   </ul>
+  </div>
+ </div>
+</footer>
+</body>
+</html>
