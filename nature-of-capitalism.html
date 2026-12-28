@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The nature of capitalism</title>
+<meta name="claude:search" content="Study notes on Yaron Brook's eight-lecture course The Nature of Capitalism: the Enlightenment roots of capitalism and individual rights; the Great Enrichment in Britain and America; why free countries thrive, from Korea and Germany to China, Hong Kong, Venezuela, Chile and Sweden; how entrepreneurs, capital, profit and prices work; why central planning and mixed economies fail; replies to common objections; the moral conflict between self-interest and altruism; and Ayn Rand's case for rational self-interest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6f2,#0e141b);--ink:light-dark(#16202a,#e9eef3);--soft:light-dark(#56606b,#9fabb8);
+--card:light-dark(#fff,#16202b);--line:light-dark(#e1ded6,#26323f);--panel:light-dark(#efede6,#121a23);
+--night:#0f1822;--gold:#ff8a4c;--c:var(--gold)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em;letter-spacing:-.015em}
+h1{font-size:clamp(44px,6.4vw,80px)}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:17px;line-height:1.3;margin:0 0 6px;font-weight:700}
+p{margin:0 0 1em;max-width:70ch}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.band{padding-block:clamp(44px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+.alt{background:var(--panel)}
+.lede{font-size:19px;color:var(--soft)}
+.c1{--c:light-dark(#c4561f,#ff8a4c)}.c2{--c:light-dark(#9a6a08,#e8b64a)}.c3{--c:light-dark(#2f7a4f,#6fd39a)}.c4{--c:light-dark(#2b67b0,#82b4ff)}
+.c5{--c:light-dark(#8a4cc0,#c49bff)}.c6{--c:light-dark(#b3324f,#ff8aa3)}.c7{--c:light-dark(#1d7c86,#64d2db)}.c8{--c:light-dark(#a8521a,#f5a061)}
+
+/* hero */
+header{background:var(--night);color:#f1f5f8}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+header .src{color:#97a6b5;font-size:15px;margin-bottom:16px}
+header .big{font-size:20px;line-height:1.55;color:#dfe7ee;max-width:38ch}
+header .big b{color:var(--gold);font-weight:600}
+header svg{width:100%;max-width:440px;height:auto;display:block;margin:auto}
+@media(max-width:820px){header .wrap{grid-template-columns:1fr}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-inline:max(5vw,16px);max-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;display:flex;align-items:center;gap:6px;min-height:52px;padding:0 12px;text-decoration:none;font-size:15px;color:var(--soft);white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a i{font-style:normal;font-weight:700;color:var(--c)}
+
+/* overview */
+.eight{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.eight li{border-bottom:1px solid var(--line)}
+.eight a{display:grid;grid-template-columns:44px minmax(0,15em) minmax(0,1fr);gap:16px;align-items:baseline;padding:16px 4px;text-decoration:none;min-height:44px}
+.eight a:hover b{text-decoration:underline}
+.eight .n{font:600 26px/1 'DM Serif Display',serif;color:var(--c)}
+.eight b{font-weight:700}
+.eight span{color:var(--soft)}
+@media(max-width:700px){.eight a{grid-template-columns:36px minmax(0,1fr);gap:4px 12px}.eight .n{grid-row:span 2}.eight b,.eight span:not(.n){grid-column:2}.eight .n{grid-column:1}}
+.def{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:34px}
+.def div{border-radius:16px;padding:20px;background:var(--card);border:1px solid var(--line)}
+.def b{display:block;font:600 24px/1.2 'DM Serif Display',serif;margin-bottom:4px}
+.def p{margin:0;color:var(--soft);font-size:16px}
+
+/* lecture */
+.lec .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:10px}
+.lec h2{max-width:20ch}
+.essay{font:400 clamp(19px,1.9vw,21px)/1.65 'Source Serif 4',Georgia,serif;max-width:60ch;padding-left:20px;border-left:3px solid var(--c);margin:18px 0 34px}
+.story{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:0 0 30px}
+.story .q{font:600 64px/0.8 'DM Serif Display',serif;color:var(--c)}
+.story h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:700}
+.story p{margin:0;font-size:17px}
+.story p+p{margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.g4{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;border-top:3px solid var(--c)}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.card p+p{margin-top:8px}
+.sub{font:600 13px/1 'IBM Plex Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:38px 0 14px}
+.does{margin-top:30px;border-radius:20px;padding:24px 26px;background:color-mix(in oklab,var(--c) 11%,var(--card));border:1px solid color-mix(in oklab,var(--c) 30%,var(--line))}
+.does h3{color:var(--c);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.does ul{margin:0;padding-left:20px}
+.does li{margin:0 0 8px;max-width:75ch}
+.does li:last-child{margin:0}
+
+/* visuals */
+.vis{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:0 0 30px}
+.vis h3{margin-bottom:14px}
+.vis .note{font-size:14px;color:var(--soft);margin:12px 0 0}
+.formula{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;font:400 clamp(22px,2.6vw,30px)/1.2 'DM Serif Display',serif}
+.formula .frac{display:inline-grid;text-align:center}
+.formula .frac span:first-child{border-bottom:2px solid var(--c);padding:0 8px 2px}
+.formula em{color:var(--c);font-style:normal}
+.bar{display:flex;height:46px;border-radius:12px;overflow:hidden;font-size:14px;font-weight:700}
+.bar div{display:flex;align-items:center;justify-content:center;padding:0 8px;text-align:center;line-height:1.15;color:#fff}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative}
+.chain div{border-radius:14px;padding:16px;background:var(--panel);border:1px solid var(--line)}
+.chain b{display:block;color:var(--c);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.chain strong{display:block;font:600 21px/1.2 'DM Serif Display',serif;margin:4px 0}
+.chain span{font-size:15px;color:var(--soft)}
+@media(max-width:700px){.chain{grid-template-columns:1fr}}
+.emo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.emo div{border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:var(--panel)}
+.emo div.pos{border-left:4px solid #2f9a68}.emo div.neg{border-left:4px solid #c4472f}
+.emo b{display:block}
+.emo span{font-size:14px;color:var(--soft)}
+.quad{display:grid;grid-template-columns:28px repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,auto) 28px;gap:10px}
+.quad .q{border-radius:16px;padding:18px;border:1px solid var(--line);background:var(--panel)}
+.quad .q b{display:block;font:600 22px/1.2 'DM Serif Display',serif;color:var(--c)}
+.quad .q i{display:block;font-style:normal;font-size:13px;color:var(--soft);margin:2px 0 8px;font-weight:600}
+.quad .q span{display:block;font-size:15px}
+.quad .q span+span{color:var(--soft);margin-top:6px}
+.quad .ax{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;justify-content:center}
+.quad .ay{writing-mode:vertical-rl;transform:rotate(180deg);grid-row:1/3}
+.quad .axx{grid-column:2/4}
+@media(max-width:640px){.quad{grid-template-columns:1fr;grid-template-rows:none}.quad .ax{display:none}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps div{border-radius:14px;padding:16px;background:var(--panel);border:1px solid var(--line);position:relative}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:14px;margin-bottom:10px}
+.steps b{display:block;font:600 19px/1.2 'DM Serif Display',serif}
+.steps span{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.steps{grid-template-columns:1fr}}
+.pbf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 20px/1.2 'DM Serif Display',serif}
+.pbf span{padding:8px 16px;border-radius:999px;background:color-mix(in oklab,var(--c) 14%,var(--card));border:1px solid color-mix(in oklab,var(--c) 35%,var(--line))}
+.pbf .arr{background:none;border:0;padding:0;color:var(--soft)}
+.pbf small{font:400 14px 'IBM Plex Sans',sans-serif;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.stats div{border-radius:16px;padding:18px;background:var(--panel);border:1px solid var(--line)}
+.stats b{display:block;font:600 40px/1 'DM Serif Display',serif;color:var(--c);margin-bottom:6px}
+.stats span{font-size:15px;color:var(--soft)}
+.idols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.idols div{border-radius:16px;padding:18px;background:var(--panel);border:1px solid var(--line);text-align:center}
+.idols b{display:block;font:600 24px/1.2 'DM Serif Display',serif}
+.idols span{font-size:14px;color:var(--soft)}
+@media(max-width:700px){.idols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.money{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.money li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.money li b{font:600 19px/1.2 'DM Serif Display',serif}
+.money li span{font-size:15px;color:var(--soft)}
+.money li.no{opacity:.75;border-style:dashed}
+.money li.no b{text-decoration:line-through;text-decoration-color:var(--c)}
+@media(max-width:520px){.money li{grid-template-columns:1fr;gap:2px}}
+.hemi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hemi div{border-radius:16px;padding:20px;border:1px solid var(--line);background:var(--panel)}
+.hemi div:last-child{background:color-mix(in oklab,var(--c) 12%,var(--card));border-color:color-mix(in oklab,var(--c) 35%,var(--line))}
+.hemi b{display:block;font:600 22px/1.2 'DM Serif Display',serif;margin-bottom:6px}
+.hemi i{display:block;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.hemi span{display:block;font-size:15px}
+.hemi span+span{color:var(--soft);margin-top:6px}
+@media(max-width:600px){.hemi{grid-template-columns:1fr}}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.times div{border-radius:14px;padding:16px;background:var(--panel);border:1px solid var(--line)}
+.times b{display:block;font:600 19px/1.2 'DM Serif Display',serif;margin-bottom:4px}
+.times span{font-size:14px;color:var(--soft)}
+.life{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.life div{padding:16px;background:var(--panel)}
+.life div+div{border-left:1px solid var(--line)}
+.life i{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--c)}
+.life b{display:block;font:600 19px/1.2 'DM Serif Display',serif;margin:4px 0}
+.life span{font-size:14px;color:var(--soft)}
+.life div:nth-child(1){background:color-mix(in oklab,var(--c) 5%,var(--panel))}
+.life div:nth-child(2){background:color-mix(in oklab,var(--c) 10%,var(--panel))}
+.life div:nth-child(3){background:color-mix(in oklab,var(--c) 16%,var(--panel))}
+.life div:nth-child(4){background:color-mix(in oklab,var(--c) 24%,var(--panel))}
+@media(max-width:700px){.life{grid-template-columns:repeat(2,minmax(0,1fr))}.life div:nth-child(3){border-left:0}.life div:nth-child(n+3){border-top:1px solid var(--line)}}
+.formulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.formulas div{border-radius:18px;padding:22px;border:1px solid var(--line)}
+.formulas div:first-child{background:var(--panel);border-style:dashed}
+.formulas div:last-child{background:color-mix(in oklab,var(--c) 14%,var(--card));border-color:color-mix(in oklab,var(--c) 40%,var(--line))}
+.formulas i{display:block;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.formulas b{display:block;font:400 clamp(24px,2.6vw,30px)/1.3 'DM Serif Display',serif}
+.formulas div:first-child b{color:var(--soft)}
+@media(max-width:600px){.formulas{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--night);color:#dfe7ee}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px}
+footer p{color:#c3ced8}
+footer .big{font:400 clamp(20px,2vw,22px)/1.6 'Source Serif 4',serif;color:#f1f5f8}
+footer b{color:#fff;font-weight:600}
+footer h4{font:600 20px 'DM Serif Display',serif;color:var(--gold);margin:0 0 12px}
+footer ul{margin:0 0 26px;padding-left:18px;color:#c3ced8;font-size:15px}
+footer li{margin-bottom:6px}
+footer .fine{font-size:13px;color:#8796a6;margin-top:26px}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr}}
+
+/* capitalism extras */
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.pair div{padding:16px 18px;background:var(--panel)}
+.pair div:last-child{background:color-mix(in oklab,var(--c) 13%,var(--card))}
+.pair i{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.pair div:last-child i{color:var(--c)}
+.pair b{display:block;font:400 21px/1.2 'DM Serif Display',serif;margin:4px 0 6px}
+.pair span{display:block;font-size:14px;color:var(--soft)}
+@media(max-width:420px){.pair{grid-template-columns:1fr}}
+.obj{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:o}
+.obj li{display:grid;grid-template-columns:44px minmax(0,13em) minmax(0,1fr);gap:16px;align-items:baseline;padding:16px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.obj li::before{counter-increment:o;content:counter(o);font:400 26px/1 'DM Serif Display',serif;color:var(--c)}
+.obj b{font:400 21px/1.25 'DM Serif Display',serif}
+.obj span{font-size:15px;color:var(--soft)}
+@media(max-width:700px){.obj li{grid-template-columns:32px minmax(0,1fr);gap:4px 12px}.obj li::before{grid-row:span 2}.obj b,.obj span{grid-column:2}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.three div{border-radius:16px;padding:20px;border:1px solid var(--line);background:var(--panel)}
+.three div.yes{background:color-mix(in oklab,var(--c) 14%,var(--card));border-color:color-mix(in oklab,var(--c) 40%,var(--line))}
+.three i{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.three div.yes i{color:var(--c)}
+.three b{display:block;font:400 23px/1.2 'DM Serif Display',serif;margin-bottom:6px}
+.three span{display:block;font-size:15px;color:var(--soft)}
+.three div.no b{text-decoration:line-through;text-decoration-color:var(--c);text-decoration-thickness:2px}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+.quote{font:400 clamp(20px,2.1vw,24px)/1.5 'Source Serif 4',serif;margin:0;padding:0}
+.quote+.note{margin-top:14px}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div>
+   <div class="src">Study notes from Yaron Brook's eight-lecture course “The Nature of Capitalism”</div>
+   <h1>The nature of capitalism</h1>
+   <p class="big">For most of history almost nothing changed. Then, around <b>1776</b>, people became free to think, produce and trade without asking permission, and within a few lifetimes we became <b>rich</b>. Brook's case is that capitalism is simply <b>freedom</b>, that it works, and that it is resisted not for its results but for its morals.</p>
+  </div>
+  <figure style="margin:0">
+   <svg viewBox="0 0 440 320" role="img" aria-labelledby="hs-t">
+    <title id="hs-t">A schematic line of income per person over two thousand years: flat for almost all of it, then rising steeply after 1776.</title>
+    <line x1="40" y1="270" x2="420" y2="270" stroke="#3a4a5a" stroke-width="1.5"/>
+    <line x1="40" y1="30" x2="40" y2="270" stroke="#3a4a5a" stroke-width="1.5"/>
+    <path d="M40 262 L300 259 L330 255 C350 250 360 236 372 210 C385 180 396 120 410 40" fill="none" stroke="#ff8a4c" stroke-width="4" stroke-linecap="round"/>
+    <line x1="333" y1="270" x2="333" y2="60" stroke="#ff8a4c" stroke-width="1" stroke-dasharray="4 5" opacity=".6"/>
+    <text x="333" y="52" fill="#ffb48a" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle">1776</text>
+    <text x="40" y="290" fill="#97a6b5" font-family="IBM Plex Sans,sans-serif" font-size="13">Year 1</text>
+    <text x="230" y="290" fill="#97a6b5" font-family="IBM Plex Sans,sans-serif" font-size="13" text-anchor="middle">1500</text>
+    <text x="410" y="290" fill="#97a6b5" font-family="IBM Plex Sans,sans-serif" font-size="13" text-anchor="end">Today</text>
+    <text x="150" y="245" fill="#c3ced8" font-family="DM Serif Display,serif" font-size="19" text-anchor="middle">almost no change</text>
+    <text x="390" y="110" fill="#f1f5f8" font-family="DM Serif Display,serif" font-size="19" text-anchor="end">the Great</text>
+    <text x="390" y="132" fill="#f1f5f8" font-family="DM Serif Display,serif" font-size="19" text-anchor="end">Enrichment</text>
+    <text x="30" y="150" fill="#97a6b5" font-family="IBM Plex Sans,sans-serif" font-size="12" text-anchor="middle" transform="rotate(-90 30 150)">income per person</text>
+   </svg>
+   <figcaption style="text-align:center;color:#97a6b5;font-size:13px;margin-top:6px">The shape, not to scale. Deirdre McCloskey's name for it: the Great Enrichment.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap">
+ <a href="#overview">Overview</a>
+ <a href="#l1" class="c1"><i>1</i> The case</a>
+ <a href="#l2" class="c2"><i>2</i> Prosperity</a>
+ <a href="#l3" class="c3"><i>3</i> Nations</a>
+ <a href="#l4" class="c4"><i>4</i> Mechanism</a>
+ <a href="#l5" class="c5"><i>5</i> Control</a>
+ <a href="#l6" class="c6"><i>6</i> Objections</a>
+ <a href="#l7" class="c7"><i>7</i> Morality</a>
+ <a href="#l8" class="c8"><i>8</i> Freedom</a>
+ <a href="#takeaway">Takeaway</a>
+</div></nav>
+
+<!-- overview -->
+<section class="band" id="overview">
+ <div class="wrap">
+  <h2>The course in eight lines</h2>
+  <p class="lede">What capitalism is, what it did, how it works, why people object, and why Brook thinks the real fight is about morality.</p>
+  <ol class="eight">
+   <li class="c1"><a href="#l1"><span class="n">1</span><b>The case for capitalism</b><span>Capitalism isn't a plan. It's what happens when the Enlightenment's ideas of reason and individual rights leave people free.</span></a></li>
+   <li class="c2"><a href="#l2"><span class="n">2</span><b>From poverty to prosperity</b><span>Judge a system by individual flourishing. By that yardstick, Britain and America after 1776 changed everything.</span></a></li>
+   <li class="c3"><a href="#l3"><span class="n">3</span><b>Why some nations thrive</b><span>Not resources, size or plunder. The freer the country, the richer it gets, and the reverse.</span></a></li>
+   <li class="c4"><a href="#l4"><span class="n">4</span><b>The mechanism of capitalism</b><span>Ideas, capital, profit and loss, and prices quietly coordinate billions of people with no one in charge.</span></a></li>
+   <li class="c5"><a href="#l5"><span class="n">5</span><b>Economic freedom or control?</b><span>Planners can't know your values. Even “a little” control distorts markets and breeds crises and cronyism.</span></a></li>
+   <li class="c6"><a href="#l6"><span class="n">6</span><b>Challenging common objections</b><span>Poverty, exploitation, inequality, monopoly, booms, cronyism, war: in his view none of them holds up.</span></a></li>
+   <li class="c7"><a href="#l7"><span class="n">7</span><b>The moral conflict</b><span>Capitalism runs on self-interest, and we're taught that self-interest is wrong. Morality wins that clash.</span></a></li>
+   <li class="c8"><a href="#l8"><span class="n">8</span><b>The freedom to prosper</b><span>Rational self-interest, meaning reason, production and fair trade, is moral, and capitalism is its system.</span></a></li>
+  </ol>
+  <div class="def">
+   <div><b>A system of freedom</b><p>His working definition, from Ayn Rand: a social system based on individual rights, including property rights, in which all property is privately owned.</p></div>
+   <div><b>Force is the enemy</b><p>Government protects you from force and fraud and otherwise leaves you alone. Everything else grows on its own.</p></div>
+   <div><b>The yardstick</b><p>Not equality, not “the common good”, but whether individual people can live long, healthy, chosen, flourishing lives.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 1 -->
+<section class="band alt lec c1" id="l1">
+ <div class="wrap">
+  <span class="tag">Lecture 1</span>
+  <h2>The case for capitalism</h2>
+  <p class="essay">For tens of thousands of years a person died owning roughly what they were born to, in the village they were born in, doing their father's work. Then, in the space of a few generations, ordinary people gained running water, electric light, travel and long lives. Brook's answer to what happened is not a technology but an idea: that each person can reason, discover truth and run their own life, and so has a right to be left free to do it. Capitalism is simply what grows when that idea is protected by law. Nobody designed it, and almost nobody has thanked it.</p>
+
+  <div class="story">
+   <div class="q" aria-hidden="true">“</div>
+   <div>
+    <h3>Thirty thousand feet</h3>
+    <p>Flying in to tape the course, Brook sat with Wi-Fi, a laptop and a word processor, emailing people around the world from the sky. His ancestors crossed oceans by sailboat and prairies by horse, for months, knowing they'd never see their families again. We take the plane, the phone and the laptop for granted, he says, and we're surrounded by miracles we never notice.</p>
+   </div>
+  </div>
+
+  <div class="vis">
+   <h3>1776: three things happen at once, and growth follows</h3>
+   <div class="steps">
+    <div><b>The steam engine goes to work</b><span>Invented decades earlier to pump water from mines, it now runs factories.</span></div>
+    <div><b>The Wealth of Nations</b><span>Adam Smith makes the first full case for free markets, trade and the division of labour.</span></div>
+    <div><b>America is founded</b><span>The first country built on individual rights: life, liberty and the pursuit of happiness.</span></div>
+    <div><b>Growth takes off</b><span>About 150 years of unprecedented growth in Britain and America, until 1914.</span></div>
+   </div>
+   <p class="note">Asia goes through the same takeoff 150 to 170 years later, in Japan, the “Asian Tigers” and parts of China.</p>
+  </div>
+
+  <div class="grid">
+   <div class="card"><h3>Richest era, gloomiest mood</h3><p>Income has risen roughly 300-fold in 250 years, and the poorest today have things no king had. Yet “life sucks” is the motto of the age, and capitalism is hated even by people who claim to want to “save” it.</p></div>
+   <div class="card"><h3>Why the West, not China?</h3><p>Ideas. The Greeks discovered reason; it went missing for about a thousand years; the Renaissance revived it; and with Newton, truth became something any individual could find, not something handed down by kings and priests.</p></div>
+   <div class="card"><h3>We're a feeble animal</h3><p>No claws, no fangs, can't outrun a bison. Yet bison burgers are everywhere and the saber-toothed tiger is in a museum. Our only tool is the mind, and the mind needs freedom.</p></div>
+   <div class="card"><h3>No choices at all</h3><p>A blacksmith's son was a blacksmith. Leonardo da Vinci became a renaissance man only because, as an illegitimate son, he was barred from his father's guild. Marriages were arranged too.</p></div>
+   <div class="card"><h3>What Braveheart got wrong</h3><p>The Scots shouted “Freedom!” but wanted a Scottish king instead of an English one. That's tribalism. Real freedom, the Enlightenment kind, means no king telling you how to live.</p></div>
+   <div class="card"><h3>Equal in rights, not results</h3><p>“All men are created equal” meant equal before the law, where an aristocrat and a peasant get the same sentence. The truly radical part was a right to pursue your own happiness.</p></div>
+   <div class="card"><h3>Named by its enemies</h3><p>Early socialists saw only “capital” piling up, not freedom, so they called it capitalism. Even Marx marvelled that it had built more in under a century than all earlier generations combined.</p></div>
+   <div class="card"><h3>We've never had the pure thing</h3><p>Every era has mixed freedom with force. Wherever freedom was allowed, people flourished. History measures degrees of capitalism, not the real thing.</p></div>
+   <div class="card"><h3>Gold doesn't make you rich</h3><p>Spain shipped home gold from the New World. More money chasing the same goods just raises prices. Only more and better goods make people richer.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="band lec c2" id="l2">
+ <div class="wrap">
+  <span class="tag">Lecture 2</span>
+  <h2>From poverty to prosperity</h2>
+  <p class="essay">Before you can call an era good or bad you need a yardstick. If it's equality, the year 1700 wins: everyone was equally poor, cold and short-lived. Brook's yardstick is individual flourishing: how long people live, how healthy they are, what they can afford, what work they can choose, and how much of their lives is left over for themselves. Measured that way, the industrial revolution was not the dark age of Dickens's novels. It was the great escape from Hobbes's world of lives that were “solitary, poor, nasty, brutish and short”.</p>
+
+  <div class="vis">
+   <h3>Britain in the first decades of industry</h3>
+   <div class="stats">
+    <div><b>24×</b><span>Cotton output in under 20 years: half a million pounds (1765) to 12 million (1784).</span></div>
+    <div><b>−99%</b><span>Fall in the price of cotton cloth by 1812. The poor gained most: clothes they could wash and replace.</span></div>
+    <div><b>2× then 2×</b><span>Real income doubled from 1800 to 1850, then doubled again by 1900, after a thousand years of almost nothing.</span></div>
+    <div><b>34 → 60</b><span>Life expectancy in England, from 1761 to the early 1900s.</span></div>
+   </div>
+   <p class="note">Also: power looms rose from 2,400 (1813) to 100,000 (1833); savings in banks went from almost nothing to £30 million by 1850; town dwellers went from 13% to 45% of the population.</p>
+  </div>
+
+  <div class="story">
+   <div class="q" aria-hidden="true">“</div>
+   <div>
+    <h3>“I had one two weeks ago”</h3>
+    <p>In <i>Shogun</i>, a British sailor lands in Japan, where people bathe every day. Offered a bath, he's baffled: he had one two weeks ago. That was normal in Europe, and so was constant illness. Soap, shampoo, toothpaste, mouthwash, clean water pipes and the washing machine all arrived with industry. Brook washed clothes by hand in a bathtub in his first year of marriage, and he remembers it as no fun at all.</p>
+   </div>
+  </div>
+
+  <div class="grid">
+   <div class="card"><h3>The world before</h3><p>A day's wage bought less bread than you needed. Apprentices worked seven years unpaid. Paris had 21 plagues in 300 years; today it has none. Pre-industrial Europe was poorer than Africa is now.</p></div>
+   <div class="card"><h3>No freedom to think</h3><p>Bruno was burned at the stake. Voltaire fled to Switzerland, Diderot went to jail and Locke escaped to Amsterdam. Today a platform can delete your account, but it can't burn you.</p></div>
+   <div class="card"><h3>Child labour, in context</h3><p>Children always worked, on farms. Factories paid more for fewer hours. Child labour disappears once average income reaches about $12,000, with or without laws, because parents keep children home when they can afford to.</p></div>
+   <div class="card"><h3>People voted with their feet</h3><p>They moved to cities because life there was better. They ate meat for the first time, and for the first time they had savings in a bank.</p></div>
+   <div class="card"><h3>Freedom for women</h3><p>Before, almost no woman had schooling or a career. Machines like the washing machine freed hours, and the idea that individuals choose their own lives spread to women.</p></div>
+   <div class="card"><h3>Air conditioning built cities</h3><p>Las Vegas, Houston, Atlanta and modern Miami barely exist without it. Huge parts of the planet became livable.</p></div>
+   <div class="card"><h3>America: Britain on steroids</h3><p>Except for the slave South. 93% of important patents from 1790 to the Civil War came from the North, which held 70% of the nation's wealth. Slavery is the opposite of capitalism, and it kept the South poor.</p></div>
+   <div class="card"><h3>“Walking workshops”</h3><p>Visitors said every American workman was “devising some new thing”. The 1850s alone saw 659 farm inventions. Then came the telegraph, electric light, the telephone, cars and flight.</p></div>
+   <div class="card"><h3>The builders</h3><p>Called robber barons, but they built the country. J.J. Hill built the only transcontinental railroad with no subsidies and turned Seattle from a village into a port.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="band alt lec c3" id="l3">
+ <div class="wrap">
+  <span class="tag">Lecture 3</span>
+  <h2>Why some nations thrive</h2>
+  <p class="essay">The usual explanations for America's wealth don't survive a comparison. Russia had more resources, Canada more land, and the old empires more conquest. Oil, Brook notes, wasn't even a resource until entrepreneurs worked out what to do with the black gunk that ruined farmland. What sets countries apart is how free their people are to think and act. Run the experiment by splitting one people in two, as Korea, Germany and China were split, and the results come out the same way every time.</p>
+
+  <div class="vis">
+   <h3>Same people, different freedom</h3>
+   <div class="pairs">
+    <div class="pair"><div><i>North Korea</i><b>Dark at night</b><span>Richer in 1953, with the natural resources. Now famines and nothing to sell but weapons.</span></div><div><i>South Korea</i><b>Samsung, Hyundai, LG</b><span>No resources, yet one of the richest countries in the world.</span></div></div>
+    <div class="pair"><div><i>East Germany</i><b>Stripped and planned</b><span>Had more industry in 1945. Factories shipped to Russia; far behind by 1989.</span></div><div><i>West Germany</i><b>Prices freed overnight</b><span>Its finance minister ended price controls against American wishes, and recovery followed.</span></div></div>
+    <div class="pair"><div><i>Venezuela</i><b>Richest to poorest</b><span>Top of Latin America in the 1950s and more oil than Saudi Arabia. Socialism made it the poorest.</span></div><div><i>Chile</i><b>Poorest to richest</b><span>Embraced free markets, “unfortunately under a dictator”, and the gains have lasted.</span></div></div>
+    <div class="pair"><div><i>Mao's China</i><b>$228 per person</b><span>Collective farms and quotas. The famine of 1958–62 killed some 50 million people.</span></div><div><i>Deng's free zones</i><b>About $12,000</b><span>Sixty times richer in 40 years, almost all of it from the private sector.</span></div></div>
+   </div>
+  </div>
+
+  <div class="story">
+   <div class="q" aria-hidden="true">“</div>
+   <div>
+    <h3>Twenty-four hours in Shanghai</h3>
+    <p>Booked to teach business ethics in southern China in the mid-2000s, Brook didn't want to visit a communist country at all. A friend insisted: even 24 hours in Shanghai. He found skyscrapers, Louis Vuitton billboards that made Times Square look puny, and an energy in the streets he'd never felt anywhere. “Communist, it's not.”</p>
+    <p>The story behind it began in Shenzhen. Young people were swimming the bay to reach Hong Kong, and officials wanted a fence. Deng had a different idea: copy Hong Kong here, so people want to stay. A small town became a city of 12 to 15 million.</p>
+   </div>
+  </div>
+
+  <div class="grid">
+   <div class="card"><h3>1914, the turn</h3><p>America got a central bank and a federal income tax in the same year. The top rate was sold as 7%, for the rich only. Within a few years, to pay for the war, it was over 70%.</p></div>
+   <div class="card"><h3>Why the tech giants?</h3><p>Today's famous entrepreneurs are almost all in tech, because it's the least regulated sector. Meanwhile each new generation of airliner is slower than the last, and Concorde is long gone.</p></div>
+   <div class="card"><h3>The man who refused statistics</h3><p>A postwar Hong Kong official protected property and contracts and little else. He wouldn't even collect economic statistics, so nobody could use them to start planning. Hong Kong grew from 600,000 people to 7.5 million and became richer per person than the US.</p></div>
+   <div class="card"><h3>Economic freedom needs political freedom</h3><p>People who decide for themselves at work start wanting to decide at the ballot box. So Beijing is reversing: Jack Ma vanished from view, Alibaba was broken up, and free-market think tanks were shut.</p></div>
+   <div class="card"><h3>The famine a reporter denied</h3><p>In the 1930s Moscow shipped Ukraine's grain abroad for hard currency, and millions starved. The New York Times bureau chief denied it was happening. The film <i>Mr. Jones</i> tells the story.</p></div>
+   <div class="card"><h3>Socialism, defined</h3><p>Collective ownership of the means of production, profit banned, and every decision made at the top. Brook grew up in socialist Israel, where the largest employer was the labour union. Israel boomed once it privatised.</p></div>
+  </div>
+
+  <div class="vis" style="margin-top:30px">
+   <h3>What about Sweden?</h3>
+   <div class="life">
+    <div><i>1870s</i><b>Freest in Europe</b><span>Low taxes and few rules. Grew twice as fast as Britain.</span></div>
+    <div><i>1936–1970</i><b>Welfare added</b><span>Still largely free, and still growing.</span></div>
+    <div><i>1970–1991</i><b>The socialist turn</b><span>85% tax rates and bailouts. Fell from 4th to 16th richest in the OECD.</span></div>
+    <div><i>1991 on</i><b>U-turn</b><span>Privatised, cut taxes, scrapped wealth and inheritance taxes. Growth returned.</span></div>
+   </div>
+   <p class="note">Astrid Lindgren, Pippi Longstocking's author and herself a socialist, once faced a 102% marginal tax rate. IKEA's founder left. Swedish Americans earned about $69,000 a head against $45,000 for Swedes in Sweden (2013).</p>
+  </div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="band lec c4" id="l4">
+ <div class="wrap">
+  <span class="tag">Lecture 4</span>
+  <h2>The mechanism of capitalism</h2>
+  <p class="essay">Nobody knows how to make a cup of coffee: not the grower, the trucker, the miner who dug the metal for the truck, or the chemist who made a paper cup that holds boiling water. Yet the exact pod you like is waiting for you, anywhere, at a price you'll pay. No one plans it. Ideas start it, capital funds it, profit and loss sort the useful from the wasteful, and prices carry the signals between billions of strangers. It looks like magic, Brook says, because the thinking that drives it is invisible.</p>
+
+  <div class="story">
+   <div class="q" aria-hidden="true">“</div>
+   <div>
+    <h3>The work of the devil</h3>
+    <p>Around 850 AD an Ethiopian shepherd chewed some berries and felt wonderful. He took them to the monks, who declared them the work of the devil and threw them in the fire. Out came the smell of roasting coffee, and the monks stayed up all night drinking it. New things are always the devil's work at first, Brook notes; today it's AI.</p>
+   </div>
+  </div>
+
+  <div class="vis">
+   <h3>What an entrepreneur actually does</h3>
+   <div class="steps">
+    <div><b>Has the idea</b><span>Spots a chance to create value. Every economy starts with a thought, from planting seeds to the iPhone.</span></div>
+    <div><b>Raises capital</b><span>Convinces sceptical investors, who expect about half their bets to go to zero, to wait years.</span></div>
+    <div><b>Organises</b><span>Hires, divides the labour and manages. Without this there are no jobs to do.</span></div>
+    <div><b>Faces profit or loss</b><span>Profit says value was added and funds the next step. Losses free up resources for better uses.</span></div>
+   </div>
+   <p class="note">Moderna made no profit for about ten years before its vaccine. Investors paid every scientist and cleaner in the meantime, and when profits finally came, people demanded an “excess profits” tax.</p>
+  </div>
+
+  <div class="grid">
+   <div class="card"><h3>Who's exploiting whom?</h3><p>Workers get paid from day one. The investor gets paid years later, if ever. And there is no “labour” at all until someone has an idea and someone else funds it.</p></div>
+   <div class="card"><h3>Ford's garage</h3><p>Henry Ford built his first car by hand, made it wider than the garage door, and had to tear down the garage to get it out. Two car companies failed before Ford Motor Company worked.</p></div>
+   <div class="card"><h3>Every trade is win-win</h3><p>Brook pays $1,000 for an iPhone because it's worth far more to him: maps that save lives, and bedtime stories read to his kids over video. Apple profits and he profits, and nobody was forced.</p></div>
+   <div class="card"><h3>More cooperation than competition</h3><p>An iPhone holds parts from 43 countries. Samsung, Apple's rival, sells it memory chips. In the 1990s Microsoft invested in a struggling Apple.</p></div>
+   <div class="card"><h3>Losses are healthy</h3><p>The best buggy maker in the world still had to fail once cars arrived, so its capital could move. Schumpeter called it creative destruction. Bailouts block it and keep waste alive.</p></div>
+   <div class="card"><h3>The hidden cost of a tariff</h3><p>For every steel job saved by recent US tariffs, he cites four to seven jobs lost in industries that buy steel, like cars and washing machines.</p></div>
+   <div class="card"><h3>Competition follows profit</h3><p>Big profits draw rivals, who push prices down. The system rewards long-term thinking, effort and creativity, and punishes complacency. In that sense it is a system of justice.</p></div>
+   <div class="card"><h3>Marketing is education</h3><p>You can build the best mousetrap in the world and fail if nobody hears of it. Most advertising tells you something exists that you didn't know about.</p></div>
+  </div>
+
+  <div class="vis" style="margin-top:30px">
+   <h3>Price is the language: the toilet paper test</h3>
+   <div class="hemi">
+    <div><i>What happened in 2020</i><b>Price held down</b><span>Fearing “price gouging” charges, stores kept prices flat. The first shoppers bought everything, and the next found empty shelves.</span><span>The same thing empties gas stations before hurricanes.</span></div>
+    <div><i>What a free price does</i><b>Price allowed to rise</b><span>Shoppers buy only what they need, so the shelf never empties. The higher price tells makers to produce more, and trucks bring stock from areas that aren't short.</span><span>As supply catches up, the price falls again.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="band alt lec c5" id="l5">
+ <div class="wrap">
+  <span class="tag">Lecture 5</span>
+  <h2>Economic freedom or control?</h2>
+  <p class="essay">A planner looking at an iPhone and a cheaper Android sees waste and might ban the iPhone. He has just replaced your values with his. Only you know what you value and why, and your values change as you live. That, for Brook, is why central planning can't work, and why planners always speak of “the common good”, a phrase no one can define. Nobody defends full communism any more. Instead we run mixed economies, free in most places and controlled in some, and each control creates the next problem.</p>
+
+  <div class="vis">
+   <h3>Anatomy of a shortage: baby formula, 2022</h3>
+   <div class="steps">
+    <div><b>One plant closes</b><span>After infant deaths, the FDA shut an Abbott plant making about 40% of US formula. Abbott disputed the link.</span></div>
+    <div><b>Imports are blocked</b><span>Tariffs, plus FDA rules on labels and inspections and 90 days' notice. Parents' suitcases of European formula were confiscated.</span></div>
+    <div><b>Why so few makers?</b><span>About half of all formula is bought with welfare vouchers. Makers bid to supply them at a loss, so only giants survive: three firms held 83%.</span></div>
+    <div><b>Empty shelves</b><span>Imports were allowed for a few months. If that's safe for months, he asks, why not forever?</span></div>
+   </div>
+  </div>
+
+  <div class="grid">
+   <div class="card"><h3>What is “the common good”?</h3><p>Ask and you'll get a blank stare. You can't add up people's happiness. The phrase lets planners justify hurting some people for others, just as Plato's philosopher-kings once claimed to know best.</p></div>
+   <div class="card"><h3>Without the FDA, who keeps food safe?</h3><p>You can't make money by killing your customers. McDonald's and supermarket chains already send their own inspectors. Private rating agencies would emerge if the FDA didn't crowd them out.</p></div>
+   <div class="card"><h3>Picking winners</h3><p>The CHIPS Act gave $52 billion to Intel, Micron, Samsung and TSMC. Now no investor will back a newcomer with a better idea, who would face subsidised rivals. Electric-car subsidies lock out alternatives in the same way.</p></div>
+   <div class="card"><h3>One cable to rule them all</h3><p>Europe's single-charger rule is convenient. It also means nobody will ever bother inventing a better connector.</p></div>
+   <div class="card"><h3>The one price that is fully planned</h3><p>Interest rates are set by a dozen people around a table, and they feed into every other price. When the central bank errs, everyone suffers at once.</p></div>
+   <div class="card"><h3>The Depression, retold</h3><p>He says the Fed's errors, then Hoover's doubled income tax and huge tariffs, turned a recession into a depression. Under FDR, unemployment in 1938 was about where it was in 1933.</p></div>
+   <div class="card"><h3>No billboards for schools</h3><p>Steve Jobs asked why schools never advertise for your kids the way beer and shoes do. Because there's no competition. Parents spend more time choosing shoes than choosing schools.</p></div>
+   <div class="card"><h3>“A little” rights violation?</h3><p>If violating rights is wrong and central planning fails at scale, why should a little of either be fine? Who decides where, and by what standard?</p></div>
+  </div>
+
+  <div class="story" style="margin-top:30px">
+   <div class="q" aria-hidden="true">“</div>
+   <div>
+    <h3>Microsoft learns to lobby</h3>
+    <p>In the early 1990s Microsoft, then the world's most valuable company, spent nothing on lobbying. Called before Senator Orrin Hatch, its executives said they didn't need Washington: they sold great products, and they asked to be left alone. Hatch yelled at them. Months later came the antitrust suit, and eventually a court-appointed overseer working next to the CEO's office. Microsoft now spends tens of millions a year on lobbying, from a building between the White House and Congress.</p>
+   </div>
+  </div>
+
+  <div class="does">
+   <h3>What he proposes</h3>
+   <ul>
+    <li><b>Separate the state from the economy,</b> as church and state were separated. Cronyism ends when politicians have no favours to give.</li>
+    <li><b>Keep government to protecting rights:</b> courts, police and the military. No subsidies, bailouts, tariffs or antitrust.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="band lec c6" id="l6">
+ <div class="wrap">
+  <span class="tag">Lecture 6</span>
+  <h2>Challenging common objections</h2>
+  <p class="essay">Most objections to capitalism rest on one old picture of the world: that wealth is a fixed pie, so one person's gain must be another's loss. That was true when aristocrats got rich by conquest. It stopped being true when people began getting rich by making things others wanted to buy. Brook goes through the charges one by one and finds the same thing each time. The problem is either an absence of capitalism, or a feature of government power that gets blamed on markets.</p>
+
+  <div class="vis">
+   <h3>Seven charges and his replies</h3>
+   <ol class="obj">
+    <li><b>It causes poverty</b><span>Poverty is the starting point. About 95% of people lived in extreme poverty 250 years ago, around 30% a few decades ago, and about 8% now. Where poverty remains, as in the Congo's gang-run mines or North Korea, there's no capitalism.</span></li>
+    <li><b>It exploits workers</b><span>Marx counted only muscle. The idea, the organisation and the capital are what make labour productive. Rand turned Marx's pyramid upside down: everyone benefits from the few at the top.</span></li>
+    <li><b>It creates inequality</b><span>True, so what? Bezos got rich because millions use Amazon. On each sale, Amazon's margin is tiny and the buyer's gain is large. Only force could make us all equal.</span></li>
+    <li><b>It breeds monopolies</b><span>Standard Oil held 93% of refining and cut prices every year. Real monopolies are created by the state, like the post office's control of first-class mail.</span></li>
+    <li><b>It's unstable</b><span>Industries boom and bust, but economy-wide crashes come from central banks and policy. Even so, cycles with growth beat stable poverty.</span></li>
+    <li><b>It breeds cronyism</b><span>Cronyism comes from politicians' power. Steel tariffs led to Chinese tariffs on soybeans, which led to subsidies for farmers, and so on endlessly.</span></li>
+    <li><b>It causes war</b><span>War is lose-lose and trade is win-win. The freest, most trading eras, 1815–1914 and the decades after 1950, were the most peaceful.</span></li>
+   </ol>
+  </div>
+
+  <div class="grid">
+   <div class="card"><h3>The power of 1%</h3><p>Had US growth run one point lower each year for a century, America would be poorer than Mexico today. At 5–6% growth, there would be no poor Americans within a couple of decades.</p></div>
+   <div class="card"><h3>There is no pie</h3><p>Each of us bakes our own pie, and trade makes both pies bigger. “The economy's pie” is just economists adding them up.</p></div>
+   <div class="card"><h3>Rockefeller saved the whales</h3><p>Cheap kerosene undercut whale oil and killed the whaling trade. Then Edison's electric light took Rockefeller's lighting market, a turn no regulator could have predicted.</p></div>
+   <div class="card"><h3>Slavery ended with capitalism</h3><p>Slavery is as old as civilisation. It largely vanished in the most capitalist century, the nineteenth, because it denies that you own yourself.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="band alt lec c7" id="l7">
+ <div class="wrap">
+  <span class="tag">Lecture 7</span>
+  <h2>The moral conflict</h2>
+  <p class="essay">If capitalism works and the objections fail, why does the world keep turning away from it? Brook's answer is that the argument was never really about economics. Capitalism is the system of self-interest: producers make things to profit and because they love the work, and shoppers buy to improve their own lives. Yet from childhood we're taught that goodness means selflessness, putting yourself last. When an economic system clashes with what people believe is good, morality wins every time. So we tolerate capitalism, feel guilty about it, and keep reining it in.</p>
+
+  <div class="vis">
+   <h3>Who gets the moral credit?</h3>
+   <div class="hemi">
+    <div><i>The businessman</i><b>Bill Gates at Microsoft</b><span>Became a billionaire by making billions of people's lives a little better, sale after sale. Treated as a villain.</span><span>His reputation rose only when he started giving the money away.</span></div>
+    <div><i>The saint</i><b>Mother Teresa</b><span>Helped thousands, and suffered in doing it. Revered.</span><span>The difference isn't how many people were helped. It's who sacrificed.</span></div>
+   </div>
+   <p class="note">The lesson Brook draws: our morality isn't really about helping others. It's about self-sacrifice. We hold it as an ideal we don't live by, and the gap produces guilt.</p>
+  </div>
+
+  <div class="story">
+   <div class="q" aria-hidden="true">“</div>
+   <div>
+    <h3>One minute for business, nine for charity</h3>
+    <p>At a lifetime achievement dinner for business owners in Charleston, each introduction spent about a minute on the honourees' businesses and nine on their charity work. Brook was the next speaker, and he told them they should be ashamed. They had done far more good, for themselves, their families and their towns, by building companies and jobs than by any donation.</p>
+   </div>
+  </div>
+
+  <div class="grid">
+   <div class="card"><h3>Why Jobs made the iPod</h3><p>“We made the iPod for ourselves. When you're doing something for yourself or your best friend or family, you're not going to cheese out.”</p></div>
+   <div class="card"><h3>Nobody shops for humanity</h3><p>Brook joked that he bought an iPhone in 2008 “to help the economy”. Nobody shops for the sake of jobs. Even gifts are for people we care about.</p></div>
+   <div class="card"><h3>Sacrifice is not investment</h3><p>An investment gives up something now for more later. A sacrifice gives up more for less, or nothing. Staying home with a sick child instead of seeing a film isn't a sacrifice either; it's choosing what you value more.</p></div>
+   <div class="card"><h3>The trouble with profit</h3><p>Muhammad Yunus pioneered microloans as a nonprofit. For-profit lenders later reached more people, and Yunus objected that an IPO “gives a wrong message”. Jobs, not charity, end poverty.</p></div>
+   <div class="card"><h3>Guilt builds the welfare state</h3><p>Taxes are offered as a way to relieve guilt. When California voted on a 13.3% top tax rate, the richest counties voted yes. Leaving welfare for work can mean losing about 80% of each extra dollar.</p></div>
+   <div class="card"><h3>Distrust builds the regulators</h3><p>If self-interest means cheating, every CEO is a suspect. In 1907 J.P. Morgan locked bankers in a room until they ended a panic. We replaced him with a central bank, trusted because its chair gets no bonus.</p></div>
+  </div>
+
+  <div class="vis" style="margin-top:30px">
+   <h3>The second root: who can know the truth?</h3>
+   <div class="hemi">
+    <div><i>Plato</i><b>Shadows in a cave</b><span>Most people see only shadows of the truth. A few philosophers step outside and must guide everyone else, even choosing their spouses and careers.</span><span>The view behind every planner and expert who “knows better”.</span></div>
+    <div><i>Aristotle and the Enlightenment</i><b>Everyone can reason</b><span>Anyone can observe the world and work things out, so anyone can run their own life.</span><span>The view behind capitalism.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="band lec c8" id="l8">
+ <div class="wrap">
+  <span class="tag">Lecture 8</span>
+  <h2>The freedom to prosper</h2>
+  <p class="essay">Our culture files Bernie Madoff and Steve Jobs under the same word, “selfish”, and so it can give capitalism only two cheers: useful, but not good. Ayn Rand's challenge is to pull them apart. Real self-interest means pursuing a good life over the long run, and a fraud who lies to his family every day and ends in prison isn't doing that. He is following his impulses instead of thinking. Because our only means of survival is reason, being truly self-interested means being rational, productive, and fair in every exchange. That, Brook argues, is a morality, and capitalism is the only system built on it.</p>
+
+  <div class="story">
+   <div class="q" aria-hidden="true">“</div>
+   <div>
+    <h3>Was Madoff self-interested?</h3>
+    <p>Every Ponzi scheme collapses, so prison was predictable. Before that, Madoff lied every day to the sons who worked beside him, couldn't look people in the eye, and couldn't sleep. Regulators were warned and missed it. His own son turned him in, and later took his own life. In prison Madoff said he was happier than before he was caught. That isn't the pursuit of happiness; it's self-destruction.</p>
+   </div>
+  </div>
+
+  <div class="vis">
+   <h3>Not two options, but three</h3>
+   <div class="three">
+    <div class="no"><i>Live for others</i><b>Altruism</b><span>Self-sacrifice as the ideal. Why should another person's happiness outrank yours?</span></div>
+    <div class="no"><i>Live on impulse</i><b>Self-destruction</b><span>Lying, cheating, chasing the moment. Madoff.</span></div>
+    <div class="yes"><i>Live for yourself, rationally</i><b>Rational self-interest</b><span>Think long-term, produce, and deal with others as a trader. Jobs.</span></div>
+   </div>
+  </div>
+
+  <div class="vis">
+   <h3>The three principles, and capitalism matches each one</h3>
+   <div class="chain">
+    <div><b>Reason</b><strong>Think</strong><span>Know the facts, judge what's good for your life, and see cause and effect. Feed your mind lies and you get garbage out. This is what business does every day.</span></div>
+    <div><b>Productiveness</b><strong>Create</strong><span>Wealth doesn't fall from heaven. Asked where food comes from, schoolchildren said “the supermarket”. Making the world's goods is how we live and thrive.</span></div>
+    <div><b>Trade</b><strong>Win-win</strong><span>Give value for value, with no force. It's justice and respect for the other person's mind. Win-lose friendships and jobs don't last.</span></div>
+   </div>
+  </div>
+
+  <div class="grid">
+   <div class="card"><h3>Love is selfish</h3><p>Rand's example: tell your fiancé, the night before the wedding, “I'm doing this for you; I get nothing out of it”, and you'll get slapped. You marry someone because they make your life better.</p></div>
+   <div class="card"><h3>Business creates demand</h3><p>Brook didn't know he wanted an iPhone until he saw one. He scoffed at cell phones until his wife's late commute to San Francisco. Soon after, they couldn't imagine life without them.</p></div>
+   <div class="card"><h3>Beethoven's tickets</h3><p>Mozart had to please aristocrats. Beethoven could sell concert tickets and sheet music to a new middle class. Capitalism funds spiritual values too: vacations, restaurants, and all the world's music in your pocket.</p></div>
+   <div class="card"><h3>Not next quarter</h3><p>Real businessmen think in decades. J.J. Hill pictured towns, and ships to Asia, in the empty Dakotas. Musk and Bezos fund Mars with their own money because they want to go.</p></div>
+   <div class="card"><h3>An old idea, completed</h3><p>Aristotle taught that ethics aims at your own flourishing. The Enlightenment flirted with it in “the pursuit of happiness”. Rand, he says, finished the job.</p></div>
+   <div class="card"><h3>Politics follows culture</h3><p>Thatcher and Reagan came after Friedman, Hayek, Mises and Rand had shifted the culture, and much US deregulation actually happened under Carter. Today's culture wants tariffs and scapegoats, and politicians reflect it back.</p></div>
+  </div>
+
+  <div class="vis" style="margin-top:30px">
+   <p class="quote">“When men are free to trade, with reason and reality as their only arbiter, when no man may use physical force to extort the consent of another, it is the best product and the best judgment that win in every field of human endeavor.”</p>
+   <p class="note">Ayn Rand, quoted in the final lecture. Her line on profit, as Brook puts it: the realisation in material form of successful thinking.</p>
+  </div>
+
+  <div class="does">
+   <h3>His closing advice</h3>
+   <ul>
+    <li>Capitalism won't last through politicians alone. It has to be grounded in a culture that values each person's own life.</li>
+    <li>Tell children: <b>your life is your responsibility.</b> Your character isn't set by your genes or by other people. It's built by your choices.</li>
+    <li>Expect more of people. The “huddled masses” who crossed the Atlantic and went west in wagons, expecting no handouts, built a nation.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<footer class="band" id="takeaway">
+ <div class="wrap">
+  <div>
+   <h2 style="color:#fff">The takeaway</h2>
+   <p class="big">Capitalism, in Brook's telling, is simply freedom: keep force out of human life, and let people think, produce and trade. That freedom is what lifted us out of thousands of years of poverty, and wherever it is allowed, it keeps doing so.</p>
+   <p class="big">He thinks people resist it not because it fails, but because it runs on self-interest, which we've been taught to call wrong. His answer is to stop apologising: <b>a life of reason, production and fair trade is a good life, and capitalism is the system that leaves you free to live it.</b></p>
+   <p class="fine">This is Yaron Brook's case for capitalism, summarised as he argues it. It's one side of a long-running debate, and many economists and historians would dispute parts of it. Figures are given as he stated them in the lectures, often rounded or from memory. Left out: his remarks calling pre-Columbian American societies primitive, a harsh aside about Mother Teresa's attitude to poverty, his claim that Christianity caused the thousand-year scientific gap, and passing remarks on COVID policy and current politics. The opening passages, one-line summaries and grouping are my own wording.</p>
+  </div>
+  <div>
+   <h4>Books and thinkers he draws on</h4>
+   <ul>
+    <li><i>The Wealth of Nations</i>, Adam Smith</li>
+    <li>Ayn Rand's essays on capitalism and ethics</li>
+    <li>Deirdre McCloskey on the Great Enrichment</li>
+    <li><i>Two Cheers for Capitalism</i>, Irving Kristol</li>
+    <li>John Locke, Thomas Hobbes, Aristotle, Plato</li>
+    <li>Karl Marx, Auguste Comte, Joseph Schumpeter</li>
+    <li>Milton Friedman, Friedrich Hayek, Ludwig von Mises</li>
+   </ul>
+   <h4>Films and shows he mentions</h4>
+   <ul>
+    <li><i>Mr. Jones</i>: the Ukrainian famine</li>
+    <li><i>The Three-Body Problem</i>: the Cultural Revolution</li>
+    <li><i>Shogun</i>: Europeans and baths</li>
+    <li><i>Braveheart</i>: what “freedom” meant</li>
+   </ul>
+  </div>
+ </div>
+</footer>
+
+</body>
+</html>
