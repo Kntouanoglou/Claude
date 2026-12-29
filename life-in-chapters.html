@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life unfolds in chapters</title>
+<meta name="claude:search" content="A visual study guide to Leo Gura's Actualized.org episode on how life unfolds in chapters and phases. Each chapter of about five to ten years runs through limbo, start, peak and end. What each phase feels like, its traps and what to do in it, the solo retreat, the bamboo parable, the hero's journey, his own chapters, and a list of timestamps to watch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#0f0e17);--ink:light-dark(#191726,#efedf7);--soft:light-dark(#5c596d,#aaa7bd);
+--night:#16141f;--panel:light-dark(#f2f0ea,#171523);--line:light-dark(#e2dfd6,#2a2838);--card:light-dark(#fff,#1a1826);
+--p1:light-dark(#4c50c2,#9ea2ff);--p2:light-dark(#1f7a50,#5fd39a);--p3:light-dark(#946700,#f2c14e);--p4:light-dark(#b24a1c,#ff8d5c);--acc:var(--p1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.08;margin:0 0 .45em;font-weight:600}
+h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.01em}
+h3{font:700 17px/1.3 Manrope,sans-serif;margin-bottom:6px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(40px,5.5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--panel)}
+.lede{font-size:19px;color:var(--soft)}
+.dark{background:var(--night);color:#efedf7}.dark p,.dark .lede{color:#bdbad0}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+header .src{color:#a9a6c4;font-size:15px;margin-bottom:18px}
+header .big{font-size:20px;line-height:1.55;color:#efedf7;max-width:36ch}
+header .big b{font-weight:700}
+header svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;font-family:Manrope,sans-serif;
+ --p1:#9ea2ff;--p2:#5fd39a;--p3:#f2c14e;--p4:#ff8d5c}
+@media(max-width:820px){header .wrap{grid-template-columns:1fr}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1280px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:8px 13px;border-radius:99px;font-size:15px;color:var(--soft);min-height:44px;display:flex;align-items:center;gap:6px}
+nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--ink)}
+nav i{width:9px;height:9px;border-radius:50%;display:inline-block}
+/* overview */
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.four a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:20px 20px 18px}
+.four a:hover{border-color:var(--c)}
+.four .n{font:600 34px/1 Newsreader,serif;color:var(--c)}
+.four .nm{font:600 26px/1.1 Newsreader,serif;margin:4px 0 2px}
+.four .e{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin-bottom:8px}
+.four p{margin:0;color:var(--soft);font-size:15.5px}
+@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.four{grid-template-columns:1fr}}
+.credit{margin-top:22px;font-size:15px;color:var(--soft)}
+/* phase */
+.ph1{--c:var(--p1)}.ph2{--c:var(--p2)}.ph3{--c:var(--p3)}.ph4{--c:var(--p4)}
+.kick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:10px}
+.kick span{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.ts{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;font-size:14px;font-weight:600;color:var(--soft);text-decoration:none}
+.ts:hover{color:var(--c,var(--acc));text-decoration:underline}
+.ts::before{content:"";width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.essay{font:400 clamp(18px,1.9vw,20.5px)/1.62 Newsreader,Georgia,serif;max-width:60ch;margin:4px 0 0;padding-left:20px;border-left:3px solid var(--c,var(--acc))}
+.feels{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:10px 0 0;padding:0}
+.feels li{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;font-size:15px;color:var(--soft)}
+.sub{font:700 13px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:34px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.cards div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.cards p{margin:0;color:var(--soft);font-size:16px}
+.cards .ts{min-height:0;margin-top:6px;padding:0}
+.feature{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:16px;padding:22px 24px}
+.feature .ic{grid-row:span 3;font:600 40px/1 Newsreader,serif;color:var(--c)}
+.feature h3{font:600 23px/1.2 Newsreader,serif;margin:0}
+.feature p{margin:0;font-size:16.5px}
+.goal{margin:26px 0 0;font:600 clamp(20px,2.3vw,25px)/1.35 Newsreader,serif;max-width:36ch}
+.goal em{font-style:normal;color:var(--c)}
+@media(max-width:560px){.feature{grid-template-columns:1fr}.feature .ic{grid-row:auto}}
+/* bamboo */
+.bam{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px;align-items:center}
+.bam .essay{border-color:#5fd39a;color:#efedf7}
+.io{display:grid;gap:12px}
+.io div{border:1px solid #34314a;background:#1d1b2c;border-radius:16px;padding:18px 20px}
+.io b{display:block;font:600 22px/1.2 Newsreader,serif;color:#fff;margin-bottom:4px}
+.io p{margin:0;font-size:16px}
+.io .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+@media(max-width:820px){.bam{grid-template-columns:1fr}}
+/* hero */
+.hero4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:24px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.hero4 div{padding:18px 20px;border-left:1px solid var(--line)}
+.hero4 div:first-child{border-left:0}
+.hero4 .k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.hero4 b{display:block;font:600 21px/1.2 Newsreader,serif;margin:4px 0 6px}
+.hero4 p{margin:0;color:var(--soft);font-size:15.5px}
+@media(max-width:820px){.hero4{grid-template-columns:1fr}.hero4 div{border-left:0;border-top:1px solid var(--line)}.hero4 div:first-child{border-top:0}}
+/* story */
+.tl{list-style:none;margin:24px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 22px 50px}
+.tl li::before{content:"";position:absolute;left:7px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px var(--bg)}
+.tl .k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.tl b{display:block;font:600 22px/1.2 Newsreader,serif;margin:2px 0 4px}
+.tl p{margin:0;color:var(--soft);font-size:16px}
+.alt .tl li::before{box-shadow:0 0 0 5px var(--panel)}
+/* footer */
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:52px}
+footer .tk{font:400 clamp(19px,2vw,22px)/1.6 Newsreader,serif;color:#efedf7}
+footer .tk b{font-weight:700;color:#fff}
+footer h3{font:600 20px Newsreader,serif;color:#f2c14e;margin-bottom:8px}
+.watch{list-style:none;margin:0;padding:0}
+.watch li{border-bottom:1px solid #2e2b40}
+.watch a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;min-height:44px;padding:6px 0;text-decoration:none;color:#d8d5e8;font-size:15.5px}
+.watch a:hover span{text-decoration:underline}
+.watch time{font-variant-numeric:tabular-nums;font-weight:700;color:#f2c14e}
+.fine{font-size:13.5px;color:#8f8ca6;margin-top:28px;max-width:62ch}
+@media(max-width:860px){footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band dark">
+ <div class="wrap">
+  <div>
+   <div class="src">Study notes from Leo Gura's Actualized.org episode “Life Unfolds In Chapters &amp; Phases”</div>
+   <h1>Life unfolds in chapters</h1>
+   <p class="big">Every chapter of your life, a business, a relationship, a fitness era, runs through the same four phases: <b style="color:#9ea2ff">limbo</b>, <b style="color:#5fd39a">start</b>, <b style="color:#f2c14e">peak</b> and <b style="color:#ff8d5c">end</b>. Know which one you're in and you stop mistaking a normal phase for failure.</p>
+  </div>
+  <svg viewBox="0 0 400 410" role="img" aria-label="A circle split into four phases, going round in order: 1 Limbo at the bottom left, 2 Start at the top left, 3 Peak at the top right, 4 End at the bottom right, and back to Limbo. The top half is active on the outside, the bottom half active on the inside. One chapter takes about five to ten years."><defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><line x1="40" y1="205" x2="360" y2="205" stroke="#3a3850" stroke-dasharray="4 5"/><text x="200" y="24" text-anchor="middle" font-size="12" letter-spacing="1.5" fill="#a9a6c4">ACTIVE ON THE OUTSIDE</text><text x="200" y="400" text-anchor="middle" font-size="12" letter-spacing="1.5" fill="#a9a6c4">ACTIVE ON THE INSIDE</text><path d="M185.6 322.1A118 118 0 0 1 86.6 237.5" fill="none" stroke="var(--p1)" stroke-width="16" stroke-linecap="round" marker-end="url(#ar)" style="stroke:var(--p1)"/><path d="M82.9 190.6A118 118 0 0 1 167.5 91.6" fill="none" stroke="var(--p2)" stroke-width="16" stroke-linecap="round" marker-end="url(#ar)" style="stroke:var(--p2)"/><path d="M214.4 87.9A118 118 0 0 1 313.4 172.5" fill="none" stroke="var(--p3)" stroke-width="16" stroke-linecap="round" marker-end="url(#ar)" style="stroke:var(--p3)"/><path d="M317.1 219.4A118 118 0 0 1 232.5 318.4" fill="none" stroke="var(--p4)" stroke-width="16" stroke-linecap="round" marker-end="url(#ar)" style="stroke:var(--p4)"/><text x="79.8" y="323.2" text-anchor="middle" font-family="Newsreader,serif" font-size="22" fill="#f4f2fb">1 Limbo</text><text x="79.8" y="340.2" text-anchor="middle" font-size="11.5" fill="#a9a6c4">low · inward</text><text x="79.8" y="82.8" text-anchor="middle" font-family="Newsreader,serif" font-size="22" fill="#f4f2fb">2 Start</text><text x="79.8" y="99.8" text-anchor="middle" font-size="11.5" fill="#a9a6c4">high · outward</text><text x="320.2" y="82.8" text-anchor="middle" font-family="Newsreader,serif" font-size="22" fill="#f4f2fb">3 Peak</text><text x="320.2" y="99.8" text-anchor="middle" font-size="11.5" fill="#a9a6c4">high · outward</text><text x="320.2" y="323.2" text-anchor="middle" font-family="Newsreader,serif" font-size="22" fill="#f4f2fb">4 End</text><text x="320.2" y="340.2" text-anchor="middle" font-size="11.5" fill="#a9a6c4">falling · inward</text><circle cx="200" cy="205" r="34" fill="#1d1b2c" stroke="#3a3850"/><text x="200" y="201" text-anchor="middle" font-size="11" fill="#a9a6c4">one chapter</text><text x="200" y="217" text-anchor="middle" font-size="11" fill="#a9a6c4">5–10 years</text></svg>
+ </div>
+</header>
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#cycle">The cycle</a>
+ <a href="#limbo"><i style="background:var(--p1)"></i>Limbo</a>
+ <a href="#start"><i style="background:var(--p2)"></i>Start</a>
+ <a href="#peak"><i style="background:var(--p3)"></i>Peak</a>
+ <a href="#end"><i style="background:var(--p4)"></i>End</a>
+ <a href="#roots">Quiet growth</a>
+ <a href="#living">Living the cycle</a>
+ <a href="#hero">Hero's journey</a>
+ <a href="#story">His chapters</a>
+ <a href="#takeaway">Takeaway</a>
+</div></nav>
+<main>
+<section class="band" id="cycle"><div class="wrap">
+ <h2>One chapter, four phases</h2>
+ <p class="lede">A whole chapter takes roughly five to ten years. A single phase can last six months or three years. It's different for everyone.</p>
+ <div class="four">
+  <a href="#limbo" class="ph1"><div class="n">1</div><div class="nm">Limbo</div><div class="e">Low energy · inward</div><p>Lost between chapters. Time to heal, reflect and find the next vision.</p></a>
+  <a href="#start" class="ph2"><div class="n">2</div><div class="nm">Start</div><div class="e">High energy · outward</div><p>A vision arrives. You commit, train hard and build momentum.</p></a>
+  <a href="#peak" class="ph3"><div class="n">3</div><div class="nm">Peak</div><div class="e">High energy · outward</div><p>You hit your stride. Results come faster than you expected.</p></a>
+  <a href="#end" class="ph4"><div class="n">4</div><div class="nm">End</div><div class="e">Falling energy · inward</div><p>Success goes stale. Time to wrap up, let go, and drift back into limbo.</p></a>
+ </div>
+ <p class="credit">He credits the model to iPEC, the coaching school where he trained. Its use is simple: once you can name the phase you're in, what you're feeling stops looking like a personal failure and starts looking normal. <a class="ts" href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=4s" aria-label="Watch from 0:04">0:04</a></p>
+</div></section>
+
+<section class="band alt ph1" id="limbo"><div class="wrap">
+ <div class="kick"><span>Phase 1</span><a class="ts" href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=230s" aria-label="Watch from 3:50">3:50</a></div>
+ <h2>Limbo</h2>
+ <p class="essay">Every limbo is the aftermath of an ending. A business went bust, a relationship closed, or a success simply ran out of road, and now there's nothing to work on yet. It feels like laziness, even depression, and fear whispers that your best chapter is behind you. Gura's point is that this emptiness is the work. It's where you take honest stock of the last chapter, own the flaws behind its failures, and let a new vision grow out of small inklings. Rush it or numb it, and you start the next chapter weak, or never start it at all.</p>
+ <p class="sub">How it can feel</p>
+ <ul class="feels"><li>lost</li><li>lazy, listless</li><li>purposeless</li><li>alone</li><li>afraid of the unknown</li><li>“that was my peak”</li><li>full of self-doubt</li><li>stifled by too much freedom</li><li>torn between three ideas</li></ul>
+ <p class="sub">What to do</p>
+ <div class="cards">
+  <div><h3>Decompress without guilt</h3><p>High achievers struggle most here. You won't produce results in this phase, so stop demanding them of yourself.</p></div>
+  <div><h3>Pull the lessons out</h3><p>Make them explicit. Maybe the business failed not because of the economy but because of a flaw you now have to own.</p></div>
+  <div><h3>Don't numb it</h3><p>Porn, TV, smoking weed every day: anything that switches off introspection can cost you years in a rut.</p></div>
+  <div><h3>Feed yourself new input</h3><p>The old things are used up. New books, people, places and fields are where inspiration comes from.</p></div>
+  <div><h3>Beat the limiting beliefs</h3><p>As a vision forms, so do the excuses: “I've never run a business”, “I'm too old”. The vision has to win.</p></div>
+  <div><h3>Follow your bliss</h3><p>Do what you actually enjoy, outside work: cooking, travel, friends. Don't be too practical yet; ideas grow out of joy.</p></div>
+  <div><h3>Turn to what you neglected</h3><p>If the last chapter was all career, this one might be health, relationships or spirituality.</p></div>
+  <div><h3>Cherish solitude</h3><p>Simplify your life so you have time alone to think. You don't need to be busy or surrounded by friends.</p></div>
+ </div>
+ <div class="feature">
+  <div class="ic" aria-hidden="true">⌂</div>
+  <h3>The solo retreat</h3>
+  <p>His favourite technique: rent a cabin somewhere remote, in the mountains, a forest or the desert, for a week or two. No TV, internet or phone, just a journal. A week at home in front of the TV doesn't come close, he says. A chapter can run five to ten years, so a few weeks, or even $1,000, to choose a strong one is cheap. Travelling alone and long solo drives do the same for him.</p>
+  <a class="ts" href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=1194s" aria-label="Watch from 19:54">19:54</a>
+ </div>
+ <p class="goal">The goal of limbo is one thing: <em>a compelling vision for the next chapter.</em></p>
+</div></section>
+
+<section class="band ph2" id="start"><div class="wrap">
+ <div class="kick"><span>Phase 2</span><a class="ts" href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=1501s" aria-label="Watch from 25:01">25:01</a></div>
+ <h2>Start</h2>
+ <p class="essay">The start begins the moment you accept the call. A vision has arrived, a business, a family, getting fit, becoming a great speaker, and you commit to it for years, not weeks. There's optimism, overtime that doesn't feel like work, and a rush of new skills to learn. There's also the newcomer's fear: everyone else seems better, and the old life is right there to run back to. Everything in this phase comes down to momentum, and momentum only comes from showing up every day.</p>
+ <p class="sub">What to do</p>
+ <div class="cards">
+  <div><h3>Execute every day</h3><p>Meditating? Do it like clockwork. Writing a novel? At least a couple of pages, every single day.</p></div>
+  <div><h3>Self-discipline is the skill</h3><p>Most people have only ever worked when a boss, family or a mortgage made them. Following through on your own vision is basic personal development.</p></div>
+  <div><h3>Refine, don't replace</h3><p>Keep asking “is this really what I want?” and sharpen the vision, but don't swap it for a new one every month.</p></div>
+  <div><h3>Expect threshold guardians</h3><p>It's always harder than you thought, with grind and boredom. Setbacks are tests at the door, not signs to quit.</p></div>
+  <div><h3>Don't run back</h3><p>Games, social media, YouTube, junk food and bad company kill momentum before it builds.</p></div>
+  <div><h3>Pace yourself</h3><p>Starting is exciting. The hard part is sticking with it for a year or two without burning out.</p></div>
+  <div><h3>Become a serious student</h3><p>Find the best teachers, books, courses and role models. Almost all of it is online now.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt ph3" id="peak"><div class="wrap">
+ <div class="kick"><span>Phase 3</span><a class="ts" href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=2094s" aria-label="Watch from 34:54">34:54</a></div>
+ <h2>Peak</h2>
+ <p class="essay">At the peak the work pays off faster than you expected. Money comes in, people notice, employers compete for you, and life feels so good you wish everyone knew. The danger is believing it will always be like this. His sharpest line comes here: you will never be more depressed than the day after you get everything you wanted. If the vision was money, fame and sex, the peak is where you learn how little they give you, and that discovery is itself the lesson that makes your next vision more honest.</p>
+ <p class="sub">What to do</p>
+ <div class="cards">
+  <div><h3>Enjoy and celebrate</h3><p>This was the point of all the work. It's like surfing: you're in the tunnel of the wave, so ride it.</p></div>
+  <div><h3>Double down</h3><p>Keep doing what works and don't innovate too much. Finish mastering it.</p></div>
+  <div><h3>Watch the ego</h3><p>Arrogance and complacency at the top invite a catastrophe.</p></div>
+  <div><h3>Don't let it eat your life</h3><p>Success can pull you into a vortex where work crowds out your health and your family.</p></div>
+  <div><h3>Finish what you started</h3><p>Don't run off to the next thing yet. Bring this one to completion.</p></div>
+  <div><h3>Expect the dragon</h3><p>In the hero's journey the biggest fight often comes right at the peak: the “belly of the whale”.</p></div>
+ </div>
+</div></section>
+
+<section class="band ph4" id="end"><div class="wrap">
+ <div class="kick"><span>Phase 4</span><a class="ts" href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=2476s" aria-label="Watch from 41:16">41:16</a></div>
+ <h2>End</h2>
+ <p class="essay">All good things end, in success or in failure, and you learn from both, often more from failure. The end is hardest after a success: you're comfortable, you have something to lose, and the call toward something higher is frightening. So projects that once thrilled you go stale, energy drains away, and you go through the motions, sometimes complaining, feeling trapped or entitled. You've made the old vision real and haven't yet imagined a new one. Denial only drags this out.</p>
+ <p class="sub">What to do</p>
+ <div class="cards">
+  <div><h3>Accept it</h3><p>Everything ends. Life is cyclical, not one endless expansion.</p></div>
+  <div><h3>Count how far you've come</h3><p>You're a different person from when you began. People forget this because every gain quickly becomes the new normal.</p></div>
+  <div><h3>Know when to walk away</h3><p>His example is <i>The Simpsons</i>, still running years past its peak. Don't keep milking a relationship, business or project you've exhausted.</p></div>
+  <div><h3>Tie up loose ends</h3><p>Look after employees and partners before you leave. That's what frees you to move on.</p></div>
+  <div><h3>Expect less for a while</h3><p>Less money, results and action for a few years. When he started Actualized.org he took a big drop in income for a couple of years.</p></div>
+  <div><h3>Be okay with no plan</h3><p>The next vision can take months or years. Make space to think, and start exploring.</p></div>
+ </div>
+</div></section>
+
+<section class="band dark" id="roots"><div class="wrap bam">
+ <div>
+  <h2>Quiet phases are still growth</h2>
+  <p class="essay">He tells the parable of bamboo, admitting he isn't sure it's literally true. For years nothing shows above ground while the roots spread; then the stalk shoots up a foot every couple of days. Your family and friends only ever see the stalk. During your root years they may think you're a loser, jobless, going nowhere. They can't see what you're building underneath, which is exactly why the quiet phases matter.</p>
+  <a class="ts" href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=3205s" aria-label="Watch from 53:25">53:25</a>
+ </div>
+ <div class="io">
+  <div><b><span class="dot" style="background:#5fd39a"></span><span class="dot" style="background:#f2c14e"></span>Active on the outside</b><p>Start and peak. Action, results and everything people can see.</p></div>
+  <div><b><span class="dot" style="background:#9ea2ff"></span><span class="dot" style="background:#ff8d5c"></span>Active on the inside</b><p>Limbo and end. Reflection and vision. Acting hard before you know what you're acting toward is pointless.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="living"><div class="wrap">
+ <div class="kick"><a class="ts" href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=3125s" aria-label="Watch from 52:05">52:05</a></div>
+ <h2>Living the cycle</h2>
+ <p class="lede">His general advice, whatever phase you're in.</p>
+ <div class="cards">
+  <div><h3>Ups and downs are normal</h3><p>Don't expect constant action, motivation or upward growth. That isn't how people grow.</p></div>
+  <div><h3>Don't resist, don't rush</h3><p>Notice which phase you're in and go with it. Enjoy each one for what it is.</p></div>
+  <div><h3>Stuck? Do something new</h3><p>Move city, take a different job, change your diet. Better to try and fail than sit paralysed waiting for the perfect idea.</p><a class="ts" href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=3403s" aria-label="Watch from 56:43">56:43</a></div>
+  <div><h3>Learn what you hate</h3><p>You find your values by testing things in real life, not only by thinking about them.</p></div>
+  <div><h3>Always be researching</h3><p>Keep a running list of opportunities. Some arrive by chance, in a conversation with someone new.</p></div>
+  <div><h3>Work quietly</h3><p>Don't announce the new chapter. Friends and family will resist, and they only react to visible results.</p></div>
+  <div><h3>Be comfortable alone</h3><p>Some phases are social and some are solitary. Both are fine. That doesn't mean becoming a hermit.</p></div>
+  <div><h3>One theme per chapter</h3><p>One focus, two at most, for about five years: career, family, fitness, travel, spirituality, art, education.</p><a class="ts" href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=4443s" aria-label="Watch from 1:14:03">1:14:03</a></div>
+  <div><h3>Mark the break</h3><p>A ritual helps close one chapter and open the next, like a night camping by a fire. Make your own, consciously, not out of habit.</p><a class="ts" href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=4528s" aria-label="Watch from 1:15:28">1:15:28</a></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="hero"><div class="wrap">
+ <div class="kick"><a class="ts" href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=3668s" aria-label="Watch from 1:01:08">1:01:08</a></div>
+ <h2>The same shape as the hero's journey</h2>
+ <div class="hero4">
+  <div class="ph1"><span class="k">Limbo</span><b>The call</b><p>Ordinary life, stuck in a rut. A call to adventure arrives, and the hero refuses it at first.</p></div>
+  <div class="ph2"><span class="k">Start</span><b>The road</b><p>He accepts. Teachers and mentors, threshold guardians, the first battles.</p></div>
+  <div class="ph3"><span class="k">Peak</span><b>The dragon</b><p>He masters the craft and faces the ultimate obstacle.</p></div>
+  <div class="ph4"><span class="k">End</span><b>The return</b><p>Fame, money and love, then the journey is over. Back home, in a rut again, until the next call.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="story"><div class="wrap">
+ <div class="kick"><a class="ts" href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=3857s" aria-label="Watch from 1:04:17">1:04:17</a></div>
+ <h2>His own chapters</h2>
+ <p class="lede">He warns that real life won't fit the model neatly, but his own decade fit it surprisingly well.</p>
+ <ol class="tl">
+  <li class="ph2"><span class="k">Start</span><b>No more bosses</b><p>Stuck in a job he disliked, he decided never to have a boss again. Within six months his online business was earning; a few years later it was running itself.</p></li>
+  <li class="ph1"><span class="k">End, then limbo</span><b>New fields</b><p>With business maxed out, he turned to areas he'd ignored: dating, self-help, weightlifting. Then the old business suddenly started to collapse.</p></li>
+  <li class="ph2"><span class="k">Start</span><b>A bar in Dallas</b><p>Making himself practise talking to women, he heard about life coaching from one of them, knew at once it was his next step, and put $10,000 into training.</p></li>
+  <li class="ph3"><span class="k">Peak</span><b>Actualized.org</b><p>He began YouTube videos around 2012–13, full of doubt about whether he was qualified, then spent four or five years releasing a video every week.</p></li>
+  <li class="ph4"><span class="k">At recording</span><b>Toward the end</b><p>The work had started to feel stale and grindy. He was tempted by the money still to be made, but hearing calls toward yoga, writing a book, travel and relationships.</p></li>
+ </ol>
+</div></section>
+</main>
+
+<footer class="band dark" id="takeaway">
+ <div class="wrap">
+  <div>
+   <h2 style="color:#fff">The takeaway</h2>
+   <p class="tk">Your life isn't one long climb. It's a series of chapters, each running from limbo to start to peak to end. When you feel lost, you may simply be in limbo: rest, reflect and let a vision form. When it comes, commit and show up every day. When it pays off, enjoy it without believing it lasts forever. When it goes stale, let it end and count how far you've come.</p>
+   <p class="tk"><b>Work out which phase you're in, and do what that phase asks.</b></p>
+   <p class="fine">Summarised from the episode. He credits the four-phase model to iPEC, the coaching programme he trained with. Left out: plugs for his course and website, and the last eight minutes, on why you need practical self-help as well as his more spiritual videos. The opening passages, short summaries and grouping are my own wording.</p>
+  </div>
+  <div>
+   <h3>Watch these parts</h3>
+   <ul class="watch">
+    <li><a href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=4s"><time>0:04</time><span>The four phases in brief</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=230s"><time>3:50</time><span>Limbo</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=803s"><time>13:23</time><span>What to do in limbo</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=1194s"><time>19:54</time><span>The solo retreat</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=1501s"><time>25:01</time><span>The start</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=2094s"><time>34:54</time><span>The peak</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=2476s"><time>41:16</time><span>The end</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=3125s"><time>52:05</time><span>General points</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=3205s"><time>53:25</time><span>The bamboo parable</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=3668s"><time>1:01:08</time><span>The hero's journey</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=3857s"><time>1:04:17</time><span>His own chapters</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=ym0mSXSNZsU&amp;t=4399s"><time>1:13:19</time><span>One theme, and rituals</span></a></li>
+   </ul>
+  </div>
+ </div>
+</footer>
+</body>
+</html>
